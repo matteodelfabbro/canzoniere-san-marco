@@ -3,7 +3,7 @@
   "sub": "Capo 2",
   "capo": 2,
   "key": {
-    "note": "LA",
+    "note": "SOL",
     "mode": "maggiore"
   },
   "search": "Tu Sei  Strofa 1    Tu  sei la prima    stella del  mattino,    Tu  sei la nostra   grande    nostalgia    Tu  sei il cielo chiaro   dopo    la paura    dopo    la paura   di esserci  perduti    e tornerà   la vita  in questo    mare.  Ritornello Soffierà,  soffierà  il vento   forte  della  vita,         Soffierà  sulle  vele  e le gonfierà   di  Te.         Soffierà,  soffierà  il vento   forte  della  vita,         Soffierà  sulle  vele  e le gonfierà   di  Te.  Strofa 2    Tu  sei l'unico  volto   della  pace,    tu sei speranza    delle  nostre   mani    tu sei il vento   nuovo    sulle  nostre  ali,    sulle nostre   ali soffierà  la vita    e gonfierà   le  vele  in questo   mare.",
@@ -14,7 +14,7 @@
     },
     {
       "t": "c",
-      "v": "        LA             SI-"
+      "v": "        SOL            LA-"
     },
     {
       "t": "l",
@@ -22,7 +22,7 @@
     },
     {
       "t": "c",
-      "v": "        DO#-                 RE"
+      "v": "        SI-                  DO"
     },
     {
       "t": "l",
@@ -30,7 +30,7 @@
     },
     {
       "t": "c",
-      "v": "        LA           SI-     MI        LA"
+      "v": "        SOL          LA-     RE        SOL"
     },
     {
       "t": "l",
@@ -38,7 +38,7 @@
     },
     {
       "t": "c",
-      "v": "     MI         FA#-                   RE"
+      "v": "     RE         MI-                    DO"
     },
     {
       "t": "l",
@@ -46,7 +46,7 @@
     },
     {
       "t": "c",
-      "v": "     RE         LA                  MI4    MI"
+      "v": "     DO         SOL                 RE4    RE"
     },
     {
       "t": "l",
@@ -61,7 +61,7 @@
     },
     {
       "t": "c",
-      "v": "              RE        LA              MI          FA#-"
+      "v": "              DO        SOL             RE          MI-"
     },
     {
       "t": "l",
@@ -69,7 +69,7 @@
     },
     {
       "t": "c",
-      "v": "             RE           LA         RE    MI    LA"
+      "v": "             DO           SOL        DO    RE    SOL"
     },
     {
       "t": "l",
@@ -77,7 +77,7 @@
     },
     {
       "t": "c",
-      "v": "            RE        LA                MI         FA#-"
+      "v": "            DO        SOL               RE         MI-"
     },
     {
       "t": "l",
@@ -85,7 +85,7 @@
     },
     {
       "t": "c",
-      "v": "           FA            LA         RE    MI     LA"
+      "v": "           MIb           SOL        DO    RE     SOL"
     },
     {
       "t": "l",
@@ -100,7 +100,7 @@
     },
     {
       "t": "c",
-      "v": "       LA             SI-"
+      "v": "       SOL            LA-"
     },
     {
       "t": "l",
@@ -108,7 +108,7 @@
     },
     {
       "t": "c",
-      "v": "      DO#-               RE"
+      "v": "      SI-                DO"
     },
     {
       "t": "l",
@@ -116,7 +116,7 @@
     },
     {
       "t": "c",
-      "v": "        LA           SI-     MI               LA"
+      "v": "        SOL          LA-     RE               SOL"
     },
     {
       "t": "l",
@@ -124,7 +124,7 @@
     },
     {
       "t": "c",
-      "v": "    MI             FA#-               RE"
+      "v": "    RE             MI-                DO"
     },
     {
       "t": "l",
@@ -132,7 +132,7 @@
     },
     {
       "t": "c",
-      "v": "   RE               LA                 MI4     MI"
+      "v": "   DO               SOL                RE4     RE"
     },
     {
       "t": "l",

@@ -256,6 +256,123 @@ let deferredInstallPrompt=null;
 let activeIndex=0;
 let listMode='all';
 let currentUser=null;
+
+// Aperture per utente (per ora solo per gli account in USER_OPENS_ACCOUNTS,
+// confrontati come SHA-256 dell'email per non scriverla nel codice).
+// Ogni apertura va prima in localStorage ("da inviare"), poi, quando c'è
+// connessione e login, viene sommata a userPreferences/{uid}.songOpens con
+// increment e tolta dalla coda: offline non si perde e non si conta due volte.
+const USER_OPENS_ACCOUNTS=new Set([
+  '0507a523cf84b8570a022c79cf5872a1b54d96ee248d50eafac26776189e09fc'
+]);
+let userOpensEnabled=false;
+let userSongOpens={};
+let userOpensFlushing=false;
+const userOpensKey=uid=>`songOpensCloud:${uid}`;
+const userOpensPendingKey=uid=>`songOpensPending:${uid}`;
+const userOpensSeededKey=uid=>`songOpensSeeded:${uid}`;
+function readJsonStorage(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key)||'null')||fallback;}
+  catch(error){return fallback;}
+}
+function writeJsonStorage(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));}catch(error){/* spazio pieno */}
+}
+async function sha256Hex(text){
+  if(!window.crypto?.subtle)return '';
+  const data=new TextEncoder().encode(String(text||'').trim().toLowerCase());
+  const digest=await crypto.subtle.digest('SHA-256',data);
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function setupUserOpens(user){
+  userOpensEnabled=false;
+  userSongOpens={};
+  if(!user?.email)return;
+  let hash='';
+  try{hash=await sha256Hex(user.email);}catch(error){return;}
+  if(currentUser?.uid!==user.uid||!USER_OPENS_ACCOUNTS.has(hash))return;
+  userOpensEnabled=true;
+  userSongOpens=readJsonStorage(userOpensKey(user.uid),{});
+  // Una volta per dispositivo: le aperture già contate qui entrano nel conto.
+  if(!localStorage.getItem(userOpensSeededKey(user.uid))){
+    const pending=readJsonStorage(userOpensPendingKey(user.uid),{});
+    Object.entries(localSongUse()).forEach(([id,entry])=>{
+      const n=Number(entry?.n)||0;
+      if(n>0&&songIndexFromId(id)>=0)pending[id]=(pending[id]||0)+n;
+    });
+    writeJsonStorage(userOpensPendingKey(user.uid),pending);
+    try{localStorage.setItem(userOpensSeededKey(user.uid),'1');}catch(error){/* pazienza */}
+  }
+  await refreshUserOpens();
+  void flushUserOpens();
+}
+function queueUserSongOpen(id){
+  if(!userOpensEnabled||!currentUser||!id)return;
+  const key=userOpensPendingKey(currentUser.uid);
+  const pending=readJsonStorage(key,{});
+  pending[id]=(pending[id]||0)+1;
+  writeJsonStorage(key,pending);
+  void flushUserOpens();
+}
+async function flushUserOpens(){
+  if(!userOpensEnabled||!currentUser||!db||userOpensFlushing)return;
+  if(navigator.onLine===false)return;
+  const uid=currentUser.uid;
+  const key=userOpensPendingKey(uid);
+  const sending=readJsonStorage(key,{});
+  const ids=Object.keys(sending).filter(id=>sending[id]>0);
+  if(!ids.length)return;
+  userOpensFlushing=true;
+  try{
+    const songOpens={};
+    ids.forEach(id=>{songOpens[id]=firebase.firestore.FieldValue.increment(sending[id]);});
+    await db.collection('userPreferences').doc(uid).set({
+      songOpens,
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true});
+    // Toglie dalla coda solo quanto inviato (nel frattempo possono essercene altre).
+    const now=readJsonStorage(key,{});
+    ids.forEach(id=>{
+      now[id]=(now[id]||0)-sending[id];
+      if(now[id]<=0)delete now[id];
+    });
+    writeJsonStorage(key,now);
+    await refreshUserOpens();
+  }catch(error){
+    console.warn('Invio aperture utente rimandato.',error);
+  }finally{
+    userOpensFlushing=false;
+  }
+}
+async function refreshUserOpens(){
+  if(!userOpensEnabled||!currentUser||!db)return;
+  try{
+    const snapshot=await db.collection('userPreferences').doc(currentUser.uid).get();
+    if(snapshot.exists)receiveUserOpens(snapshot.data());
+  }catch(error){/* offline: resta la copia locale */}
+}
+function receiveUserOpens(data){
+  if(!userOpensEnabled||!currentUser||!data?.songOpens)return;
+  const counts={};
+  Object.entries(data.songOpens).forEach(([id,n])=>{if(Number(n)>0)counts[id]=Number(n);});
+  userSongOpens=counts;
+  writeJsonStorage(userOpensKey(currentUser.uid),counts);
+}
+// Aperture personali per la ricerca: account (inviate + in coda) se attivo,
+// altrimenti quelle di questo dispositivo.
+function personalSongUse(){
+  if(userOpensEnabled&&currentUser){
+    const pending=readJsonStorage(userOpensPendingKey(currentUser.uid),{});
+    const total={...userSongOpens};
+    Object.entries(pending).forEach(([id,n])=>{total[id]=(Number(total[id])||0)+n;});
+    return total;
+  }
+  const use={};
+  Object.entries(localSongUse()).forEach(([id,entry])=>{use[id]=Number(entry?.n)||0;});
+  return use;
+}
+window.addEventListener('online',()=>{void flushUserOpens();});
+
 let auth=null;
 let googleProvider=null;
 let db=null;
@@ -294,9 +411,12 @@ async function renderAuthMenu(user){
     menuGreeting.textContent=`Ciao ${firstName}!`;
     activeCloudSetlistId=localStorage.getItem(`activeCloudSetlistId:${currentUser.uid}`)||null;
     await loadCloudFavorites();
+    await setupUserOpens(currentUser);
     await maybeMigrateLocalSetlists();
   }else{
     activeCloudSetlistId=null;
+    userOpensEnabled=false;
+    userSongOpens={};
     favorites=new Set(readStoredFavorites(GUEST_FAVORITES_KEY));
     ensureActiveLocalSetlist();
   }
@@ -616,19 +736,20 @@ function localSongUse(){
   catch(error){return {};}
 }
 // Ordine dei risultati: prima la pertinenza (titolo > autore > testo), poi la
-// popolarità: aperture di tutti + aperture su questo dispositivo (peso maggiore).
+// popolarità: aperture di tutti + aperture personali (account o dispositivo, peso maggiore).
 // La ricerca per numero del libretto resta ordinata per numero.
 const LOCAL_USE_WEIGHT=5;
+
 function searchResultComparator(query){
-  const use=localSongUse();
+  const use=personalSongUse();
   const cache=new Map();
   const info=song=>{
     if(!cache.has(song)){
       cache.set(song,{
         score:songScore(song,query),
         tier:searchTier(song,query),
-        // Ogni apertura su questo dispositivo vale come 5 di tutti.
-        popularity:(Number(songPopularity[song.id])||0)+LOCAL_USE_WEIGHT*(Number(use[song.id]?.n)||0)
+        // Ogni apertura personale vale come 5 di tutti.
+        popularity:(Number(songPopularity[song.id])||0)+LOCAL_USE_WEIGHT*(Number(use[song.id])||0)
       });
     }
     return cache.get(song);
@@ -682,6 +803,7 @@ function startCloudFavoritesListener(userId){
   favoriteCloudUnsubscribe=db.collection('userPreferences').doc(userId).onSnapshot(snapshot=>{
     if(currentUser?.uid!==userId||!snapshot.exists)return;
     favorites=new Set(migrateStoredSongRefs(snapshot.data()?.favoriteSongIds||[]));
+    receiveUserOpens(snapshot.data());
     saveFavoritesLocally();
     renderTiles();
     if(document.body.classList.contains('song-open'))renderSong(activeIndex);
@@ -1397,7 +1519,10 @@ async function showSong(i,updateHistory=true){
   renderSong(i);
   document.body.classList.add('song-open');
   void requestScreenWakeLock();
-  if(!wasOpen||previousSongId!==openedSongId)void trackSongOpen(openedSongId);
+  if(!wasOpen||previousSongId!==openedSongId){
+    void trackSongOpen(openedSongId);
+    queueUserSongOpen(openedSongId);
+  }
   if(updateHistory){
     const method=wasOpen?'replaceState':'pushState';
     history[method]({view:'song',songId:songId(i)},'',songHash(i));

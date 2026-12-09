@@ -14,25 +14,19 @@
     },
     {
       "t": "c",
-      "v": "RE  FA#-  SOL  (LA)",
-      "anchors": [
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Fra tutte le"
         },
         {
-          "word": 3,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "donne scelta in"
         },
         {
-          "word": 6,
-          "chord": "SOL"
-        },
-        {
-          "word": 6,
-          "chord": "(LA)",
-          "offset": 1,
-          "align": "left"
+          "chord": "SOL",
+          "lyric": "Nazareth,"
         }
       ]
     },
@@ -42,25 +36,35 @@
     },
     {
       "t": "c",
-      "v": "SI-  SOL  MI-  LA",
-      "anchors": [
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SI-"
+          "chord": "LA",
+          "lyric": ""
         },
         {
-          "word": 3,
-          "chord": "SOL",
-          "offset": 0.222,
-          "align": "left"
+          "chord": "SI-",
+          "lyric": "sul tuo volto"
         },
         {
-          "word": 4,
-          "chord": "MI-"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ri"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "splende"
+            }
+          ]
         },
         {
-          "word": 7,
-          "chord": "LA"
+          "chord": "MI-",
+          "lyric": "il coraggio di"
+        },
+        {
+          "chord": "LA",
+          "lyric": "quando hai detto \"Sì\"."
         }
       ]
     },
@@ -70,25 +74,19 @@
     },
     {
       "t": "c",
-      "v": "RE  FA#-  SOL  (LA)",
-      "anchors": [
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Insegna a"
         },
         {
-          "word": 2,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "questo cuore"
         },
         {
-          "word": 4,
-          "chord": "SOL"
-        },
-        {
-          "word": 4,
-          "chord": "(LA)",
-          "offset": 1,
-          "align": "left"
+          "chord": "SOL",
+          "lyric": "l'umiltà,"
         }
       ]
     },
@@ -98,25 +96,35 @@
     },
     {
       "t": "c",
-      "v": "SI-  SOL  MI-  LA",
-      "anchors": [
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SI-"
+          "chord": "LA",
+          "lyric": ""
         },
         {
-          "word": 2,
-          "chord": "SOL",
-          "offset": 0.375,
-          "align": "left"
+          "chord": "SI-",
+          "lyric": "il silenzio"
         },
         {
-          "word": 3,
-          "chord": "MI-"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "d'a"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "more,"
+            }
+          ]
         },
         {
-          "word": 6,
-          "chord": "LA"
+          "chord": "MI-",
+          "lyric": "la Speranza nel"
+        },
+        {
+          "chord": "LA",
+          "lyric": "figlio tuo Gesù"
         }
       ]
     },
@@ -134,24 +142,46 @@
     {
       "t": "c",
       "v": "RE  MI-7  SOL  LA",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
         },
         {
-          "word": 3,
-          "chord": "MI-7"
+          "chord": "MI-7",
+          "lyric": "Sì, nuova"
         },
         {
-          "word": 5,
-          "chord": "SOL"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "lu"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "ce"
+            }
+          ]
         },
         {
-          "word": 7,
-          "chord": "LA",
-          "offset": 0.222,
-          "align": "left"
+          "chord": "",
+          "lyric": "che"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ri"
+            },
+            {
+              "chord": "LA",
+              "lyric": "schiara"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "il giorno,"
         }
       ]
     },
@@ -162,26 +192,42 @@
     {
       "t": "c",
       "v": "FA#-  SOL  MI-7  LA",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "è"
         },
         {
-          "word": 1,
-          "chord": "SOL",
-          "offset": 0.8,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "bellissi"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
         },
         {
-          "word": 2,
-          "chord": "MI-7",
-          "offset": 0.5,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "rega"
+            },
+            {
+              "chord": "MI-7",
+              "lyric": "lare"
+            }
+          ]
         },
         {
-          "word": 5,
-          "chord": "LA"
+          "chord": "",
+          "lyric": "al mondo la"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Speranza."
         }
       ]
     },
@@ -192,24 +238,34 @@
     {
       "t": "c",
       "v": "RE  MI-7  SOL  LA",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
         },
         {
-          "word": 3,
-          "chord": "MI-7"
+          "chord": "MI-7",
+          "lyric": "Sì,"
         },
         {
-          "word": 4,
-          "chord": "SOL",
-          "offset": 0.5,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "camminia"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
         },
         {
-          "word": 7,
-          "chord": "LA"
+          "chord": "",
+          "lyric": "insieme a"
+        },
+        {
+          "chord": "LA",
+          "lyric": "te Maria,"
         }
       ]
     },
@@ -220,24 +276,38 @@
     {
       "t": "c",
       "v": "FA#-  SOL  MI-7  LA",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "Madre di"
         },
         {
-          "word": 2,
-          "chord": "SOL"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Ge"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "sù,"
+            }
+          ]
         },
         {
-          "word": 4,
-          "chord": "MI-7"
+          "chord": "",
+          "lyric": "madre"
         },
         {
-          "word": 4,
-          "chord": "LA",
-          "offset": 0.833,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "MI-7",
+              "lyric": "dell'umani"
+            },
+            {
+              "chord": "LA",
+              "lyric": "tà"
+            }
+          ]
         }
       ]
     },
@@ -254,25 +324,19 @@
     },
     {
       "t": "c",
-      "v": "RE  FA#-  SOL  (LA)",
-      "anchors": [
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Nella tua"
         },
         {
-          "word": 2,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "casa il verbo si"
         },
         {
-          "word": 6,
-          "chord": "SOL"
-        },
-        {
-          "word": 6,
-          "chord": "(LA)",
-          "offset": 1,
-          "align": "left"
+          "chord": "SOL",
+          "lyric": "rivelò"
         }
       ]
     },
@@ -282,23 +346,27 @@
     },
     {
       "t": "c",
-      "v": "SI-  SOL  MI-  LA",
-      "anchors": [
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SI-"
+          "chord": "LA",
+          "lyric": ""
         },
         {
-          "word": 3,
-          "chord": "SOL"
+          "chord": "SI-",
+          "lyric": "nel segreto del"
         },
         {
-          "word": 4,
-          "chord": "MI-"
+          "chord": "SOL",
+          "lyric": "cuore"
         },
         {
-          "word": 7,
-          "chord": "LA"
+          "chord": "MI-",
+          "lyric": "il respiro del"
+        },
+        {
+          "chord": "LA",
+          "lyric": "figlio Emmanuel."
         }
       ]
     },
@@ -308,25 +376,19 @@
     },
     {
       "t": "c",
-      "v": "RE  FA#-  SOL  (LA)",
-      "anchors": [
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Insegna a"
         },
         {
-          "word": 2,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "queste mani la"
         },
         {
-          "word": 4,
-          "chord": "SOL"
-        },
-        {
-          "word": 5,
-          "chord": "(LA)",
-          "offset": 1,
-          "align": "left"
+          "chord": "SOL",
+          "lyric": "fedeltà,"
         }
       ]
     },
@@ -336,25 +398,39 @@
     },
     {
       "t": "c",
-      "v": "SI-  SOL  MI-  LA",
-      "anchors": [
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SI-"
-        },
-        {
-          "word": 3,
-          "chord": "SOL"
-        },
-        {
-          "word": 4,
-          "chord": "MI-"
-        },
-        {
-          "word": 6,
           "chord": "LA",
-          "offset": 0.333,
-          "align": "left"
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "a costruire la"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "pace,"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "una Casa"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Co"
+            },
+            {
+              "chord": "LA",
+              "lyric": "mune"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "insieme a te."
         }
       ]
     },
@@ -371,27 +447,27 @@
     },
     {
       "t": "c",
-      "v": "RE  FA#-  SOL  (LA)",
-      "anchors": [
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Donna dei nostri"
         },
         {
-          "word": 2,
-          "chord": "FA#-"
+          "chord": "FA#-",
+          "lyric": "giorni"
         },
         {
-          "word": 4,
-          "chord": "SOL",
-          "offset": 0.182,
-          "align": "left"
-        },
-        {
-          "word": 4,
-          "chord": "(LA)",
-          "offset": 1,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "so"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "stienici,"
+            }
+          ]
         }
       ]
     },
@@ -401,25 +477,35 @@
     },
     {
       "t": "c",
-      "v": "SI-  SOL  MI-  LA",
-      "anchors": [
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SI-"
+          "chord": "LA",
+          "lyric": ""
         },
         {
-          "word": 3,
-          "chord": "SOL",
-          "offset": 0.429,
-          "align": "left"
+          "chord": "SI-",
+          "lyric": "guida il nostro"
         },
         {
-          "word": 4,
-          "chord": "MI-"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cam"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mino"
+            }
+          ]
         },
         {
-          "word": 8,
-          "chord": "LA"
+          "chord": "MI-",
+          "lyric": "con la forza di"
+        },
+        {
+          "chord": "LA",
+          "lyric": "quando hai detto \"Sì\"."
         }
       ]
     },
@@ -429,25 +515,27 @@
     },
     {
       "t": "c",
-      "v": "RE  FA#-  SOL  (LA)",
-      "anchors": [
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "RE"
+          "chord": "RE",
+          "lyric": "Insegnaci ad"
         },
         {
-          "word": 2,
-          "chord": "FA#-"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ac"
+            },
+            {
+              "chord": "FA#-",
+              "lyric": "cogliere"
+            }
+          ]
         },
         {
-          "word": 3,
-          "chord": "SOL"
-        },
-        {
-          "word": 3,
-          "chord": "(LA)",
-          "offset": 1,
-          "align": "left"
+          "chord": "SOL",
+          "lyric": "Gesù,"
         }
       ]
     },
@@ -457,27 +545,47 @@
     },
     {
       "t": "c",
-      "v": "SI-  SOL  MI-  LA",
-      "anchors": [
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SI-"
-        },
-        {
-          "word": 2,
-          "chord": "SOL",
-          "offset": 0.286,
-          "align": "left"
-        },
-        {
-          "word": 3,
-          "chord": "MI-"
-        },
-        {
-          "word": 6,
           "chord": "LA",
-          "offset": 0.333,
-          "align": "left"
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "noi saremo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "di"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mora,"
+            }
+          ]
+        },
+        {
+          "chord": "MI-",
+          "lyric": "la più bella"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "poe"
+            },
+            {
+              "chord": "LA",
+              "lyric": "sia"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "dell'anima."
         }
       ]
     },

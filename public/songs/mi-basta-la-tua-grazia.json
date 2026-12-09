@@ -26,16 +26,14 @@
     {
       "t": "c",
       "v": "SOL  LA-",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Quando sono debole,"
         },
         {
-          "word": 2,
           "chord": "LA-",
-          "offset": 0.571,
-          "align": "left"
+          "lyric": "allora sono forte"
         }
       ]
     },
@@ -46,16 +44,26 @@
     {
       "t": "c",
       "v": "DO  SOL",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "DO",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
         },
         {
-          "word": 4,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "tu sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza."
         }
       ]
     },
@@ -66,14 +74,14 @@
     {
       "t": "c",
       "v": "SOL  LA-",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Quando sono triste è"
         },
         {
-          "word": 3,
-          "chord": "LA-"
+          "chord": "LA-",
+          "lyric": "in te che trovo gioia"
         }
       ]
     },
@@ -84,16 +92,26 @@
     {
       "t": "c",
       "v": "DO  SOL",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "DO",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
         },
         {
-          "word": 4,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "tu sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "gioia."
         }
       ]
     },
@@ -104,28 +122,30 @@
     {
       "t": "c",
       "v": "MI-  DO  SOL  RE4  RE",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "MI-"
+          "chord": "MI-",
+          "lyric": "Gesù io confido in"
         },
         {
-          "word": 4,
-          "chord": "DO"
+          "chord": "DO",
+          "lyric": "te,"
         },
         {
-          "word": 5,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Gesù, mi basta la tua"
         },
         {
-          "word": 9,
-          "chord": "RE4"
-        },
-        {
-          "word": 10,
-          "chord": "RE",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "RE4",
+              "lyric": "gra"
+            },
+            {
+              "chord": "RE",
+              "lyric": "zia."
+            }
+          ]
         }
       ]
     },
@@ -143,14 +163,26 @@
     {
       "t": "c",
       "v": "SOL  DO",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 3,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "Sei la mia"
         },
         {
-          "word": 6,
-          "chord": "DO"
+          "chord": "SOL",
+          "lyric": "forza, la mia"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sal"
+            },
+            {
+              "chord": "DO",
+              "lyric": "vezza,"
+            }
+          ]
         }
       ]
     },
@@ -161,14 +193,18 @@
     {
       "t": "c",
       "v": "MI-  RE",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 3,
-          "chord": "MI-"
+          "chord": "",
+          "lyric": "sei la mia"
         },
         {
-          "word": 5,
-          "chord": "RE"
+          "chord": "MI-",
+          "lyric": "pace, sicuro"
+        },
+        {
+          "chord": "RE",
+          "lyric": "rifugio."
         }
       ]
     },
@@ -179,14 +215,26 @@
     {
       "t": "c",
       "v": "SOL  DO",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 2,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "Nella tua"
         },
         {
-          "word": 4,
-          "chord": "DO"
+          "chord": "SOL",
+          "lyric": "grazia voglio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "re"
+            },
+            {
+              "chord": "DO",
+              "lyric": "stare,"
+            }
+          ]
         }
       ]
     },
@@ -196,31 +244,41 @@
     },
     {
       "t": "c",
-      "v": "MI-  RE4  RE",
-      "anchors": [
+      "v": "MI-  RE4  RE  DO  RE",
+      "flowSegments": [
         {
-          "word": 1,
-          "chord": "MI-"
+          "chord": "",
+          "lyric": "Santo"
         },
         {
-          "word": 3,
-          "chord": "RE4"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "gnore,"
+            }
+          ]
         },
         {
-          "word": 4,
-          "chord": "RE",
-          "offset": 1,
-          "align": "left"
+          "chord": "",
+          "lyric": "sempre con"
+        },
+        {
+          "chord": "RE4",
+          "lyric": "te."
+        },
+        {
+          "chord": "RE  DO  RE",
+          "lyric": ""
         }
       ]
     },
     {
       "t": "l",
       "v": "Santo Signore, sempre con te."
-    },
-    {
-      "t": "c",
-      "v": "DO  RE"
     },
     {
       "t": "s"
@@ -243,16 +301,14 @@
     {
       "t": "c",
       "v": "SOL  LA-",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Quando sono povero,"
         },
         {
-          "word": 2,
           "chord": "LA-",
-          "offset": 0.571,
-          "align": "left"
+          "lyric": "allora sono ricco"
         }
       ]
     },
@@ -263,16 +319,26 @@
     {
       "t": "c",
       "v": "DO  SOL",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "DO",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
         },
         {
-          "word": 3,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "ricchezza."
         }
       ]
     },
@@ -283,16 +349,14 @@
     {
       "t": "c",
       "v": "SOL  LA-",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Quando son malato è"
         },
         {
-          "word": 2,
           "chord": "LA-",
-          "offset": 0.667,
-          "align": "left"
+          "lyric": "in te che trovo vita"
         }
       ]
     },
@@ -303,18 +367,34 @@
     {
       "t": "c",
       "v": "DO  SOL",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "DO",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
         },
         {
-          "word": 3,
-          "chord": "SOL",
-          "offset": 0.273,
-          "align": "left"
+          "chord": "",
+          "lyric": "tu sei"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "gua"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "rigione."
+            }
+          ]
         }
       ]
     },
@@ -325,28 +405,30 @@
     {
       "t": "c",
       "v": "MI-  DO  SOL  RE4  RE",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "MI-"
+          "chord": "MI-",
+          "lyric": "Gesù io confido in"
         },
         {
-          "word": 4,
-          "chord": "DO"
+          "chord": "DO",
+          "lyric": "te,"
         },
         {
-          "word": 5,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Gesù, mi basta la tua"
         },
         {
-          "word": 9,
-          "chord": "RE4"
-        },
-        {
-          "word": 10,
-          "chord": "RE",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "RE4",
+              "lyric": "gra"
+            },
+            {
+              "chord": "RE",
+              "lyric": "zia."
+            }
+          ]
         }
       ]
     },
@@ -364,14 +446,26 @@
     {
       "t": "c",
       "v": "SOL  DO",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 3,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "Sei la mia"
         },
         {
-          "word": 6,
-          "chord": "DO"
+          "chord": "SOL",
+          "lyric": "forza, la mia"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sal"
+            },
+            {
+              "chord": "DO",
+              "lyric": "vezza,"
+            }
+          ]
         }
       ]
     },
@@ -382,14 +476,18 @@
     {
       "t": "c",
       "v": "MI-  RE",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 3,
-          "chord": "MI-"
+          "chord": "",
+          "lyric": "sei la mia"
         },
         {
-          "word": 5,
-          "chord": "RE"
+          "chord": "MI-",
+          "lyric": "pace, sicuro"
+        },
+        {
+          "chord": "RE",
+          "lyric": "rifugio."
         }
       ]
     },
@@ -400,14 +498,26 @@
     {
       "t": "c",
       "v": "SOL  DO",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 2,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "Nella tua"
         },
         {
-          "word": 4,
-          "chord": "DO"
+          "chord": "SOL",
+          "lyric": "grazia voglio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "re"
+            },
+            {
+              "chord": "DO",
+              "lyric": "stare,"
+            }
+          ]
         }
       ]
     },
@@ -417,31 +527,41 @@
     },
     {
       "t": "c",
-      "v": "MI-  RE4  RE",
-      "anchors": [
+      "v": "MI-  RE4  RE  (SOL  LA-  DO  RE)",
+      "flowSegments": [
         {
-          "word": 1,
-          "chord": "MI-"
+          "chord": "",
+          "lyric": "Santo"
         },
         {
-          "word": 3,
-          "chord": "RE4"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "gnore,"
+            }
+          ]
         },
         {
-          "word": 4,
-          "chord": "RE",
-          "offset": 1,
-          "align": "left"
+          "chord": "",
+          "lyric": "sempre con"
+        },
+        {
+          "chord": "RE4",
+          "lyric": "te."
+        },
+        {
+          "chord": "RE  (SOL  LA-  DO  RE)",
+          "lyric": ""
         }
       ]
     },
     {
       "t": "l",
       "v": "Santo Signore, sempre con te."
-    },
-    {
-      "t": "c",
-      "v": "(SOL  LA-  DO  RE)"
     },
     {
       "t": "s"
@@ -453,14 +573,26 @@
     {
       "t": "c",
       "v": "SOL  DO",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 3,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "Sei la mia"
         },
         {
-          "word": 6,
-          "chord": "DO"
+          "chord": "SOL",
+          "lyric": "forza, la mia"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sal"
+            },
+            {
+              "chord": "DO",
+              "lyric": "vezza,"
+            }
+          ]
         }
       ]
     },
@@ -471,14 +603,18 @@
     {
       "t": "c",
       "v": "MI-  RE",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 3,
-          "chord": "MI-"
+          "chord": "",
+          "lyric": "sei la mia"
         },
         {
-          "word": 5,
-          "chord": "RE"
+          "chord": "MI-",
+          "lyric": "pace, sicuro"
+        },
+        {
+          "chord": "RE",
+          "lyric": "rifugio."
         }
       ]
     },
@@ -489,14 +625,26 @@
     {
       "t": "c",
       "v": "SOL  DO",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 2,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "Nella tua"
         },
         {
-          "word": 4,
-          "chord": "DO"
+          "chord": "SOL",
+          "lyric": "grazia voglio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "re"
+            },
+            {
+              "chord": "DO",
+              "lyric": "stare,"
+            }
+          ]
         }
       ]
     },
@@ -507,20 +655,34 @@
     {
       "t": "c",
       "v": "MI-  RE4  RE",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 1,
-          "chord": "MI-"
+          "chord": "",
+          "lyric": "Santo"
         },
         {
-          "word": 3,
-          "chord": "RE4"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "gnore,"
+            }
+          ]
         },
         {
-          "word": 4,
+          "chord": "",
+          "lyric": "sempre con"
+        },
+        {
+          "chord": "RE4",
+          "lyric": "te."
+        },
+        {
           "chord": "RE",
-          "offset": 1,
-          "align": "left"
+          "lyric": ""
         }
       ]
     },
@@ -542,16 +704,14 @@
     {
       "t": "c",
       "v": "SOL  LA-",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "SOL"
+          "chord": "SOL",
+          "lyric": "Quando sono debole,"
         },
         {
-          "word": 2,
           "chord": "LA-",
-          "offset": 0.571,
-          "align": "left"
+          "lyric": "allora sono forte"
         }
       ]
     },
@@ -562,16 +722,26 @@
     {
       "t": "c",
       "v": "DO  SOL",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "DO",
-          "offset": 0.429,
-          "align": "left"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
         },
         {
-          "word": 4,
-          "chord": "SOL"
+          "chord": "",
+          "lyric": "tu sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza."
         }
       ]
     },

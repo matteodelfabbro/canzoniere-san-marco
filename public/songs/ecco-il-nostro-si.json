@@ -6,7 +6,7 @@
     "note": "RE",
     "mode": "maggiore"
   },
-  "search": "Ecco il Nostro Sì  Strofa 1  Fra tutte le donne scelta in Nazareth,  sul tuo volto risplende il coraggio di quando hai detto \"Sì\".  Insegna a questo cuore l'umiltà,  il silenzio d'amore, la Speranza nel figlio tuo Gesù  Ritornello  Ecco il nostro Sì, nuova luce che rischiara il giorno,  è bellissimo regalare al mondo la Speranza.  Ecco il nostro Sì, camminiamo insieme a te Maria,  Madre di Gesù, madre dell'umanità  Strofa 2 (accordi come la strofa 1)  Nella tua casa il verbo si rivelò  nel segreto del cuore il respiro del figlio Emmanuel.  Insegna a queste mani la fedeltà,  a costruire la pace, una Casa Comune insieme a te.  Strofa 3 (accordi come la strofa 1)  Donna dei nostri giorni sostienici,  guida il nostro cammino con la forza di quando hai detto \"Sì\".  Insegnaci ad accogliere Gesù,  noi saremo dimora, la più bella poesia dell'anima.",
+  "search": "Ecco il Nostro Sì  Strofa 1  Fra tutte le donne scelta in Nazareth,  sul tuo volto risplende il coraggio di quando hai detto \"Sì\".  Insegna a questo cuore l'umiltà,  il silenzio d'amore, la Speranza nel figlio tuo Gesù  Ritornello  Ecco il nostro Sì, nuova luce che rischiara il giorno,  è bellissimo regalare al mondo la Speranza.  Ecco il nostro Sì, camminiamo insieme a te Maria,  Madre di Gesù, madre dell'umanità  Strofa 2  Nella tua casa il verbo si rivelò  nel segreto del cuore il respiro del figlio Emmanuel.  Insegna a queste mani la fedeltà,  a costruire la pace, una Casa Comune insieme a te.  Strofa 3  Donna dei nostri giorni sostienici,  guida il nostro cammino con la forza di quando hai detto \"Sì\".  Insegnaci ad accogliere Gesù,  noi saremo dimora, la più bella poesia dell'anima.",
   "lines": [
     {
       "t": "h",
@@ -250,19 +250,113 @@
     },
     {
       "t": "h",
-      "v": "Strofa 2 (accordi come la strofa 1)"
+      "v": "Strofa 2"
+    },
+    {
+      "t": "c",
+      "v": "RE  FA#-  SOL  (LA)",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 2,
+          "chord": "FA#-"
+        },
+        {
+          "word": 6,
+          "chord": "SOL"
+        },
+        {
+          "word": 6,
+          "chord": "(LA)",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
       "v": "Nella tua casa il verbo si rivelò"
     },
     {
+      "t": "c",
+      "v": "SI-  SOL  MI-  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SI-"
+        },
+        {
+          "word": 3,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "MI-"
+        },
+        {
+          "word": 7,
+          "chord": "LA"
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "nel segreto del cuore il respiro del figlio Emmanuel."
     },
     {
+      "t": "c",
+      "v": "RE  FA#-  SOL  (LA)",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 2,
+          "chord": "FA#-"
+        },
+        {
+          "word": 4,
+          "chord": "SOL"
+        },
+        {
+          "word": 5,
+          "chord": "(LA)",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "Insegna a queste mani la fedeltà,"
+    },
+    {
+      "t": "c",
+      "v": "SI-  SOL  MI-  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SI-"
+        },
+        {
+          "word": 3,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "MI-"
+        },
+        {
+          "word": 6,
+          "chord": "LA",
+          "offset": 0.333,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
@@ -273,19 +367,119 @@
     },
     {
       "t": "h",
-      "v": "Strofa 3 (accordi come la strofa 1)"
+      "v": "Strofa 3"
+    },
+    {
+      "t": "c",
+      "v": "RE  FA#-  SOL  (LA)",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 2,
+          "chord": "FA#-"
+        },
+        {
+          "word": 4,
+          "chord": "SOL",
+          "offset": 0.182,
+          "align": "left"
+        },
+        {
+          "word": 4,
+          "chord": "(LA)",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
       "v": "Donna dei nostri giorni sostienici,"
     },
     {
+      "t": "c",
+      "v": "SI-  SOL  MI-  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SI-"
+        },
+        {
+          "word": 3,
+          "chord": "SOL",
+          "offset": 0.429,
+          "align": "left"
+        },
+        {
+          "word": 4,
+          "chord": "MI-"
+        },
+        {
+          "word": 8,
+          "chord": "LA"
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "guida il nostro cammino con la forza di quando hai detto \"Sì\"."
     },
     {
+      "t": "c",
+      "v": "RE  FA#-  SOL  (LA)",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 2,
+          "chord": "FA#-"
+        },
+        {
+          "word": 3,
+          "chord": "SOL"
+        },
+        {
+          "word": 3,
+          "chord": "(LA)",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "Insegnaci ad accogliere Gesù,"
+    },
+    {
+      "t": "c",
+      "v": "SI-  SOL  MI-  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SI-"
+        },
+        {
+          "word": 2,
+          "chord": "SOL",
+          "offset": 0.286,
+          "align": "left"
+        },
+        {
+          "word": 3,
+          "chord": "MI-"
+        },
+        {
+          "word": 6,
+          "chord": "LA",
+          "offset": 0.333,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",

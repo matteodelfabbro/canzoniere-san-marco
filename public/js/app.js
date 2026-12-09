@@ -573,6 +573,78 @@ function songScore(song,query){
   return score;
 }
 
+// Gruppi di pertinenza per l'ordine dei risultati: 3 = il titolo comincia
+// con la ricerca, 2 = la ricerca sta tutta nel titolo, 1 = titolo +
+// sottotitolo (autore), 0 = solo nel testo.
+function searchTier(song,query){
+  const q=normalizeSearch(query);
+  if(q&&normalizeSearch(song.title).startsWith(q))return 3;
+  if(allQueryTokensMatch(q,song.title||''))return 2;
+  if(allQueryTokensMatch(q,[song.title,song.sub].filter(Boolean).join(' ')))return 1;
+  return 0;
+}
+
+// Popolarità dei canti (aperture di tutti, Firestore songStats), usata per
+// ordinare i risultati dentro ogni gruppo. Copia in localStorage per l'offline.
+const SONG_POPULARITY_KEY='songPopularityV1';
+let songPopularity=(()=>{
+  try{return JSON.parse(localStorage.getItem(SONG_POPULARITY_KEY)||'{}')||{};}
+  catch(error){return {};}
+})();
+let songPopularityRequested=false;
+function loadSongPopularity(){
+  if(songPopularityRequested||!db)return;
+  songPopularityRequested=true;
+  db.collection('songStats').get()
+    .then(snapshot=>{
+      const counts={};
+      snapshot.forEach(doc=>{
+        const n=Number(doc.data()?.openCount)||0;
+        if(n>0)counts[doc.id]=n;
+      });
+      songPopularity=counts;
+      try{localStorage.setItem(SONG_POPULARITY_KEY,JSON.stringify(counts));}catch(error){/* spazio pieno */}
+      if(search&&search.value.trim()&&listMode!=='setlist')renderTiles();
+    })
+    .catch(error=>{
+      songPopularityRequested=false;
+      console.warn('Popolarità canti non disponibile.',error);
+    });
+}
+function localSongUse(){
+  try{return JSON.parse(localStorage.getItem('rdSongUse')||'{}')||{};}
+  catch(error){return {};}
+}
+// Ordine dei risultati: prima la pertinenza (titolo > autore > testo), poi i
+// canti più aperti da tutti, poi quelli più aperti su questo dispositivo.
+// La ricerca per numero del libretto resta ordinata per numero.
+function searchResultComparator(query){
+  const use=localSongUse();
+  const cache=new Map();
+  const info=song=>{
+    if(!cache.has(song)){
+      cache.set(song,{
+        score:songScore(song,query),
+        tier:searchTier(song,query),
+        global:Number(songPopularity[song.id])||0,
+        local:Number(use[song.id]?.n)||0
+      });
+    }
+    return cache.get(song);
+  };
+  if(bookNumberQuery(query)){
+    return (a,b)=>info(b.song).score-info(a.song).score||compareSongTitles(a,b);
+  }
+  return (a,b)=>{
+    const x=info(a.song),y=info(b.song);
+    return y.tier-x.tier
+      || y.global-x.global
+      || y.local-x.local
+      || y.score-x.score
+      || compareSongTitles(a,b);
+  };
+}
+
 function songMatches(song,query){
   const q=normalizeSearch(query);
   if(!q)return true;
@@ -1502,7 +1574,8 @@ function renderTiles(filter=search.value){
   }
 
   if(query && listMode!=='setlist' && !easterEggActive){
-    ordered.sort((a,b)=>songScore(b.song,query)-songScore(a.song,query)||compareSongTitles(a,b));
+    loadSongPopularity();
+    ordered.sort(searchResultComparator(query));
   }
 
   ordered.forEach(({song,i})=>{

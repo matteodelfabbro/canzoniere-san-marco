@@ -6,7 +6,7 @@
     "note": "SOL",
     "mode": "maggiore"
   },
-  "search": "Mi Basta la Tua Grazia  Intro  Strofa 1 Quando      sono   debole,   allora  sono   forte perché,   tu  sei la mia   forza. Quando      sono   triste è in te  che  trovo   gioia perché,   tu  sei la mia   gioia. Gesù   io  confido   in  te,  Gesù,  mi   basta  la tua  grazia.  Ritornello Sei  la mia  forza,  la mia   salvezza,       sei la mia   pace,  sicuro   rifugio.       Nella   tua  grazia  voglio   restare,       Santo   Signore,   sempre    con   te.  Interludio  Strofa 2 Quando      sono   povero,    allora  sono   ricco perché,   sei la  mia  ricchezza. Quando      son  malato    è in te  che  trovo   vita perché,   tu  sei guarigione. Gesù   io  confido   in  te, Gesù,   mi  basta  la tua  grazia.  Ritornello finale (x2) Sei  la mia  forza,  la mia   salvezza,       sei la mia   pace,  sicuro   rifugio.       Nella   tua  grazia  voglio   restare,       Santo   Signore,   sempre    con   te.       Sei la mia   forza,  la mia   salvezza,       sei la mia   pace,  sicuro   rifugio.       Nella   tua  grazia  voglio   restare,       Santo   Signore,   sempre    con   te.  Finale",
+  "search": "Mi Basta la Tua Grazia  Intro  Strofa 1  Quando sono debole, allora sono forte  perché, tu sei la mia forza.  Quando sono triste è in te che trovo gioia  perché, tu sei la mia gioia.  Gesù io confido in te, Gesù, mi basta la tua grazia.  Ritornello  Sei la mia forza, la mia salvezza,  sei la mia pace, sicuro rifugio.  Nella tua grazia voglio restare,  Santo Signore, sempre con te.  Interludio  Strofa 2  Quando sono povero, allora sono ricco  perché, sei la mia ricchezza.  Quando son malato è in te che trovo vita  perché, tu sei guarigione.  Gesù io confido in te, Gesù, mi basta la tua grazia.  Ritornello  Sei la mia forza, la mia salvezza,  sei la mia pace, sicuro rifugio.  Nella tua grazia voglio restare,  Santo Signore, sempre con te.  Ritornello (x2)  Sei la mia forza, la mia salvezza,  sei la mia pace, sicuro rifugio.  Nella tua grazia voglio restare,  Santo Signore, sempre con te.  Finale  Quando sono debole, allora sono forte  perché, tu sei la mia forza.",
   "lines": [
     {
       "t": "h",
@@ -14,7 +14,7 @@
     },
     {
       "t": "c",
-      "v": "SOL    LA-   DO    SOL"
+      "v": "SOL  LA-  DO  SOL"
     },
     {
       "t": "s"
@@ -25,43 +25,113 @@
     },
     {
       "t": "c",
-      "v": "SOL                         LA-"
+      "v": "SOL  LA-",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SOL"
+        },
+        {
+          "word": 2,
+          "chord": "LA-",
+          "offset": 0.571,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      sono   debole,   allora  sono   forte"
+      "v": "Quando sono debole, allora sono forte"
     },
     {
       "t": "c",
-      "v": "     DO                   SOL"
+      "v": "DO  SOL",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "DO",
+          "offset": 0.429,
+          "align": "left"
+        },
+        {
+          "word": 4,
+          "chord": "SOL"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   tu  sei la mia   forza."
+      "v": "perché, tu sei la mia forza."
     },
     {
       "t": "c",
-      "v": "SOL                       LA-"
+      "v": "SOL  LA-",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SOL"
+        },
+        {
+          "word": 3,
+          "chord": "LA-"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      sono   triste è in te  che  trovo   gioia"
+      "v": "Quando sono triste è in te che trovo gioia"
     },
     {
       "t": "c",
-      "v": "     DO                   SOL"
+      "v": "DO  SOL",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "DO",
+          "offset": 0.429,
+          "align": "left"
+        },
+        {
+          "word": 4,
+          "chord": "SOL"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   tu  sei la mia   gioia."
+      "v": "perché, tu sei la mia gioia."
     },
     {
       "t": "c",
-      "v": "    MI-                  DO      SOL                       RE4  RE"
+      "v": "MI-  DO  SOL  RE4  RE",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "MI-"
+        },
+        {
+          "word": 4,
+          "chord": "DO"
+        },
+        {
+          "word": 5,
+          "chord": "SOL"
+        },
+        {
+          "word": 9,
+          "chord": "RE4"
+        },
+        {
+          "word": 10,
+          "chord": "RE",
+          "offset": 0.429,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Gesù   io  confido   in  te,  Gesù,  mi   basta  la tua  grazia."
+      "v": "Gesù io confido in te, Gesù, mi basta la tua grazia."
     },
     {
       "t": "s"
@@ -72,35 +142,85 @@
     },
     {
       "t": "c",
-      "v": "                    SOL                DO"
+      "v": "SOL  DO",
+      "anchors": [
+        {
+          "word": 3,
+          "chord": "SOL"
+        },
+        {
+          "word": 6,
+          "chord": "DO"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Sei  la mia  forza,  la mia   salvezza,"
+      "v": "Sei la mia forza, la mia salvezza,"
     },
     {
       "t": "c",
-      "v": "                   MI-                RE"
+      "v": "MI-  RE",
+      "anchors": [
+        {
+          "word": 3,
+          "chord": "MI-"
+        },
+        {
+          "word": 5,
+          "chord": "RE"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      sei la mia   pace,  sicuro   rifugio."
+      "v": "sei la mia pace, sicuro rifugio."
     },
     {
       "t": "c",
-      "v": "                   SOL                DO"
+      "v": "SOL  DO",
+      "anchors": [
+        {
+          "word": 2,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "DO"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Nella   tua  grazia  voglio   restare,"
+      "v": "Nella tua grazia voglio restare,"
     },
     {
       "t": "c",
-      "v": "                 MI-                      RE4   RE        DO    RE"
+      "v": "MI-  RE4  RE",
+      "anchors": [
+        {
+          "word": 1,
+          "chord": "MI-"
+        },
+        {
+          "word": 3,
+          "chord": "RE4"
+        },
+        {
+          "word": 4,
+          "chord": "RE",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Santo   Signore,   sempre    con   te."
+      "v": "Santo Signore, sempre con te."
+    },
+    {
+      "t": "c",
+      "v": "DO  RE"
     },
     {
       "t": "s"
@@ -111,7 +231,7 @@
     },
     {
       "t": "c",
-      "v": "SOL   LA-   DO    SOL"
+      "v": "SOL  LA-  DO  SOL"
     },
     {
       "t": "s"
@@ -122,114 +242,295 @@
     },
     {
       "t": "c",
-      "v": "SOL                         LA-"
+      "v": "SOL  LA-",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SOL"
+        },
+        {
+          "word": 2,
+          "chord": "LA-",
+          "offset": 0.571,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      sono   povero,    allora  sono   ricco"
+      "v": "Quando sono povero, allora sono ricco"
     },
     {
       "t": "c",
-      "v": "     DO               SOL"
+      "v": "DO  SOL",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "DO",
+          "offset": 0.429,
+          "align": "left"
+        },
+        {
+          "word": 3,
+          "chord": "SOL"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   sei la  mia  ricchezza."
+      "v": "perché, sei la mia ricchezza."
     },
     {
       "t": "c",
-      "v": "SOL                      LA-"
+      "v": "SOL  LA-",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SOL"
+        },
+        {
+          "word": 2,
+          "chord": "LA-",
+          "offset": 0.667,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      son  malato    è in te  che  trovo   vita"
+      "v": "Quando son malato è in te che trovo vita"
     },
     {
       "t": "c",
-      "v": "     DO                   SOL"
+      "v": "DO  SOL",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "DO",
+          "offset": 0.429,
+          "align": "left"
+        },
+        {
+          "word": 3,
+          "chord": "SOL",
+          "offset": 0.273,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   tu  sei guarigione."
+      "v": "perché, tu sei guarigione."
     },
     {
       "t": "c",
-      "v": "    MI-                  DO      SOL                      RE4   RE"
+      "v": "MI-  DO  SOL  RE4  RE",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "MI-"
+        },
+        {
+          "word": 4,
+          "chord": "DO"
+        },
+        {
+          "word": 5,
+          "chord": "SOL"
+        },
+        {
+          "word": 9,
+          "chord": "RE4"
+        },
+        {
+          "word": 10,
+          "chord": "RE",
+          "offset": 0.429,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Gesù   io  confido   in  te, Gesù,   mi  basta  la tua  grazia."
+      "v": "Gesù io confido in te, Gesù, mi basta la tua grazia."
     },
     {
       "t": "s"
     },
     {
       "t": "h",
-      "v": "Ritornello finale (x2)"
+      "v": "Ritornello"
     },
     {
       "t": "c",
-      "v": "                    SOL                DO"
+      "v": "SOL  DO",
+      "anchors": [
+        {
+          "word": 3,
+          "chord": "SOL"
+        },
+        {
+          "word": 6,
+          "chord": "DO"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Sei  la mia  forza,  la mia   salvezza,"
+      "v": "Sei la mia forza, la mia salvezza,"
     },
     {
       "t": "c",
-      "v": "                   MI-                RE"
+      "v": "MI-  RE",
+      "anchors": [
+        {
+          "word": 3,
+          "chord": "MI-"
+        },
+        {
+          "word": 5,
+          "chord": "RE"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      sei la mia   pace,  sicuro   rifugio."
+      "v": "sei la mia pace, sicuro rifugio."
     },
     {
       "t": "c",
-      "v": "                   SOL                DO"
+      "v": "SOL  DO",
+      "anchors": [
+        {
+          "word": 2,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "DO"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Nella   tua  grazia  voglio   restare,"
+      "v": "Nella tua grazia voglio restare,"
     },
     {
       "t": "c",
-      "v": "                 MI-                      RE4   RE     (SOL   LA-   DO    RE)"
+      "v": "MI-  RE4  RE",
+      "anchors": [
+        {
+          "word": 1,
+          "chord": "MI-"
+        },
+        {
+          "word": 3,
+          "chord": "RE4"
+        },
+        {
+          "word": 4,
+          "chord": "RE",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Santo   Signore,   sempre    con   te."
+      "v": "Santo Signore, sempre con te."
     },
     {
       "t": "c",
-      "v": "                    SOL                DO"
+      "v": "(SOL  LA-  DO  RE)"
     },
     {
-      "t": "l",
-      "v": "      Sei la mia   forza,  la mia   salvezza,"
+      "t": "s"
     },
     {
-      "t": "c",
-      "v": "                   MI-                RE"
-    },
-    {
-      "t": "l",
-      "v": "      sei la mia   pace,  sicuro   rifugio."
+      "t": "h",
+      "v": "Ritornello (x2)"
     },
     {
       "t": "c",
-      "v": "                   SOL                DO"
+      "v": "SOL  DO",
+      "anchors": [
+        {
+          "word": 3,
+          "chord": "SOL"
+        },
+        {
+          "word": 6,
+          "chord": "DO"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Nella   tua  grazia  voglio   restare,"
+      "v": "Sei la mia forza, la mia salvezza,"
     },
     {
       "t": "c",
-      "v": "                 MI-                      RE4   RE"
+      "v": "MI-  RE",
+      "anchors": [
+        {
+          "word": 3,
+          "chord": "MI-"
+        },
+        {
+          "word": 5,
+          "chord": "RE"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Santo   Signore,   sempre    con   te."
+      "v": "sei la mia pace, sicuro rifugio."
+    },
+    {
+      "t": "c",
+      "v": "SOL  DO",
+      "anchors": [
+        {
+          "word": 2,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "DO"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Nella tua grazia voglio restare,"
+    },
+    {
+      "t": "c",
+      "v": "MI-  RE4  RE",
+      "anchors": [
+        {
+          "word": 1,
+          "chord": "MI-"
+        },
+        {
+          "word": 3,
+          "chord": "RE4"
+        },
+        {
+          "word": 4,
+          "chord": "RE",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Santo Signore, sempre con te."
+    },
+    {
+      "t": "c",
+      "v": "DO"
     },
     {
       "t": "s"
@@ -240,7 +541,43 @@
     },
     {
       "t": "c",
-      "v": "DO"
+      "v": "SOL  LA-",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SOL"
+        },
+        {
+          "word": 2,
+          "chord": "LA-",
+          "offset": 0.571,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Quando sono debole, allora sono forte"
+    },
+    {
+      "t": "c",
+      "v": "DO  SOL",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "DO",
+          "offset": 0.429,
+          "align": "left"
+        },
+        {
+          "word": 4,
+          "chord": "SOL"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "perché, tu sei la mia forza."
     }
   ],
   "id": "mi-basta-la-tua-grazia"

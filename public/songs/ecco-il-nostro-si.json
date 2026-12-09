@@ -3,10 +3,10 @@
   "sub": "",
   "capo": null,
   "key": {
-    "note": "DO",
+    "note": "RE",
     "mode": "maggiore"
   },
-  "search": "Ecco il Nostro Sì  Strofa 1 Fra  tutte le  donne    scelta in  Nazareth,          sul tuo  volto   risplende     il coraggio   di  quando    hai  detto   \"Sì\".       Insegna    a questo   cuore   l'umiltà,          il silenzio d'amore,        la Speranza     nel figlio  tuo  Gesù  Ritornello Ecco   il nostro  Sì,  nuova    luce che   rischiara  il giorno,               è  bellissimo   regalare   al mondo     la Speranza.               Ecco   il nostro  Sì,  camminiamo       insieme    a te Maria,               Madre     di Gesù,   madre    dell'umanità  Strofa 2 Nella   tua  casa  il verbo  si rivelò     nel  segreto   del  cuore   il respiro  del figlio  Emmanuel.     Insegna   a  queste   mani   la fedeltà,     a costruire   la pace,   una  Casa   Comune      insieme   a  te.  Strofa 3 Donna     dei nostri  giorni   sostienici,     guida   il nostro  cammino      con   la forza  di quando     hai  detto  \"Sì\".     Insegnaci   ad  accogliere    Gesù,     noi  saremo    dimora,    la più  bella  poesia   dell'anima.",
+  "search": "Ecco il Nostro Sì  Strofa 1  Fra tutte le donne scelta in Nazareth,  sul tuo volto risplende il coraggio di quando hai detto \"Sì\".  Insegna a questo cuore l'umiltà,  il silenzio d'amore, la Speranza nel figlio tuo Gesù  Ritornello  Ecco il nostro Sì, nuova luce che rischiara il giorno,  è bellissimo regalare al mondo la Speranza.  Ecco il nostro Sì, camminiamo insieme a te Maria,  Madre di Gesù, madre dell'umanità  Strofa 2 (accordi come la strofa 1)  Nella tua casa il verbo si rivelò  nel segreto del cuore il respiro del figlio Emmanuel.  Insegna a queste mani la fedeltà,  a costruire la pace, una Casa Comune insieme a te.  Strofa 3 (accordi come la strofa 1)  Donna dei nostri giorni sostienici,  guida il nostro cammino con la forza di quando hai detto \"Sì\".  Insegnaci ad accogliere Gesù,  noi saremo dimora, la più bella poesia dell'anima.",
   "lines": [
     {
       "t": "h",
@@ -14,35 +14,115 @@
     },
     {
       "t": "c",
-      "v": "RE               FA#-               SOL"
+      "v": "RE  FA#-  SOL  (LA)",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 3,
+          "chord": "FA#-"
+        },
+        {
+          "word": 6,
+          "chord": "SOL"
+        },
+        {
+          "word": 6,
+          "chord": "(LA)",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Fra  tutte le  donne    scelta in  Nazareth,"
+      "v": "Fra tutte le donne scelta in Nazareth,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-                  SOL      MI-                 LA"
+      "v": "SI-  SOL  MI-  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SI-"
+        },
+        {
+          "word": 3,
+          "chord": "SOL",
+          "offset": 0.222,
+          "align": "left"
+        },
+        {
+          "word": 4,
+          "chord": "MI-"
+        },
+        {
+          "word": 7,
+          "chord": "LA"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "         sul tuo  volto   risplende     il coraggio   di  quando    hai  detto   \"Sì\"."
+      "v": "sul tuo volto risplende il coraggio di quando hai detto \"Sì\"."
     },
     {
       "t": "c",
-      "v": "   RE              FA#-             SOL"
+      "v": "RE  FA#-  SOL  (LA)",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 2,
+          "chord": "FA#-"
+        },
+        {
+          "word": 4,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "(LA)",
+          "offset": 1,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Insegna    a questo   cuore   l'umiltà,"
+      "v": "Insegna a questo cuore l'umiltà,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-              SOL     MI-                     LA"
+      "v": "SI-  SOL  MI-  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "SI-"
+        },
+        {
+          "word": 2,
+          "chord": "SOL",
+          "offset": 0.375,
+          "align": "left"
+        },
+        {
+          "word": 3,
+          "chord": "MI-"
+        },
+        {
+          "word": 6,
+          "chord": "LA"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "         il silenzio d'amore,        la Speranza     nel figlio  tuo  Gesù"
+      "v": "il silenzio d'amore, la Speranza nel figlio tuo Gesù"
     },
     {
       "t": "s"
@@ -53,113 +133,163 @@
     },
     {
       "t": "c",
-      "v": "              RE                 MI-7          SOL           LA"
+      "v": "RE  MI-7  SOL  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 3,
+          "chord": "MI-7"
+        },
+        {
+          "word": 5,
+          "chord": "SOL"
+        },
+        {
+          "word": 7,
+          "chord": "LA",
+          "offset": 0.222,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Ecco   il nostro  Sì,  nuova    luce che   rischiara  il giorno,"
+      "v": "Ecco il nostro Sì, nuova luce che rischiara il giorno,"
     },
     {
       "t": "c",
-      "v": "              FA#-         SOL      MI-7               LA"
+      "v": "FA#-  SOL  MI-7  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "FA#-"
+        },
+        {
+          "word": 1,
+          "chord": "SOL",
+          "offset": 0.8,
+          "align": "left"
+        },
+        {
+          "word": 2,
+          "chord": "MI-7",
+          "offset": 0.5,
+          "align": "left"
+        },
+        {
+          "word": 5,
+          "chord": "LA"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "              è  bellissimo   regalare   al mondo     la Speranza."
+      "v": "è bellissimo regalare al mondo la Speranza."
     },
     {
       "t": "c",
-      "v": "              RE                 MI-7           SOL               LA"
+      "v": "RE  MI-7  SOL  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "RE"
+        },
+        {
+          "word": 3,
+          "chord": "MI-7"
+        },
+        {
+          "word": 4,
+          "chord": "SOL",
+          "offset": 0.5,
+          "align": "left"
+        },
+        {
+          "word": 7,
+          "chord": "LA"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "              Ecco   il nostro  Sì,  camminiamo       insieme    a te Maria,"
+      "v": "Ecco il nostro Sì, camminiamo insieme a te Maria,"
     },
     {
       "t": "c",
-      "v": "              FA#-           SOL            MI-7           LA"
+      "v": "FA#-  SOL  MI-7  LA",
+      "anchors": [
+        {
+          "word": 0,
+          "chord": "FA#-"
+        },
+        {
+          "word": 2,
+          "chord": "SOL"
+        },
+        {
+          "word": 4,
+          "chord": "MI-7"
+        },
+        {
+          "word": 4,
+          "chord": "LA",
+          "offset": 0.833,
+          "align": "left"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "              Madre     di Gesù,   madre    dell'umanità"
+      "v": "Madre di Gesù, madre dell'umanità"
     },
     {
       "t": "s"
     },
     {
       "t": "h",
-      "v": "Strofa 2"
-    },
-    {
-      "t": "c",
-      "v": "RE               FA#-               SOL"
+      "v": "Strofa 2 (accordi come la strofa 1)"
     },
     {
       "t": "l",
-      "v": "Nella   tua  casa  il verbo  si rivelò"
-    },
-    {
-      "t": "c",
-      "v": "   LA    SI-                  SOL      MI-                 LA"
+      "v": "Nella tua casa il verbo si rivelò"
     },
     {
       "t": "l",
-      "v": "    nel  segreto   del  cuore   il respiro  del figlio  Emmanuel."
-    },
-    {
-      "t": "c",
-      "v": "   RE              FA#-             SOL"
+      "v": "nel segreto del cuore il respiro del figlio Emmanuel."
     },
     {
       "t": "l",
-      "v": "    Insegna   a  queste   mani   la fedeltà,"
-    },
-    {
-      "t": "c",
-      "v": "   LA    SI-              SOL     MI-                     LA"
+      "v": "Insegna a queste mani la fedeltà,"
     },
     {
       "t": "l",
-      "v": "    a costruire   la pace,   una  Casa   Comune      insieme   a  te."
+      "v": "a costruire la pace, una Casa Comune insieme a te."
     },
     {
       "t": "s"
     },
     {
       "t": "h",
-      "v": "Strofa 3"
-    },
-    {
-      "t": "c",
-      "v": "RE               FA#-               SOL"
+      "v": "Strofa 3 (accordi come la strofa 1)"
     },
     {
       "t": "l",
-      "v": "Donna     dei nostri  giorni   sostienici,"
-    },
-    {
-      "t": "c",
-      "v": "   LA    SI-                  SOL      MI-                 LA"
+      "v": "Donna dei nostri giorni sostienici,"
     },
     {
       "t": "l",
-      "v": "    guida   il nostro  cammino      con   la forza  di quando     hai  detto  \"Sì\"."
-    },
-    {
-      "t": "c",
-      "v": "   RE              FA#-             SOL"
+      "v": "guida il nostro cammino con la forza di quando hai detto \"Sì\"."
     },
     {
       "t": "l",
-      "v": "    Insegnaci   ad  accogliere    Gesù,"
-    },
-    {
-      "t": "c",
-      "v": "   LA    SI-              SOL     MI-                     LA"
+      "v": "Insegnaci ad accogliere Gesù,"
     },
     {
       "t": "l",
-      "v": "    noi  saremo    dimora,    la più  bella  poesia   dell'anima."
+      "v": "noi saremo dimora, la più bella poesia dell'anima."
     }
   ],
   "id": "ecco-il-nostro-si"

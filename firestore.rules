@@ -79,9 +79,11 @@ service cloud.firestore {
 
       function validPreferences(data) {
         return data.keys().hasAll(['favoriteSongIds', 'updatedAt']) &&
-          data.keys().hasOnly(['favoriteSongIds', 'updatedAt']) &&
+          data.keys().hasOnly(['favoriteSongIds', 'updatedAt', 'songOpens']) &&
           data.favoriteSongIds is list && data.favoriteSongIds.size() <= 500 &&
-          data.updatedAt is timestamp;
+          data.updatedAt is timestamp &&
+          (!('songOpens' in data) ||
+            (data.songOpens is map && data.songOpens.size() <= 500));
       }
 
       allow get: if signedIn() && userId == request.auth.uid;

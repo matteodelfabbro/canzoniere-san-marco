@@ -615,9 +615,10 @@ function localSongUse(){
   try{return JSON.parse(localStorage.getItem('rdSongUse')||'{}')||{};}
   catch(error){return {};}
 }
-// Ordine dei risultati: prima la pertinenza (titolo > autore > testo), poi i
-// canti più aperti da tutti, poi quelli più aperti su questo dispositivo.
+// Ordine dei risultati: prima la pertinenza (titolo > autore > testo), poi la
+// popolarità: aperture di tutti + aperture su questo dispositivo (peso maggiore).
 // La ricerca per numero del libretto resta ordinata per numero.
+const LOCAL_USE_WEIGHT=5;
 function searchResultComparator(query){
   const use=localSongUse();
   const cache=new Map();
@@ -626,8 +627,8 @@ function searchResultComparator(query){
       cache.set(song,{
         score:songScore(song,query),
         tier:searchTier(song,query),
-        global:Number(songPopularity[song.id])||0,
-        local:Number(use[song.id]?.n)||0
+        // Ogni apertura su questo dispositivo vale come 5 di tutti.
+        popularity:(Number(songPopularity[song.id])||0)+LOCAL_USE_WEIGHT*(Number(use[song.id]?.n)||0)
       });
     }
     return cache.get(song);
@@ -638,8 +639,7 @@ function searchResultComparator(query){
   return (a,b)=>{
     const x=info(a.song),y=info(b.song);
     return y.tier-x.tier
-      || y.global-x.global
-      || y.local-x.local
+      || y.popularity-x.popularity
       || y.score-x.score
       || compareSongTitles(a,b);
   };

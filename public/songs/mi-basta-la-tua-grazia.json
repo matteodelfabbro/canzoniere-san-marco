@@ -6,7 +6,7 @@
     "note": "SOL",
     "mode": "maggiore"
   },
-  "search": "Mi Basta la Tua Grazia  Intro  Strofa 1 Quando      sono   debole,   allora  sono   forte perché,   tu  sei la mia   forza. Quando      sono   triste è in te  che  trovo   gioia perché,   tu  sei la mia   gioia. Gesù   io  confido   in  te,  Gesù,  mi   basta  la tua  grazia.  Ritornello Sei  la mia  forza,  la mia   salvezza,       sei la mia   pace,  sicuro   rifugio.       Nella   tua  grazia  voglio   restare,       Santo   Signore,   sempre    con   te.  Interludio  Strofa 2 Quando      sono   povero,    allora  sono   ricco perché,   sei la  mia  ricchezza. Quando      son  malato    è in te  che  trovo   vita perché,   tu  sei guarigione. Gesù   io  confido   in  te, Gesù,   mi  basta  la tua  grazia.  Ritornello finale (x2) Sei  la mia  forza,  la mia   salvezza,       sei la mia   pace,  sicuro   rifugio.       Nella   tua  grazia  voglio   restare,       Santo   Signore,   sempre    con   te.       Sei la mia   forza,  la mia   salvezza,       sei la mia   pace,  sicuro   rifugio.       Nella   tua  grazia  voglio   restare,       Santo   Signore,   sempre    con   te.  Finale",
+  "search": "Mi Basta la Tua Grazia  Intro  Strofa 1  Quando sono debole, allora sono forte  perché, tu sei la mia forza.  Quando sono triste è in te che trovo gioia  perché, tu sei la mia gioia.  Gesù io confido in te, Gesù, mi basta la tua grazia.  Ritornello  Sei la mia forza, la mia salvezza,  sei la mia pace, sicuro rifugio.  Nella tua grazia voglio restare,  Santo Signore, sempre con te.  Interludio  Strofa 2  Quando sono povero, allora sono ricco  perché, sei la mia ricchezza.  Quando son malato è in te che trovo vita  perché, tu sei guarigione.  Gesù io confido in te, Gesù, mi basta la tua grazia.  Ritornello  Sei la mia forza, la mia salvezza,  sei la mia pace, sicuro rifugio.  Nella tua grazia voglio restare,  Santo Signore, sempre con te.  Ritornello (x2)  Sei la mia forza, la mia salvezza,  sei la mia pace, sicuro rifugio.  Nella tua grazia voglio restare,  Santo Signore, sempre con te.  Finale  Quando sono debole, allora sono forte  perché, tu sei la mia forza.",
   "lines": [
     {
       "t": "h",
@@ -14,7 +14,7 @@
     },
     {
       "t": "c",
-      "v": "SOL    LA-   DO    SOL"
+      "v": "SOL  LA-  DO  SOL"
     },
     {
       "t": "s"
@@ -25,43 +25,133 @@
     },
     {
       "t": "c",
-      "v": "SOL                         LA-"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Quando sono debole,"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "allora sono forte"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      sono   debole,   allora  sono   forte"
+      "v": "Quando sono debole, allora sono forte"
     },
     {
       "t": "c",
-      "v": "     DO                   SOL"
+      "v": "DO  SOL",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "tu sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   tu  sei la mia   forza."
+      "v": "perché, tu sei la mia forza."
     },
     {
       "t": "c",
-      "v": "SOL                       LA-"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Quando sono triste è"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "in te che trovo gioia"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      sono   triste è in te  che  trovo   gioia"
+      "v": "Quando sono triste è in te che trovo gioia"
     },
     {
       "t": "c",
-      "v": "     DO                   SOL"
+      "v": "DO  SOL",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "tu sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "gioia."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   tu  sei la mia   gioia."
+      "v": "perché, tu sei la mia gioia."
     },
     {
       "t": "c",
-      "v": "    MI-                  DO      SOL                       RE4  RE"
+      "v": "MI-  DO  SOL  RE4  RE",
+      "flowSegments": [
+        {
+          "chord": "MI-",
+          "lyric": "Gesù io confido in"
+        },
+        {
+          "chord": "DO",
+          "lyric": "te,"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Gesù, mi basta la tua"
+        },
+        {
+          "parts": [
+            {
+              "chord": "RE4",
+              "lyric": "gra"
+            },
+            {
+              "chord": "RE",
+              "lyric": "zia."
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Gesù   io  confido   in  te,  Gesù,  mi   basta  la tua  grazia."
+      "v": "Gesù io confido in te, Gesù, mi basta la tua grazia."
     },
     {
       "t": "s"
@@ -72,35 +162,123 @@
     },
     {
       "t": "c",
-      "v": "                    SOL                DO"
+      "v": "SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza, la mia"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sal"
+            },
+            {
+              "chord": "DO",
+              "lyric": "vezza,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Sei  la mia  forza,  la mia   salvezza,"
+      "v": "Sei la mia forza, la mia salvezza,"
     },
     {
       "t": "c",
-      "v": "                   MI-                RE"
+      "v": "MI-  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "sei la mia"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "pace, sicuro"
+        },
+        {
+          "chord": "RE",
+          "lyric": "rifugio."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      sei la mia   pace,  sicuro   rifugio."
+      "v": "sei la mia pace, sicuro rifugio."
     },
     {
       "t": "c",
-      "v": "                   SOL                DO"
+      "v": "SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Nella tua"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "grazia voglio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "re"
+            },
+            {
+              "chord": "DO",
+              "lyric": "stare,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Nella   tua  grazia  voglio   restare,"
+      "v": "Nella tua grazia voglio restare,"
     },
     {
       "t": "c",
-      "v": "                 MI-                      RE4   RE        DO    RE"
+      "v": "MI-  RE4  RE  DO  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Santo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "gnore,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "sempre con"
+        },
+        {
+          "chord": "RE4",
+          "lyric": "te."
+        },
+        {
+          "chord": "RE  DO  RE",
+          "lyric": ""
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Santo   Signore,   sempre    con   te."
+      "v": "Santo Signore, sempre con te."
     },
     {
       "t": "s"
@@ -111,7 +289,7 @@
     },
     {
       "t": "c",
-      "v": "SOL   LA-   DO    SOL"
+      "v": "SOL  LA-  DO  SOL"
     },
     {
       "t": "s"
@@ -122,114 +300,399 @@
     },
     {
       "t": "c",
-      "v": "SOL                         LA-"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Quando sono povero,"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "allora sono ricco"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      sono   povero,    allora  sono   ricco"
+      "v": "Quando sono povero, allora sono ricco"
     },
     {
       "t": "c",
-      "v": "     DO               SOL"
+      "v": "DO  SOL",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "ricchezza."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   sei la  mia  ricchezza."
+      "v": "perché, sei la mia ricchezza."
     },
     {
       "t": "c",
-      "v": "SOL                      LA-"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Quando son malato è"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "in te che trovo vita"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Quando      son  malato    è in te  che  trovo   vita"
+      "v": "Quando son malato è in te che trovo vita"
     },
     {
       "t": "c",
-      "v": "     DO                   SOL"
+      "v": "DO  SOL",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "tu sei"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "gua"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "rigione."
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "perché,   tu  sei guarigione."
+      "v": "perché, tu sei guarigione."
     },
     {
       "t": "c",
-      "v": "    MI-                  DO      SOL                      RE4   RE"
+      "v": "MI-  DO  SOL  RE4  RE",
+      "flowSegments": [
+        {
+          "chord": "MI-",
+          "lyric": "Gesù io confido in"
+        },
+        {
+          "chord": "DO",
+          "lyric": "te,"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Gesù, mi basta la tua"
+        },
+        {
+          "parts": [
+            {
+              "chord": "RE4",
+              "lyric": "gra"
+            },
+            {
+              "chord": "RE",
+              "lyric": "zia."
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Gesù   io  confido   in  te, Gesù,   mi  basta  la tua  grazia."
+      "v": "Gesù io confido in te, Gesù, mi basta la tua grazia."
     },
     {
       "t": "s"
     },
     {
       "t": "h",
-      "v": "Ritornello finale (x2)"
+      "v": "Ritornello"
     },
     {
       "t": "c",
-      "v": "                    SOL                DO"
+      "v": "SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza, la mia"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sal"
+            },
+            {
+              "chord": "DO",
+              "lyric": "vezza,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Sei  la mia  forza,  la mia   salvezza,"
+      "v": "Sei la mia forza, la mia salvezza,"
     },
     {
       "t": "c",
-      "v": "                   MI-                RE"
+      "v": "MI-  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "sei la mia"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "pace, sicuro"
+        },
+        {
+          "chord": "RE",
+          "lyric": "rifugio."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      sei la mia   pace,  sicuro   rifugio."
+      "v": "sei la mia pace, sicuro rifugio."
     },
     {
       "t": "c",
-      "v": "                   SOL                DO"
+      "v": "SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Nella tua"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "grazia voglio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "re"
+            },
+            {
+              "chord": "DO",
+              "lyric": "stare,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Nella   tua  grazia  voglio   restare,"
+      "v": "Nella tua grazia voglio restare,"
     },
     {
       "t": "c",
-      "v": "                 MI-                      RE4   RE     (SOL   LA-   DO    RE)"
+      "v": "MI-  RE4  RE  (SOL  LA-  DO  RE)",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Santo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "gnore,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "sempre con"
+        },
+        {
+          "chord": "RE4",
+          "lyric": "te."
+        },
+        {
+          "chord": "RE  (SOL  LA-  DO  RE)",
+          "lyric": ""
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Santo   Signore,   sempre    con   te."
+      "v": "Santo Signore, sempre con te."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello (x2)"
     },
     {
       "t": "c",
-      "v": "                    SOL                DO"
+      "v": "SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza, la mia"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sal"
+            },
+            {
+              "chord": "DO",
+              "lyric": "vezza,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Sei la mia   forza,  la mia   salvezza,"
+      "v": "Sei la mia forza, la mia salvezza,"
     },
     {
       "t": "c",
-      "v": "                   MI-                RE"
+      "v": "MI-  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "sei la mia"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "pace, sicuro"
+        },
+        {
+          "chord": "RE",
+          "lyric": "rifugio."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      sei la mia   pace,  sicuro   rifugio."
+      "v": "sei la mia pace, sicuro rifugio."
     },
     {
       "t": "c",
-      "v": "                   SOL                DO"
+      "v": "SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Nella tua"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "grazia voglio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "re"
+            },
+            {
+              "chord": "DO",
+              "lyric": "stare,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Nella   tua  grazia  voglio   restare,"
+      "v": "Nella tua grazia voglio restare,"
     },
     {
       "t": "c",
-      "v": "                 MI-                      RE4   RE"
+      "v": "MI-  RE4  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Santo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "gnore,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "sempre con"
+        },
+        {
+          "chord": "RE4",
+          "lyric": "te."
+        },
+        {
+          "chord": "RE",
+          "lyric": ""
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Santo   Signore,   sempre    con   te."
+      "v": "Santo Signore, sempre con te."
+    },
+    {
+      "t": "c",
+      "v": "DO"
     },
     {
       "t": "s"
@@ -240,7 +703,51 @@
     },
     {
       "t": "c",
-      "v": "DO"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Quando sono debole,"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "allora sono forte"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Quando sono debole, allora sono forte"
+    },
+    {
+      "t": "c",
+      "v": "DO  SOL",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "per"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ché,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "tu sei la mia"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "forza."
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "perché, tu sei la mia forza."
     }
   ],
   "id": "mi-basta-la-tua-grazia"

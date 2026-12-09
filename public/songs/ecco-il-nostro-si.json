@@ -3,10 +3,10 @@
   "sub": "",
   "capo": null,
   "key": {
-    "note": "DO",
+    "note": "RE",
     "mode": "maggiore"
   },
-  "search": "Ecco il Nostro Sì  Strofa 1 Fra  tutte le  donne    scelta in  Nazareth,          sul tuo  volto   risplende     il coraggio   di  quando    hai  detto   \"Sì\".       Insegna    a questo   cuore   l'umiltà,          il silenzio d'amore,        la Speranza     nel figlio  tuo  Gesù  Ritornello Ecco   il nostro  Sì,  nuova    luce che   rischiara  il giorno,               è  bellissimo   regalare   al mondo     la Speranza.               Ecco   il nostro  Sì,  camminiamo       insieme    a te Maria,               Madre     di Gesù,   madre    dell'umanità  Strofa 2 Nella   tua  casa  il verbo  si rivelò     nel  segreto   del  cuore   il respiro  del figlio  Emmanuel.     Insegna   a  queste   mani   la fedeltà,     a costruire   la pace,   una  Casa   Comune      insieme   a  te.  Strofa 3 Donna     dei nostri  giorni   sostienici,     guida   il nostro  cammino      con   la forza  di quando     hai  detto  \"Sì\".     Insegnaci   ad  accogliere    Gesù,     noi  saremo    dimora,    la più  bella  poesia   dell'anima.",
+  "search": "Ecco il Nostro Sì  Strofa 1  Fra tutte le donne scelta in Nazareth,  sul tuo volto risplende il coraggio di quando hai detto \"Sì\".  Insegna a questo cuore l'umiltà,  il silenzio d'amore, la Speranza nel figlio tuo Gesù  Ritornello  Ecco il nostro Sì, nuova luce che rischiara il giorno,  è bellissimo regalare al mondo la Speranza.  Ecco il nostro Sì, camminiamo insieme a te Maria,  Madre di Gesù, madre dell'umanità  Strofa 2  Nella tua casa il verbo si rivelò  nel segreto del cuore il respiro del figlio Emmanuel.  Insegna a queste mani la fedeltà,  a costruire la pace, una Casa Comune insieme a te.  Ritornello  Ecco il nostro Sì, nuova luce che rischiara il giorno,  è bellissimo regalare al mondo la Speranza.  Ecco il nostro Sì, camminiamo insieme a te Maria,  Madre di Gesù, madre dell'umanità  Strofa 3  Donna dei nostri giorni sostienici,  guida il nostro cammino con la forza di quando hai detto \"Sì\".  Insegnaci ad accogliere Gesù,  noi saremo dimora, la più bella poesia dell'anima.  Ritornello  Ecco il nostro Sì, nuova luce che rischiara il giorno,  è bellissimo regalare al mondo la Speranza.  Ecco il nostro Sì, camminiamo insieme a te Maria,  Madre di Gesù, madre dell'umanità",
   "lines": [
     {
       "t": "h",
@@ -14,35 +14,123 @@
     },
     {
       "t": "c",
-      "v": "RE               FA#-               SOL"
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Fra tutte le"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "donne scelta in"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Nazareth,"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Fra  tutte le  donne    scelta in  Nazareth,"
+      "v": "Fra tutte le donne scelta in Nazareth,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-                  SOL      MI-                 LA"
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "sul tuo volto"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ri"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "splende"
+            }
+          ]
+        },
+        {
+          "chord": "MI-",
+          "lyric": "il coraggio di"
+        },
+        {
+          "chord": "LA",
+          "lyric": "quando hai detto \"Sì\"."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "         sul tuo  volto   risplende     il coraggio   di  quando    hai  detto   \"Sì\"."
+      "v": "sul tuo volto risplende il coraggio di quando hai detto \"Sì\"."
     },
     {
       "t": "c",
-      "v": "   RE              FA#-             SOL"
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Insegna a"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "questo cuore"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "l'umiltà,"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "      Insegna    a questo   cuore   l'umiltà,"
+      "v": "Insegna a questo cuore l'umiltà,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-              SOL     MI-                     LA"
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "il silenzio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "d'a"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "more,"
+            }
+          ]
+        },
+        {
+          "chord": "MI-",
+          "lyric": "la Speranza nel"
+        },
+        {
+          "chord": "LA",
+          "lyric": "figlio tuo Gesù"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "         il silenzio d'amore,        la Speranza     nel figlio  tuo  Gesù"
+      "v": "il silenzio d'amore, la Speranza nel figlio tuo Gesù"
     },
     {
       "t": "s"
@@ -53,35 +141,179 @@
     },
     {
       "t": "c",
-      "v": "              RE                 MI-7          SOL           LA"
+      "v": "RE  MI-7  SOL  LA",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
+        },
+        {
+          "chord": "MI-7",
+          "lyric": "Sì, nuova"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "lu"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "ce"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "che"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ri"
+            },
+            {
+              "chord": "LA",
+              "lyric": "schiara"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "il giorno,"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Ecco   il nostro  Sì,  nuova    luce che   rischiara  il giorno,"
+      "v": "Ecco il nostro Sì, nuova luce che rischiara il giorno,"
     },
     {
       "t": "c",
-      "v": "              FA#-         SOL      MI-7               LA"
+      "v": "FA#-  SOL  MI-7  LA",
+      "flowSegments": [
+        {
+          "chord": "FA#-",
+          "lyric": "è"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "bellissi"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "rega"
+            },
+            {
+              "chord": "MI-7",
+              "lyric": "lare"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "al mondo la"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Speranza."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "              è  bellissimo   regalare   al mondo     la Speranza."
+      "v": "è bellissimo regalare al mondo la Speranza."
     },
     {
       "t": "c",
-      "v": "              RE                 MI-7           SOL               LA"
+      "v": "RE  MI-7  SOL  LA",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
+        },
+        {
+          "chord": "MI-7",
+          "lyric": "Sì,"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "camminia"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "insieme a"
+        },
+        {
+          "chord": "LA",
+          "lyric": "te Maria,"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "              Ecco   il nostro  Sì,  camminiamo       insieme    a te Maria,"
+      "v": "Ecco il nostro Sì, camminiamo insieme a te Maria,"
     },
     {
       "t": "c",
-      "v": "              FA#-           SOL            MI-7           LA"
+      "v": "FA#-  SOL  MI-7  LA",
+      "flowSegments": [
+        {
+          "chord": "FA#-",
+          "lyric": "Madre di"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Ge"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "sù,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "madre"
+        },
+        {
+          "parts": [
+            {
+              "chord": "MI-7",
+              "lyric": "dell'umani"
+            },
+            {
+              "chord": "LA",
+              "lyric": "tà"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "              Madre     di Gesù,   madre    dell'umanità"
+      "v": "Madre di Gesù, madre dell'umanità"
     },
     {
       "t": "s"
@@ -92,35 +324,302 @@
     },
     {
       "t": "c",
-      "v": "RE               FA#-               SOL"
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Nella tua"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "casa il verbo si"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "rivelò"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Nella   tua  casa  il verbo  si rivelò"
+      "v": "Nella tua casa il verbo si rivelò"
     },
     {
       "t": "c",
-      "v": "   LA    SI-                  SOL      MI-                 LA"
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "nel segreto del"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "cuore"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "il respiro del"
+        },
+        {
+          "chord": "LA",
+          "lyric": "figlio Emmanuel."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "    nel  segreto   del  cuore   il respiro  del figlio  Emmanuel."
+      "v": "nel segreto del cuore il respiro del figlio Emmanuel."
     },
     {
       "t": "c",
-      "v": "   RE              FA#-             SOL"
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Insegna a"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "queste mani la"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "fedeltà,"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "    Insegna   a  queste   mani   la fedeltà,"
+      "v": "Insegna a queste mani la fedeltà,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-              SOL     MI-                     LA"
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "a costruire la"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "pace,"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "una Casa"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Co"
+            },
+            {
+              "chord": "LA",
+              "lyric": "mune"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "insieme a te."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "    a costruire   la pace,   una  Casa   Comune      insieme   a  te."
+      "v": "a costruire la pace, una Casa Comune insieme a te."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello"
+    },
+    {
+      "t": "c",
+      "v": "RE  MI-7  SOL  LA",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
+        },
+        {
+          "chord": "MI-7",
+          "lyric": "Sì, nuova"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "lu"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "ce"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "che"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ri"
+            },
+            {
+              "chord": "LA",
+              "lyric": "schiara"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "il giorno,"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Ecco il nostro Sì, nuova luce che rischiara il giorno,"
+    },
+    {
+      "t": "c",
+      "v": "FA#-  SOL  MI-7  LA",
+      "flowSegments": [
+        {
+          "chord": "FA#-",
+          "lyric": "è"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "bellissi"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "rega"
+            },
+            {
+              "chord": "MI-7",
+              "lyric": "lare"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "al mondo la"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Speranza."
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "è bellissimo regalare al mondo la Speranza."
+    },
+    {
+      "t": "c",
+      "v": "RE  MI-7  SOL  LA",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
+        },
+        {
+          "chord": "MI-7",
+          "lyric": "Sì,"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "camminia"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "insieme a"
+        },
+        {
+          "chord": "LA",
+          "lyric": "te Maria,"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Ecco il nostro Sì, camminiamo insieme a te Maria,"
+    },
+    {
+      "t": "c",
+      "v": "FA#-  SOL  MI-7  LA",
+      "flowSegments": [
+        {
+          "chord": "FA#-",
+          "lyric": "Madre di"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Ge"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "sù,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "madre"
+        },
+        {
+          "parts": [
+            {
+              "chord": "MI-7",
+              "lyric": "dell'umani"
+            },
+            {
+              "chord": "LA",
+              "lyric": "tà"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Madre di Gesù, madre dell'umanità"
     },
     {
       "t": "s"
@@ -131,36 +630,336 @@
     },
     {
       "t": "c",
-      "v": "RE               FA#-               SOL"
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Donna dei nostri"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "giorni"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "so"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "stienici,"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "Donna     dei nostri  giorni   sostienici,"
+      "v": "Donna dei nostri giorni sostienici,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-                  SOL      MI-                 LA"
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "guida il nostro"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cam"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mino"
+            }
+          ]
+        },
+        {
+          "chord": "MI-",
+          "lyric": "con la forza di"
+        },
+        {
+          "chord": "LA",
+          "lyric": "quando hai detto \"Sì\"."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "    guida   il nostro  cammino      con   la forza  di quando     hai  detto  \"Sì\"."
+      "v": "guida il nostro cammino con la forza di quando hai detto \"Sì\"."
     },
     {
       "t": "c",
-      "v": "   RE              FA#-             SOL"
+      "v": "RE  FA#-  SOL",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Insegnaci ad"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ac"
+            },
+            {
+              "chord": "FA#-",
+              "lyric": "cogliere"
+            }
+          ]
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Gesù,"
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "    Insegnaci   ad  accogliere    Gesù,"
+      "v": "Insegnaci ad accogliere Gesù,"
     },
     {
       "t": "c",
-      "v": "   LA    SI-              SOL     MI-                     LA"
+      "v": "LA  SI-  SOL  MI-  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": ""
+        },
+        {
+          "chord": "SI-",
+          "lyric": "noi saremo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "di"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mora,"
+            }
+          ]
+        },
+        {
+          "chord": "MI-",
+          "lyric": "la più bella"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "poe"
+            },
+            {
+              "chord": "LA",
+              "lyric": "sia"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "dell'anima."
+        }
+      ]
     },
     {
       "t": "l",
-      "v": "    noi  saremo    dimora,    la più  bella  poesia   dell'anima."
+      "v": "noi saremo dimora, la più bella poesia dell'anima."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello"
+    },
+    {
+      "t": "c",
+      "v": "RE  MI-7  SOL  LA",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
+        },
+        {
+          "chord": "MI-7",
+          "lyric": "Sì, nuova"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "lu"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "ce"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "che"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ri"
+            },
+            {
+              "chord": "LA",
+              "lyric": "schiara"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "il giorno,"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Ecco il nostro Sì, nuova luce che rischiara il giorno,"
+    },
+    {
+      "t": "c",
+      "v": "FA#-  SOL  MI-7  LA",
+      "flowSegments": [
+        {
+          "chord": "FA#-",
+          "lyric": "è"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "bellissi"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "rega"
+            },
+            {
+              "chord": "MI-7",
+              "lyric": "lare"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "al mondo la"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Speranza."
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "è bellissimo regalare al mondo la Speranza."
+    },
+    {
+      "t": "c",
+      "v": "RE  MI-7  SOL  LA",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Ecco il nostro"
+        },
+        {
+          "chord": "MI-7",
+          "lyric": "Sì,"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "camminia"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mo"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "insieme a"
+        },
+        {
+          "chord": "LA",
+          "lyric": "te Maria,"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Ecco il nostro Sì, camminiamo insieme a te Maria,"
+    },
+    {
+      "t": "c",
+      "v": "FA#-  SOL  MI-7  LA",
+      "flowSegments": [
+        {
+          "chord": "FA#-",
+          "lyric": "Madre di"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Ge"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "sù,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "madre"
+        },
+        {
+          "parts": [
+            {
+              "chord": "MI-7",
+              "lyric": "dell'umani"
+            },
+            {
+              "chord": "LA",
+              "lyric": "tà"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Madre di Gesù, madre dell'umanità"
     }
   ],
-  "id": "ecco-il-nostro-si"
+  "id": "ecco-il-nostro-si",
+  "compactRepeats": true
 }

@@ -104,7 +104,9 @@ html.rd body{background:var(--rd-bg);color:var(--rd-ink);-webkit-font-smoothing:
 /* ---------- Intestazione: fascia sottile ---------- */
 html.rd header{
   display:flex;align-items:center;gap:.7rem;
-  padding:calc(.7rem + env(safe-area-inset-top)) clamp(1rem,2.2vw,1.5rem) .7rem;
+  /* iOS sfuma la fascia sotto la barra di stato oltre il margine dichiarato:
+     il 35% in più porta il titolo fuori dalla sfocatura (zero dove non c'è margine). */
+  padding:calc(.7rem + env(safe-area-inset-top)*1.35) clamp(1rem,2.2vw,1.5rem) .7rem;
   text-align:left;border-bottom:0;
 }
 html.rd header h1{display:flex;flex-direction:column;margin:0;line-height:1}
@@ -112,7 +114,7 @@ html.rd .rd-brand-name{font-family:var(--rd-serif);font-weight:600;font-size:1.3
 html.rd .rd-brand-place{margin-top:.2rem;font:800 .62rem/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e0bc6a}
 html.rd header p.tag{display:none}
 @media (max-width:600px){
-  html.rd header{padding:calc(.6rem + env(safe-area-inset-top)) 1rem .6rem}
+  html.rd header{padding:calc(.6rem + env(safe-area-inset-top)*1.35) 1rem .6rem}
   html.rd header p.tag{display:none}
   html.rd .rd-brand-name{font-size:1.15rem}
 }

@@ -1,0 +1,715 @@
+{
+  "title": "In notte placida",
+  "sub": "Canto tradizionale",
+  "capo": null,
+  "key": {
+    "note": "DO",
+    "mode": "maggiore"
+  },
+  "search": "In notte placida Canto tradizionale Strofa 1 In notte placida per muto sentier dai campi del ciel disceso è il Signor all'alme fedel, il Redentor. Nell'aria è il palpito d'un grande mister: del nuovo Israel è nato il Signor, il fiore più bello dei nostri fior. Ritornello Cantate o popoli: Gloria all'Altissimo l'animo aprite alla speme, all'amor. Strofa 2 Se il vento è rigido, se fosco è il ciel, deh vieni al mio cuor, deh vieni a posar, ti vo' col mio amore riscaldar. Se l'aria è gelida, se il vento è crudel, un cuore che t'ama voglio a Te dar, un seno che brama Gesù cullar. Ritornello Cantate o popoli: Gloria all'Altissimo l'animo aprite alla speme, all'amor.",
+  "lines": [
+    {
+      "t": "h",
+      "v": "Strofa 1"
+    },
+    {
+      "t": "c",
+      "v": "DO  SOL  DO  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "DO",
+          "lyric": "In"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "notte"
+        },
+        {
+          "chord": "DO",
+          "lyric": "placida per"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "muto"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "sen"
+            },
+            {
+              "chord": "DO",
+              "lyric": "tier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "In notte placida per muto sentier"
+    },
+    {
+      "t": "c",
+      "v": "DO7  FA  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "dai"
+        },
+        {
+          "chord": "DO7",
+          "lyric": "campi del"
+        },
+        {
+          "chord": "FA",
+          "lyric": "ciel"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "di"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "sceso"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "è il"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "DO",
+              "lyric": "gnor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "dai campi del ciel disceso è il Signor"
+    },
+    {
+      "t": "c",
+      "v": "LA-  RE-  SOL7  (DO)",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "all'"
+            },
+            {
+              "chord": "LA-",
+              "lyric": "alme"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "fe"
+            },
+            {
+              "chord": "RE-",
+              "lyric": "del,"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "il"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Reden"
+            },
+            {
+              "chord": "SOL7",
+              "lyric": "tor."
+            }
+          ]
+        },
+        {
+          "chord": "(DO)",
+          "lyric": ""
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "all'alme fedel, il Redentor."
+    },
+    {
+      "t": "c",
+      "v": "DO  SOL  DO  SOL  DO",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "DO",
+              "lyric": "Nell'"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "aria"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "è il"
+        },
+        {
+          "chord": "DO",
+          "lyric": "palpito d'un"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "grande"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "mi"
+            },
+            {
+              "chord": "DO",
+              "lyric": "ster:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Nell'aria è il palpito d'un grande mister:"
+    },
+    {
+      "t": "c",
+      "v": "DO7  FA  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "del"
+        },
+        {
+          "chord": "DO7",
+          "lyric": "nuovo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Isra"
+            },
+            {
+              "chord": "FA",
+              "lyric": "el"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "è"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "nato il"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Si"
+            },
+            {
+              "chord": "DO",
+              "lyric": "gnor,"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "del nuovo Israel è nato il Signor,"
+    },
+    {
+      "t": "c",
+      "v": "LA-  RE-  SOL7  (DO)",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "il"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "fiore più"
+        },
+        {
+          "chord": "RE-",
+          "lyric": "bello dei nostri"
+        },
+        {
+          "chord": "SOL7",
+          "lyric": "fior."
+        },
+        {
+          "chord": "(DO)",
+          "lyric": ""
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "il fiore più bello dei nostri fior."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello"
+    },
+    {
+      "t": "c",
+      "v": "DO-  SOL  DO-  SOL",
+      "flowSegments": [
+        {
+          "chord": "DO-",
+          "lyric": "Cantate o"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "popoli:"
+        },
+        {
+          "chord": "DO-",
+          "lyric": "Gloria"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "all'Al"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "tissimo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Cantate o popoli: Gloria all'Altissimo"
+    },
+    {
+      "t": "c",
+      "v": "DO-  SOL  DO-  SOL  SOL7",
+      "flowSegments": [
+        {
+          "chord": "DO-",
+          "lyric": "l'animo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "a"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "prite"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "alla"
+        },
+        {
+          "chord": "DO-",
+          "lyric": "speme,"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "all'a"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mor."
+            }
+          ]
+        },
+        {
+          "chord": "SOL7",
+          "lyric": ""
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "l'animo aprite alla speme, all'amor."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Strofa 2"
+    },
+    {
+      "t": "c",
+      "v": "DO  SOL  DO  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "DO",
+          "lyric": "Se il"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "vento è"
+        },
+        {
+          "chord": "DO",
+          "lyric": "rigido, se"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "fosco è il"
+        },
+        {
+          "chord": "DO",
+          "lyric": "ciel,"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Se il vento è rigido, se fosco è il ciel,"
+    },
+    {
+      "t": "c",
+      "v": "DO7  FA  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "deh"
+        },
+        {
+          "chord": "DO7",
+          "lyric": "vieni al mio"
+        },
+        {
+          "chord": "FA",
+          "lyric": "cuor, deh"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "vieni a"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "po"
+            },
+            {
+              "chord": "DO",
+              "lyric": "sar,"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "deh vieni al mio cuor, deh vieni a posar,"
+    },
+    {
+      "t": "c",
+      "v": "LA-  RE-  SOL7  (DO)",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "ti"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "vo' col mio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "a"
+            },
+            {
+              "chord": "RE-",
+              "lyric": "more"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "riscal"
+            },
+            {
+              "chord": "SOL7",
+              "lyric": "dar."
+            }
+          ]
+        },
+        {
+          "chord": "(DO)",
+          "lyric": ""
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "ti vo' col mio amore riscaldar."
+    },
+    {
+      "t": "c",
+      "v": "DO  SOL  DO  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "DO",
+          "lyric": "Se"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "l'"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "aria"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "è"
+        },
+        {
+          "chord": "DO",
+          "lyric": "gelida, se il"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "vento è"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cru"
+            },
+            {
+              "chord": "DO",
+              "lyric": "del,"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Se l'aria è gelida, se il vento è crudel,"
+    },
+    {
+      "t": "c",
+      "v": "DO7  FA  SOL  DO",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "un"
+        },
+        {
+          "chord": "DO7",
+          "lyric": "cuore che"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "t'"
+            },
+            {
+              "chord": "FA",
+              "lyric": "ama"
+            }
+          ]
+        },
+        {
+          "chord": "SOL",
+          "lyric": "voglio a Te"
+        },
+        {
+          "chord": "DO",
+          "lyric": "dar,"
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "un cuore che t'ama voglio a Te dar,"
+    },
+    {
+      "t": "c",
+      "v": "LA-  RE-  SOL7  (DO)",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "un"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "seno che"
+        },
+        {
+          "chord": "RE-",
+          "lyric": "brama Gesù"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cul"
+            },
+            {
+              "chord": "SOL7",
+              "lyric": "lar."
+            }
+          ]
+        },
+        {
+          "chord": "(DO)",
+          "lyric": ""
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "un seno che brama Gesù cullar."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello"
+    },
+    {
+      "t": "c",
+      "v": "DO-  SOL  DO-  SOL",
+      "flowSegments": [
+        {
+          "chord": "DO-",
+          "lyric": "Cantate o"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "popoli:"
+        },
+        {
+          "chord": "DO-",
+          "lyric": "Gloria"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "all'Al"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "tissimo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "Cantate o popoli: Gloria all'Altissimo"
+    },
+    {
+      "t": "c",
+      "v": "DO-  SOL  DO-  SOL  SOL7",
+      "flowSegments": [
+        {
+          "chord": "DO-",
+          "lyric": "l'animo"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "a"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "prite"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "alla"
+        },
+        {
+          "chord": "DO-",
+          "lyric": "speme,"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "all'a"
+            },
+            {
+              "chord": "SOL",
+              "lyric": "mor."
+            }
+          ]
+        },
+        {
+          "chord": "SOL7",
+          "lyric": ""
+        }
+      ]
+    },
+    {
+      "t": "l",
+      "v": "l'animo aprite alla speme, all'amor."
+    }
+  ],
+  "id": "in-notte-placida",
+  "compactRepeats": true
+}

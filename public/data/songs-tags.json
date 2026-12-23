@@ -1999,5 +1999,23 @@
       "Canti per la Messa",
       "Temi"
     ]
+  },
+  "in-notte-placida": {
+    "title": "In notte placida",
+    "tags": [
+      "Natale"
+    ],
+    "groups": [
+      "Tempi liturgici"
+    ]
+  },
+  "tu-scendi-dalle-stelle": {
+    "title": "Tu scendi dalle stelle",
+    "tags": [
+      "Natale"
+    ],
+    "groups": [
+      "Tempi liturgici"
+    ]
   }
 }

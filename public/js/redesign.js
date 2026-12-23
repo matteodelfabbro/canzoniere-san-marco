@@ -299,7 +299,7 @@
       home:{from:'2026-12-23T00:00:00',until:'2026-12-25T23:59:59'},
       songs:[
         ['Ingresso','cantate-al-signore-ricci'],
-        ['Atto penitenziale','signore-pieta-versione-2'],
+        ['Atto penitenziale','signore-pieta-buttazzo'],
         ['Gloria','gloria-gen-verde'],
         ['Vangelo','jesus-christ-you-are-my-life'],
         ['Offertorio','venimus-adorare-eum-emmanuel-inno-gmg-2005'],
@@ -317,7 +317,7 @@
       home:{from:'2026-12-23T00:00:00',until:'2026-12-25T03:00:00'},
       songs:[
         ['Ingresso','in-notte-placida'],
-        ['Atto penitenziale','signore-pieta-versione-2'],
+        ['Atto penitenziale','signore-pieta-buttazzo'],
         ['Gloria','gloria-gen-verde'],
         ['Vangelo','jesus-christ-you-are-my-life'],
         ['Offertorio','tu-scendi-dalle-stelle'],

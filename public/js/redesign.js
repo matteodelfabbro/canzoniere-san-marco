@@ -532,6 +532,123 @@
     window.scrollTo({top:0,behavior:'auto'});
   });
 
+  /* ---------- Natale 2026: cielo di Betlemme nell'intestazione ----------
+     Si accende e si spegne da solo secondo NATALE.from/until (ora del
+     dispositivo). Easter egg: un tocco sulla stella apre gli auguri. */
+  const NATALE={from:'2026-12-23T00:00:00',until:'2027-01-06T23:59:59'};
+  // Auguri del periodo: vale l'ultima riga già cominciata.
+  const AUGURI=[
+    [NATALE.from,'Buon Natale','Gloria a Dio nel più alto dei cieli e sulla terra pace agli uomini, che egli ama.','Lc 2,14'],
+    ['2026-12-31T00:00:00','Buon anno','Ti benedica il Signore e ti custodisca.','Nm 6,24'],
+    ['2027-01-02T00:00:00','Buona Epifania','Abbiamo visto spuntare la sua stella e siamo venuti ad adorarlo.','Mt 2,2']
+  ];
+  const STAR='M0-10 2.1-2.1 10 0 2.1 2.1 0 10-2.1 2.1-10 0-2.1-2.1z';
+  const BETHLEHEM='M0 60V44q40-9 78-5V29h15v-6h13v14h12V26q9-10 18 0v11h15v-9h20v9h13V24h10V13l5-6 5 6v11h10v14h16v-8h17v8h12V27q8-9 16 0v12q58-6 115 5v16z';
+  const isNatale=()=>{
+    const now=Date.now();
+    return now>=Date.parse(NATALE.from)&&now<=Date.parse(NATALE.until);
+  };
+  const calmMotion=()=>window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Neve su canvas: gira solo finché gli auguri sono aperti.
+  function startSnow(canvas){
+    const context=canvas.getContext('2d');
+    if(!context)return ()=>{};
+    let width=0,height=0,frame=0,last=0;
+    const resize=()=>{
+      const ratio=Math.min(window.devicePixelRatio||1,2);
+      width=canvas.clientWidth;
+      height=canvas.clientHeight;
+      canvas.width=width*ratio;
+      canvas.height=height*ratio;
+      context.setTransform(ratio,0,0,ratio,0,0);
+    };
+    resize();
+    const flakes=Array.from({length:Math.min(130,Math.round(width/6)+40)},()=>({
+      x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*2.1,phase:Math.random()*6.28
+    }));
+    const draw=time=>{
+      const step=Math.min(50,time-(last||time))/1000;
+      last=time;
+      context.clearRect(0,0,width,height);
+      context.fillStyle='#fff';
+      flakes.forEach(flake=>{
+        flake.y+=(14+flake.r*17)*step;
+        flake.x+=Math.sin(time/1600+flake.phase)*9*step;
+        if(flake.y>height+4){flake.y=-4;flake.x=Math.random()*width;}
+        context.globalAlpha=.25+flake.r*.22;
+        context.beginPath();
+        context.arc(flake.x,flake.y,flake.r,0,6.283);
+        context.fill();
+      });
+      frame=requestAnimationFrame(draw);
+    };
+    frame=requestAnimationFrame(draw);
+    window.addEventListener('resize',resize);
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',resize);};
+  }
+
+  function openAuguri(){
+    if(document.querySelector('.rd-natale'))return;
+    const [,title,verse,source]=AUGURI.filter(([from])=>Date.now()>=Date.parse(from)).pop()||AUGURI[0];
+    const dialog=el('dialog','rd-natale');
+    dialog.setAttribute('aria-labelledby','rdNataleTitle');
+    dialog.innerHTML=`<canvas aria-hidden="true"></canvas>
+      <svg class="rd-natale-comet" viewBox="-12 -12 124 74" aria-hidden="true"><defs><linearGradient id="rdNataleTail" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#e0bc6a" stop-opacity=".75"/><stop offset="1" stop-color="#e0bc6a" stop-opacity="0"/></linearGradient></defs><path d="M-1 5 110 58 5-1z" fill="url(#rdNataleTail)"/><path d="${STAR}" fill="#f6dc9c"/></svg>
+      <svg class="rd-natale-town" viewBox="0 0 390 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${BETHLEHEM}"/></svg>`;
+    const card=el('div','rd-natale-card');
+    const heading=el('h2','',title);
+    heading.id='rdNataleTitle';
+    const quote=el('p','',`«${verse}»`);
+    quote.append(el('small','',source));
+    const actions=el('div','rd-natale-actions');
+    const carols=el('button','rd-natale-go','Canti di Natale');
+    const close=el('button','rd-natale-close','Chiudi');
+    carols.type=close.type='button';
+    actions.append(carols,close);
+    card.append(heading,quote,actions);
+    dialog.append(card);
+    document.body.append(dialog);
+
+    let stopSnow=()=>{};
+    dialog.addEventListener('close',()=>{stopSnow();dialog.remove();});
+    close.addEventListener('click',()=>dialog.close());
+    carols.addEventListener('click',()=>{
+      dialog.close();
+      if(document.body.classList.contains('song-open'))document.getElementById('backList')?.click();
+      document.body.classList.remove('rd-at-home');
+      searchFor('Natale');
+      updateTabbar();
+      window.scrollTo({top:0,behavior:'auto'});
+    });
+    dialog.showModal();
+    if(!calmMotion())stopSnow=startSnow(dialog.querySelector('canvas'));
+  }
+
+  function syncNatale(){
+    if(!header)return;
+    const sky=header.querySelector('.rd-natale-sky');
+    if(!isNatale()){
+      sky?.remove();
+      header.querySelector('.rd-natale-star')?.remove();
+      return;
+    }
+    if(sky||typeof HTMLDialogElement==='undefined')return;
+    const stars=[[30,20,.16],[84,11,.1],[128,14,.13],[176,17,.1],[214,9,.14],[262,18,.12],[300,10,.16]];
+    const scene=el('div','rd-natale-sky');
+    scene.setAttribute('aria-hidden','true');
+    scene.innerHTML=`<svg viewBox="0 0 390 60" preserveAspectRatio="xMaxYMax meet"><path class="rd-natale-hill" d="${BETHLEHEM}"/>${stars.map(([x,y,size],index)=>`<g transform="translate(${x} ${y}) scale(${size*2})"><path d="${STAR}" style="animation-delay:${-index*.9}s"/></g>`).join('')}</svg>`;
+    const star=el('button','rd-natale-star');
+    star.type='button';
+    star.setAttribute('aria-label','Auguri di Natale');
+    star.innerHTML=`<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="${STAR}"/></svg>`;
+    star.addEventListener('click',event=>{event.stopPropagation();openAuguri();});
+    header.append(scene,star);
+  }
+  syncNatale();
+  // App lasciata aperta per giorni: si ricontrolla la data quando si torna.
+  document.addEventListener('visibilitychange',syncNatale);
+
   // All'avvio senza un canto nell'indirizzo si parte dalla home.
   if(!/^#canto[/-]/.test(location.hash))document.body.classList.add('rd-at-home');
   let wasSongOpen=document.body.classList.contains('song-open');

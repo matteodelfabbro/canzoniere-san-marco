@@ -618,3 +618,43 @@ html.rd .rd-update{
   html.rd body:not(.song-open) .rd-update{bottom:calc(4.8rem + env(safe-area-inset-bottom))}
 }
 
+
+/* ---------- Natale: cielo nell'intestazione e auguri (date in redesign.js) ---------- */
+html.rd header:has(.rd-natale-sky){position:relative}
+html.rd header:has(.rd-natale-sky) h1{position:relative;z-index:1}
+html.rd .rd-natale-sky{position:absolute;right:0;bottom:0;width:min(48vw,390px);height:60px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+html.rd .rd-natale-sky svg{display:block;width:100%;height:100%}
+html.rd .rd-natale-hill{fill:#24365b}
+html.rd .rd-natale-sky g path{fill:#f3e3b8;animation:rd-natale-twinkle 4.5s ease-in-out infinite}
+html.rd .rd-natale-star{position:relative;z-index:1;flex:none;width:2.75rem;height:2.75rem;margin:-.4rem 0 -.4rem auto;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(224,188,106,.32),rgba(224,188,106,0) 68%);cursor:pointer}
+html.rd .rd-natale-star svg{display:block;width:1.6rem;height:1.6rem;margin:auto;fill:#f0cd80;animation:rd-natale-glow 3.6s ease-in-out infinite}
+html.rd .rd-natale-star:focus-visible{outline:2px solid #e0bc6a;outline-offset:-2px}
+
+html.rd .rd-natale{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#fff;background:linear-gradient(#0a1122,#16233d 62%,#2a3c64)}
+html.rd .rd-natale[open]{display:grid;place-items:center;animation:rd-natale-in .45s ease-out}
+html.rd .rd-natale::backdrop{background:#0a1122}
+html.rd .rd-natale canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 22rem 11rem at center,rgba(0,0,0,.25) 55%,#000);mask-image:radial-gradient(ellipse 22rem 11rem at center,rgba(0,0,0,.25) 55%,#000)}
+html.rd .rd-natale-town{position:absolute;left:0;bottom:0;width:100%;height:clamp(90px,17vh,170px);fill:#0c1528}
+html.rd .rd-natale-comet{position:absolute;left:50%;top:clamp(3rem,13vh,8rem);width:clamp(150px,24vw,230px);margin-left:-1.5rem;animation:rd-natale-comet 1.8s cubic-bezier(.2,.7,.2,1) both}
+html.rd .rd-natale-card{position:relative;max-width:30rem;padding:1.5rem;text-align:center}
+html.rd .rd-natale h2{margin:0;font-family:var(--rd-serif);font-weight:600;font-size:clamp(2.6rem,10vw,4.2rem);line-height:1.05;letter-spacing:-.02em;color:#fff}
+html.rd .rd-natale p{margin:1rem 0 0;font-family:var(--rd-serif);font-size:1.12rem;line-height:1.5;color:#dfe4ef}
+html.rd .rd-natale small{display:block;margin-top:.35rem;font:700 .8rem/1 Manrope,sans-serif;color:#e0bc6a}
+html.rd .rd-natale-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
+html.rd .rd-natale-actions button{min-height:2.75rem;padding:0 1.2rem;border-radius:12px;font:800 .9rem/1 Manrope,sans-serif;cursor:pointer}
+html.rd .rd-natale-go{border:1px solid #e0bc6a;background:#e0bc6a;color:#141a26}
+html.rd .rd-natale-close{border:1px solid rgba(255,255,255,.35);background:rgba(10,17,34,.45);color:#fff}
+html.rd .rd-natale-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes rd-natale-twinkle{50%{opacity:.3}}
+@keyframes rd-natale-glow{50%{transform:scale(.86) rotate(8deg);opacity:.8}}
+@keyframes rd-natale-in{from{opacity:0}}
+@keyframes rd-natale-comet{from{opacity:0;transform:translate(45vw,22vh)}}
+@media (prefers-reduced-motion:reduce){
+  html.rd .rd-natale-sky g path,html.rd .rd-natale-star svg,html.rd .rd-natale[open],html.rd .rd-natale-comet{animation:none}
+}
+@media (max-height:520px){
+  html.rd .rd-natale-comet{left:12%;top:1.5rem;width:130px}
+  html.rd .rd-natale-town{height:58px}
+  html.rd .rd-natale h2{font-size:2.6rem}
+  html.rd .rd-natale-actions{margin-top:1.1rem}
+}

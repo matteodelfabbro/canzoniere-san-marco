@@ -643,7 +643,7 @@ html.rd .rd-natale small{display:block;margin-top:.35rem;font:700 .8rem/1 Manrop
 html.rd .rd-natale-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
 html.rd .rd-natale-actions button{min-height:2.75rem;padding:0 1.2rem;border-radius:12px;font:800 .9rem/1 Manrope,sans-serif;cursor:pointer}
 html.rd .rd-natale-masses{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;flex-basis:100%}
-html.rd .rd-ev-list .rd-ev-empty{padding:1rem 1.25rem;color:var(--rd-card-ink-2);font-size:.95rem}
+html.rd .rd-home-scalette{margin-bottom:1.6rem}
 html.rd .rd-natale-go{border:1px solid #e0bc6a;background:#e0bc6a;color:#141a26}
 html.rd .rd-natale-close{border:1px solid rgba(255,255,255,.35);background:rgba(10,17,34,.45);color:#fff}
 html.rd .rd-natale-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}

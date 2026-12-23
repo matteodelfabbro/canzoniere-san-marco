@@ -292,9 +292,40 @@
      nuovo elemento in cima. "home":{from,until} la mette anche in cima alla
      home in quei giorni. id:null = canto non ancora nel canzoniere. */
   const SCALETTE=[
-    // In attesa dei canti: finché "songs" è vuoto si legge "Scaletta in arrivo".
-    {id:'natale-2026',title:'Messa di Natale',when:'Venerdì 25 dicembre 2026',songs:[]},
-    {id:'vigilia-2026',title:'Messa della Vigilia di Natale',when:'Giovedì 24 dicembre 2026',songs:[]},
+    {
+      id:'natale-2026',
+      title:'Messa di Natale',
+      when:'Venerdì 25 dicembre 2026, mattina',
+      home:{from:'2026-12-23T00:00:00',until:'2026-12-25T23:59:59'},
+      songs:[
+        ['Ingresso','cantate-al-signore-ricci'],
+        ['Atto penitenziale','signore-pieta-versione-2'],
+        ['Gloria','gloria-gen-verde'],
+        ['Vangelo','jesus-christ-you-are-my-life'],
+        ['Offertorio','venimus-adorare-eum-emmanuel-inno-gmg-2005'],
+        ['Santo','santo-gen-messa-come-fuoco-vivo'],
+        ['Agnello di Dio','agnello-di-dio'],
+        ['Comunione','emmanuel'],
+        ['Comunione','adesso-e-la-pienezza'],
+        ['Finale','tu-sei-bambino-capo-2-3-4']
+      ]
+    },
+    {
+      id:'vigilia-2026',
+      title:'Messa della Vigilia di Natale',
+      when:'Giovedì 24 dicembre 2026',
+      home:{from:'2026-12-23T00:00:00',until:'2026-12-25T03:00:00'},
+      songs:[
+        ['Ingresso',null,'In notte placida'],
+        ['Atto penitenziale','signore-pieta-versione-2'],
+        ['Gloria','gloria-gen-verde'],
+        ['Vangelo','jesus-christ-you-are-my-life'],
+        ['Offertorio',null,'Tu scendi dalle stelle'],
+        ['Santo','santo-e-il-signore-la-tua-dimora'],
+        ['Comunione','adesso-e-la-pienezza'],
+        ['Finale','tu-sei-bambino-capo-2-3-4']
+      ]
+    },
     {
       id:'castelmonte-2026',
       title:'Pellegrinaggio a Castelmonte',
@@ -313,10 +344,11 @@
   ];
   const ACTIVE_KEY='rdScalettaAttiva';
   const scalettaById=id=>SCALETTE.find(item=>item.id===id);
-  const scalettaOnHome=()=>SCALETTE.find(item=>{
+  // In ordine di data: SCALETTE ha la più recente in alto, la home il contrario.
+  const scaletteOnHome=()=>SCALETTE.filter(item=>{
     const now=Date.now();
     return item.home&&now>=Date.parse(item.home.from)&&now<=Date.parse(item.home.until);
-  });
+  }).reverse();
   // Si ricorda quale scaletta si sta seguendo, per il "Prossimo" in fondo ai canti.
   function followScaletta(item,songId){
     try{sessionStorage.setItem(ACTIVE_KEY,item.id);}catch(error){/* niente "Prossimo" */}
@@ -352,29 +384,51 @@
       li.append(row);
       list.append(li);
     });
-    if(!item.songs.length)list.append(el('li','rd-ev-empty','Scaletta in arrivo'));
     card.append(head,list);
     return card;
   }
 
-  // Archivio nella sezione Setlist: una riga per scaletta, si apre al tocco.
+  // Una riga per scaletta, si apre al tocco.
+  function scalettaRow(item){
+    const details=el('details','rd-arch-item');
+    details.dataset.scaletta=item.id;
+    const summary=el('summary');
+    const text=el('span','rd-arch-text');
+    text.append(el('b','',item.title),el('small','',item.when));
+    summary.append(text);
+    summary.insertAdjacentHTML('beforeend',ICON_NEXT);
+    details.append(summary,renderScaletta(item).querySelector('.rd-ev-list'));
+    return details;
+  }
+
+  // Sulla home: una sola scaletta è già aperta, più scalette sono righe.
+  const openOnHome=new Set();
+  function renderHomeScalette(){
+    const items=scaletteOnHome();
+    if(items.length<2)return items.map(renderScaletta);
+    const box=el('section','rd-home-scalette');
+    box.append(el('h3','','Scalette della Messa'));
+    items.forEach(item=>{
+      const row=scalettaRow(item);
+      // La home si ridisegna quando arriva la classifica: resta aperto ciò che lo era.
+      row.open=openOnHome.has(item.id);
+      row.addEventListener('toggle',()=>{
+        if(row.open)openOnHome.add(item.id);
+        else if(row.isConnected)openOnHome.delete(item.id);
+      });
+      box.append(row);
+    });
+    return [box];
+  }
+
+  // Archivio nella sezione Setlist.
   function renderArchive(){
     const library=document.getElementById('setlistLibrary');
     const grid=document.getElementById('cloudSetlistsList');
     if(!library||!grid||library.querySelector('.rd-arch')||!allSongs().length)return;
     const box=el('div','rd-arch');
     box.append(el('h3','rd-arch-title','Scalette della parrocchia'));
-    SCALETTE.forEach(item=>{
-      const details=el('details','rd-arch-item');
-      details.dataset.scaletta=item.id;
-      const summary=el('summary');
-      const text=el('span','rd-arch-text');
-      text.append(el('b','',item.title),el('small','',item.when));
-      summary.append(text);
-      summary.insertAdjacentHTML('beforeend',ICON_NEXT);
-      details.append(summary,renderScaletta(item).querySelector('.rd-ev-list'));
-      box.append(details);
-    });
+    SCALETTE.forEach(item=>box.append(scalettaRow(item)));
     box.append(el('h3','rd-arch-title','Le tue setlist'));
     library.querySelector('.setlist-library-heading').after(box);
   }
@@ -389,9 +443,9 @@
     }
     showListView('filterSetlist');
     renderArchive();
-    const target=document.querySelector(`.rd-arch-item[data-scaletta="${id}"]`);
+    const target=document.querySelector(`.rd-arch .rd-arch-item[data-scaletta="${id}"]`);
     if(!target)return;
-    document.querySelectorAll('.rd-arch-item').forEach(item=>{item.open=item===target;});
+    document.querySelectorAll('.rd-arch .rd-arch-item').forEach(item=>{item.open=item===target;});
     requestAnimationFrame(()=>{
       target.scrollIntoView({block:'center'});
       target.querySelector('summary').focus({preventScroll:true});
@@ -402,7 +456,7 @@
   function renderEventNext(){
     let active=null;
     try{active=scalettaById(sessionStorage.getItem(ACTIVE_KEY));}catch(error){/* nessuna */}
-    active=active||scalettaOnHome();
+    active=active||scaletteOnHome().find(item=>item.songs.some(entry=>entry[1]===currentSongId()));
     if(!active)return null;
     const steps=active.songs.filter(item=>item[1]&&songById(item[1]));
     const index=steps.findIndex(item=>item[1]===currentSongId());
@@ -435,8 +489,7 @@
     fakeSearch.addEventListener('click',()=>{showListView('filterAll');search.focus();});
 
     box.append(fakeSearch);
-    const event=scalettaOnHome();
-    if(event)box.append(renderScaletta(event));
+    box.append(...renderHomeScalette());
 
     // I tuoi canti: aperti di frequente (uno per momento) e top ten, in schede.
     loadGlobalTop();
@@ -632,13 +685,15 @@
     const close=el('button','rd-natale-close','Chiudi');
     close.type='button';
     const masses=el('div','rd-natale-masses');
-    NATALE.scalette.forEach(([id,label])=>{
+    // Passata la Messa, il suo pulsante non compare più.
+    NATALE.scalette.filter(([id])=>scaletteOnHome().some(item=>item.id===id)).forEach(([id,label])=>{
       const go=el('button','rd-natale-go',label);
       go.type='button';
       go.addEventListener('click',()=>{dialog.close();openScaletta(id);});
       masses.append(go);
     });
-    actions.append(masses,close);
+    if(masses.childElementCount)actions.append(masses);
+    actions.append(close);
     card.append(heading,quote,actions);
     dialog.append(card);
     document.body.append(dialog);

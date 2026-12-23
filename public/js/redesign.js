@@ -292,6 +292,9 @@
      nuovo elemento in cima. "home":{from,until} la mette anche in cima alla
      home in quei giorni. id:null = canto non ancora nel canzoniere. */
   const SCALETTE=[
+    // In attesa dei canti: finché "songs" è vuoto si legge "Scaletta in arrivo".
+    {id:'natale-2026',title:'Messa di Natale',when:'Venerdì 25 dicembre 2026',songs:[]},
+    {id:'vigilia-2026',title:'Messa della Vigilia di Natale',when:'Giovedì 24 dicembre 2026',songs:[]},
     {
       id:'castelmonte-2026',
       title:'Pellegrinaggio a Castelmonte',
@@ -349,6 +352,7 @@
       li.append(row);
       list.append(li);
     });
+    if(!item.songs.length)list.append(el('li','rd-ev-empty','Scaletta in arrivo'));
     card.append(head,list);
     return card;
   }
@@ -362,6 +366,7 @@
     box.append(el('h3','rd-arch-title','Scalette della parrocchia'));
     SCALETTE.forEach(item=>{
       const details=el('details','rd-arch-item');
+      details.dataset.scaletta=item.id;
       const summary=el('summary');
       const text=el('span','rd-arch-text');
       text.append(el('b','',item.title),el('small','',item.when));
@@ -372,6 +377,25 @@
     });
     box.append(el('h3','rd-arch-title','Le tue setlist'));
     library.querySelector('.setlist-library-heading').after(box);
+  }
+
+  // Apre la sezione Setlist con la scaletta indicata già aperta.
+  function openScaletta(id){
+    if(document.body.classList.contains('song-open')){
+      // Con lo stato "list" il pulsante chiude il canto senza history.back(),
+      // che da un link diretto uscirebbe dal sito.
+      history.replaceState({view:'list'},'',location.pathname+location.search);
+      document.getElementById('backList')?.click();
+    }
+    showListView('filterSetlist');
+    renderArchive();
+    const target=document.querySelector(`.rd-arch-item[data-scaletta="${id}"]`);
+    if(!target)return;
+    document.querySelectorAll('.rd-arch-item').forEach(item=>{item.open=item===target;});
+    requestAnimationFrame(()=>{
+      target.scrollIntoView({block:'center'});
+      target.querySelector('summary').focus({preventScroll:true});
+    });
   }
 
   // In fondo a un canto della scaletta: il canto successivo, senza tornare alla home.
@@ -535,7 +559,10 @@
   /* ---------- Natale 2026: cielo di Betlemme nell'intestazione ----------
      Si accende e si spegne da solo secondo NATALE.from/until (ora del
      dispositivo). Easter egg: un tocco sulla stella apre gli auguri. */
-  const NATALE={from:'2026-12-23T00:00:00',until:'2027-01-06T23:59:59'};
+  const NATALE={
+    from:'2026-12-23T00:00:00',until:'2027-01-06T23:59:59',
+    scalette:[['vigilia-2026','Messa della Vigilia'],['natale-2026','Messa del 25']]
+  };
   // Auguri del periodo: vale l'ultima riga già cominciata.
   const AUGURI=[
     [NATALE.from,'Buon Natale','Gloria a Dio nel più alto dei cieli e sulla terra pace agli uomini, che egli ama.','Lc 2,14'],
@@ -602,10 +629,16 @@
     const quote=el('p','',`«${verse}»`);
     quote.append(el('small','',source));
     const actions=el('div','rd-natale-actions');
-    const carols=el('button','rd-natale-go','Canti di Natale');
     const close=el('button','rd-natale-close','Chiudi');
-    carols.type=close.type='button';
-    actions.append(carols,close);
+    close.type='button';
+    const masses=el('div','rd-natale-masses');
+    NATALE.scalette.forEach(([id,label])=>{
+      const go=el('button','rd-natale-go',label);
+      go.type='button';
+      go.addEventListener('click',()=>{dialog.close();openScaletta(id);});
+      masses.append(go);
+    });
+    actions.append(masses,close);
     card.append(heading,quote,actions);
     dialog.append(card);
     document.body.append(dialog);
@@ -613,19 +646,6 @@
     let stopSnow=()=>{};
     dialog.addEventListener('close',()=>{stopSnow();dialog.remove();});
     close.addEventListener('click',()=>dialog.close());
-    carols.addEventListener('click',()=>{
-      dialog.close();
-      document.body.classList.remove('rd-at-home');
-      if(document.body.classList.contains('song-open')){
-        // Con lo stato "list" il pulsante chiude il canto senza history.back(),
-        // che da un link diretto uscirebbe dal sito.
-        history.replaceState({view:'list'},'',location.pathname+location.search);
-        document.getElementById('backList')?.click();
-      }
-      searchFor('Natale');
-      updateTabbar();
-      requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'auto'}));
-    });
     dialog.showModal();
     if(!calmMotion())stopSnow=startSnow(dialog.querySelector('canvas'));
   }

@@ -316,11 +316,11 @@
       when:'Giovedì 24 dicembre 2026',
       home:{from:'2026-12-23T00:00:00',until:'2026-12-25T03:00:00'},
       songs:[
-        ['Ingresso',null,'In notte placida'],
+        ['Ingresso','in-notte-placida'],
         ['Atto penitenziale','signore-pieta-versione-2'],
         ['Gloria','gloria-gen-verde'],
         ['Vangelo','jesus-christ-you-are-my-life'],
-        ['Offertorio',null,'Tu scendi dalle stelle'],
+        ['Offertorio','tu-scendi-dalle-stelle'],
         ['Santo','santo-e-il-signore-la-tua-dimora'],
         ['Comunione','adesso-e-la-pienezza'],
         ['Finale','tu-sei-bambino-capo-2-3-4']

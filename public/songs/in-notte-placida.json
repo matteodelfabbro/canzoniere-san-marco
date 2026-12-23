@@ -1,0 +1,100 @@
+{
+  "title": "In notte placida",
+  "sub": "Canto tradizionale",
+  "capo": null,
+  "key": null,
+  "search": "In notte placida Canto tradizionale Strofa 1 In notte placida, per muto sentier, dai campi del ciel è discesa l'Amor, all'alme fedeli il Redentor! Nell'aura è il palpito d'un grande mister: del nuovo Israello è nato il Signor, il fiore più bello dei nostri fior! Ritornello Cantate, o popoli, gloria all'Altissimo, l'animo aprite a speranza ed amor! Strofa 2 Se l'aura è gelida, se fosco è il ciel, oh, vieni al mio cuore, vieni a posar, ti vo' col mio amore riscaldar. Se il fieno è rigido, se il vento è crudel, un cuore che t'ama voglio a Te dar, un sen che te brama, Gesù, cullar. Ritornello Cantate, o popoli, gloria all'Altissimo, l'animo aprite a speranza ed amor!",
+  "lines": [
+    {
+      "t": "h",
+      "v": "Strofa 1"
+    },
+    {
+      "t": "l",
+      "v": "In notte placida, per muto sentier,"
+    },
+    {
+      "t": "l",
+      "v": "dai campi del ciel è discesa l'Amor,"
+    },
+    {
+      "t": "l",
+      "v": "all'alme fedeli il Redentor!"
+    },
+    {
+      "t": "l",
+      "v": "Nell'aura è il palpito d'un grande mister:"
+    },
+    {
+      "t": "l",
+      "v": "del nuovo Israello è nato il Signor,"
+    },
+    {
+      "t": "l",
+      "v": "il fiore più bello dei nostri fior!"
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello"
+    },
+    {
+      "t": "l",
+      "v": "Cantate, o popoli, gloria all'Altissimo,"
+    },
+    {
+      "t": "l",
+      "v": "l'animo aprite a speranza ed amor!"
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Strofa 2"
+    },
+    {
+      "t": "l",
+      "v": "Se l'aura è gelida, se fosco è il ciel,"
+    },
+    {
+      "t": "l",
+      "v": "oh, vieni al mio cuore, vieni a posar,"
+    },
+    {
+      "t": "l",
+      "v": "ti vo' col mio amore riscaldar."
+    },
+    {
+      "t": "l",
+      "v": "Se il fieno è rigido, se il vento è crudel,"
+    },
+    {
+      "t": "l",
+      "v": "un cuore che t'ama voglio a Te dar,"
+    },
+    {
+      "t": "l",
+      "v": "un sen che te brama, Gesù, cullar."
+    },
+    {
+      "t": "s"
+    },
+    {
+      "t": "h",
+      "v": "Ritornello"
+    },
+    {
+      "t": "l",
+      "v": "Cantate, o popoli, gloria all'Altissimo,"
+    },
+    {
+      "t": "l",
+      "v": "l'animo aprite a speranza ed amor!"
+    }
+  ],
+  "id": "in-notte-placida",
+  "compactRepeats": true
+}

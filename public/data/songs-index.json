@@ -1694,5 +1694,21 @@
     "sub": "De Luca · Marranzino",
     "search": "Re di Gloria  Strofa 1  Ho incontrato Te Gesù e ogni cosa in me è cambiata  tutta la mia vita ora ti appartiene.  Tutto il mio passato io lo affido a Te,  Gesù, Re di gloria, mio Signor.  Tutto in Te riposa, la mia mente il mio cuore,  trovo pace in Te Signor, Tu mi dai la gioia.  Voglio stare insieme a Te, non lasciarti mai,  Gesù, Re di gloria, mio Signor.  Ritornello  Dal Tuo amore chi mi separerà,  sulla croce hai dato la vita per me,  una corona di gloria mi darai  quando un giorno Ti vedrò.  Strofa 2  Tutto in Te riposa, la mia mente il mio cuore,  trovo pace in Te Signor, Tu mi dai la gioia vera.  Voglio stare insieme a Te, non lasciarti mai,  Gesù, Re di gloria, mio Signor.  Ritornello  Dal Tuo amore chi mi separerà,  sulla croce hai dato la vita per me,  una corona di gloria mi darai  quando un giorno Ti vedrò.  Finale  Dal Tuo amore chi mi separerà…  Strumentale  Io Ti aspetto mio Signor…  io Ti aspetto mio Signor,  io Ti aspetto mio Re.",
     "file": "songs/re-di-gloria.json"
+  },
+  {
+    "id": "in-notte-placida",
+    "numero": 215,
+    "title": "In notte placida",
+    "sub": "Canto tradizionale",
+    "search": "In notte placida Canto tradizionale Strofa 1 In notte placida, per muto sentier, dai campi del ciel è discesa l'Amor, all'alme fedeli il Redentor! Nell'aura è il palpito d'un grande mister: del nuovo Israello è nato il Signor, il fiore più bello dei nostri fior! Ritornello Cantate, o popoli, gloria all'Altissimo, l'animo aprite a speranza ed amor! Strofa 2 Se l'aura è gelida, se fosco è il ciel, oh, vieni al mio cuore, vieni a posar, ti vo' col mio amore riscaldar. Se il fieno è rigido, se il vento è crudel, un cuore che t'ama voglio a Te dar, un sen che te brama, Gesù, cullar. Ritornello Cantate, o popoli, gloria all'Altissimo, l'animo aprite a speranza ed amor!",
+    "file": "songs/in-notte-placida.json"
+  },
+  {
+    "id": "tu-scendi-dalle-stelle",
+    "numero": 216,
+    "title": "Tu scendi dalle stelle",
+    "sub": "Sant'Alfonso M. de' Liguori",
+    "search": "Tu scendi dalle stelle Sant'Alfonso M. de' Liguori Strofa 1 Tu scendi dalle stelle, o Re del cielo, e vieni in una grotta al freddo e al gelo. (x2) O Bambino mio divino, io ti vedo qui a tremar; o Dio beato! Ah, quanto ti costò l'avermi amato! (x2) Strofa 2 A te, che sei del mondo il Creatore, mancano panni e foco, o mio Signore. (x2) Caro eletto pargoletto, quanto questa povertà più m'innamora, giacché ti fece amor povero ancora. (x2)",
+    "file": "songs/tu-scendi-dalle-stelle.json"
   }
 ]

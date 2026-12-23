@@ -222,26 +222,38 @@
     {
       "t": "c",
       "v": "MI SI LA SI",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "MI"
+          "chord": "MI",
+          "lyric": "Dio"
         },
         {
-          "word": 1,
-          "chord": "SI",
-          "offset": 1,
-          "align": "right"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "amo"
+            },
+            {
+              "chord": "SI",
+              "lyric": "re,"
+            }
+          ]
         },
         {
-          "word": 2,
-          "chord": "LA"
+          "chord": "LA",
+          "lyric": "Dio"
         },
         {
-          "word": 3,
-          "chord": "SI",
-          "offset": 1,
-          "align": "right"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "amo"
+            },
+            {
+              "chord": "SI",
+              "lyric": "re!"
+            }
+          ]
         }
       ]
     },
@@ -487,26 +499,38 @@
     {
       "t": "c",
       "v": "MI SI LA SI",
-      "anchors": [
+      "flowSegments": [
         {
-          "word": 0,
-          "chord": "MI"
+          "chord": "MI",
+          "lyric": "Dio"
         },
         {
-          "word": 1,
-          "chord": "SI",
-          "offset": 1,
-          "align": "right"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "amo"
+            },
+            {
+              "chord": "SI",
+              "lyric": "re,"
+            }
+          ]
         },
         {
-          "word": 2,
-          "chord": "LA"
+          "chord": "LA",
+          "lyric": "Dio"
         },
         {
-          "word": 3,
-          "chord": "SI",
-          "offset": 1,
-          "align": "right"
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "amo"
+            },
+            {
+              "chord": "SI",
+              "lyric": "re!"
+            }
+          ]
         }
       ]
     },

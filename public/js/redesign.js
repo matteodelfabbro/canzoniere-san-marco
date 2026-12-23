@@ -615,11 +615,16 @@
     close.addEventListener('click',()=>dialog.close());
     carols.addEventListener('click',()=>{
       dialog.close();
-      if(document.body.classList.contains('song-open'))document.getElementById('backList')?.click();
       document.body.classList.remove('rd-at-home');
+      if(document.body.classList.contains('song-open')){
+        // Con lo stato "list" il pulsante chiude il canto senza history.back(),
+        // che da un link diretto uscirebbe dal sito.
+        history.replaceState({view:'list'},'',location.pathname+location.search);
+        document.getElementById('backList')?.click();
+      }
       searchFor('Natale');
       updateTabbar();
-      window.scrollTo({top:0,behavior:'auto'});
+      requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'auto'}));
     });
     dialog.showModal();
     if(!calmMotion())stopSnow=startSnow(dialog.querySelector('canvas'));

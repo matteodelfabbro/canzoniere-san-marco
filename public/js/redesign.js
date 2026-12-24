@@ -293,7 +293,7 @@
   const ICON_SEARCH=svg('<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>');
 
   /* Scalette della parrocchia (Castelmonte, Natale, Pasqua…): archivio nella
-     sezione Setlist, la più recente in alto. Per aggiungerne una basta un
+     sezione Scalette, la più recente in alto. Per aggiungerne una basta un
      nuovo elemento in cima. "home":{from,until} la mette anche in cima alla
      home in quei giorni. id:null = canto non ancora nel canzoniere. */
   const SCALETTE=[
@@ -427,7 +427,7 @@
     return [box];
   }
 
-  // Archivio nella sezione Setlist.
+  // Archivio nella sezione Scalette.
   function renderArchive(){
     const library=document.getElementById('setlistLibrary');
     const grid=document.getElementById('cloudSetlistsList');
@@ -435,11 +435,11 @@
     const box=el('div','rd-arch');
     box.append(el('h3','rd-arch-title','Scalette della parrocchia'));
     SCALETTE.forEach(item=>box.append(scalettaRow(item)));
-    box.append(el('h3','rd-arch-title','Le tue setlist'));
+    box.append(el('h3','rd-arch-title','Le tue scalette'));
     library.querySelector('.setlist-library-heading').after(box);
   }
 
-  // Apre la sezione Setlist con la scaletta indicata già aperta.
+  // Apre la sezione Scalette con la scaletta indicata già aperta.
   function openScaletta(id){
     if(document.body.classList.contains('song-open')){
       // Con lo stato "list" il pulsante chiude il canto senza history.back(),
@@ -458,16 +458,33 @@
     });
   }
 
+  // La scaletta personale aperta, nello stesso formato di quelle della parrocchia:
+  // al posto del momento della Messa c'è la posizione («2 di 5»).
+  const PERSONAL_KEY='personale';
+  function personalScaletta(){
+    const ids=(window.personalSetlistIds?.()||[]).filter(songById);
+    return {id:PERSONAL_KEY,songs:ids.map((id,index)=>[`${index+1} di ${ids.length}`,id])};
+  }
+  // Un canto aperto dalla propria scaletta segue quella, anche se è pure in una della parrocchia.
+  tileList.addEventListener('click',event=>{
+    if(!tileList.classList.contains('setlist-song-list')||!event.target.closest('.tile'))return;
+    try{sessionStorage.setItem(ACTIVE_KEY,PERSONAL_KEY);}catch(error){/* resta quella di prima */}
+  },true);
+
   // In fondo a un canto della scaletta: il canto precedente e il successivo, senza tornare alla home.
   function renderEventNext(){
-    let active=null;
-    try{active=scalettaById(sessionStorage.getItem(ACTIVE_KEY));}catch(error){/* nessuna */}
-    active=active||scaletteOnHome().find(item=>item.songs.some(entry=>entry[1]===currentSongId()));
+    const id=currentSongId();
+    const has=item=>Boolean(item)&&item.songs.some(entry=>entry[1]===id);
+    let followed='';
+    try{followed=sessionStorage.getItem(ACTIVE_KEY)||'';}catch(error){/* nessuna */}
+    const personal=personalScaletta();
+    // Prima quella che si sta seguendo, poi quella di oggi, poi la propria.
+    const active=[followed===PERSONAL_KEY?personal:scalettaById(followed),...scaletteOnHome(),personal].find(has);
     if(!active)return null;
     const steps=active.songs.filter(item=>item[1]&&songById(item[1]));
-    const index=steps.findIndex(item=>item[1]===currentSongId());
+    const index=steps.findIndex(item=>item[1]===id);
     if(index<0)return null;
-    const box=el('nav','rd-ev-next');
+    const box=el('nav','rd-ev-next'+(active===personal?' is-personal':''));
     box.setAttribute('aria-label','Scaletta');
     const link=(step,label,className,icon,iconPlace)=>{
       const go=el('button','rd-ev-next-go '+className);
@@ -576,7 +593,7 @@
     ['home','Oggi',svg('<path d="m3 11 9-7 9 7v9H3z"></path><path d="M10 20v-6h4v6"></path>')],
     ['filterAll','Canti',svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5"></path>')],
     ['filterFavorites','Preferiti',svg('<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path>')],
-    ['filterSetlist','Setlist',ICON_LIST]
+    ['filterSetlist','Scalette',ICON_LIST]
   ];
   TABS.forEach(([target,label,icon])=>{
     const button=el('button');

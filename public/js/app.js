@@ -499,6 +499,11 @@ function currentFavoritesStorageKey(){
   return currentUser?`favoriteSongs:${currentUser.uid}`:GUEST_FAVORITES_KEY;
 }
 let favorites=new Set(readStoredFavorites(GUEST_FAVORITES_KEY));
+// I nomi dati in automatico quando si chiamavano «setlist» si leggono «scaletta»;
+// quelli scelti da chi le ha create restano com'erano.
+function setlistDisplayName(name,fallback='Scaletta'){
+  return String(name||fallback).replace(/^La mia Setlist$/i,'La mia scaletta').replace(/^Nuova setlist(?= \d+$|$)/i,'Nuova scaletta');
+}
 function makeLocalSetlistId(){return `local-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;}
 function readLocalSetlists(){
   try{
@@ -512,7 +517,7 @@ function readLocalSetlists(){
         .filter(item=>item&&typeof item==='object')
         .map(item=>({
           id:String(item.id||makeLocalSetlistId()),
-          name:String(item.name||'La mia Setlist').slice(0,40),
+          name:setlistDisplayName(item.name,'La mia scaletta').slice(0,40),
           songs:migrateStoredSongRefs(item.songs||[]),
           updatedAt:Number(item.updatedAt)||Date.now()
         }))
@@ -527,13 +532,13 @@ function readLocalSetlists(){
   let legacySongs=[];
   try{legacySongs=migrateStoredSongRefs(JSON.parse(localStorage.getItem('personalSetlist')||'[]'));}
   catch(error){console.warn('Setlist precedente non leggibile.',error);}
-  const legacyName=(localStorage.getItem('personalSetlistName')||'La mia Setlist').replace('La mia scaletta','La mia Setlist');
+  const legacyName=setlistDisplayName(localStorage.getItem('personalSetlistName'),'La mia scaletta');
   return [{id:makeLocalSetlistId(),name:legacyName.slice(0,40),songs:legacySongs,updatedAt:Date.now()}];
 }
 let localSetlists=readLocalSetlists();
 function writeLocalSetlists(){localStorage.setItem(LOCAL_SETLISTS_KEY,JSON.stringify(localSetlists));}
 function ensureActiveLocalSetlist(){
-  if(!localSetlists.length)localSetlists=[{id:makeLocalSetlistId(),name:'La mia Setlist',songs:[],updatedAt:Date.now()}];
+  if(!localSetlists.length)localSetlists=[{id:makeLocalSetlistId(),name:'La mia scaletta',songs:[],updatedAt:Date.now()}];
   let active=localSetlists.find(item=>item.id===activeLocalSetlistId)||localSetlists[0];
   activeLocalSetlistId=active.id;
   localStorage.setItem('activeLocalSetlistId',activeLocalSetlistId);
@@ -542,7 +547,7 @@ function ensureActiveLocalSetlist(){
   writeLocalSetlists();
 }
 let personalSetlist=[];
-let personalSetlistName='La mia Setlist';
+let personalSetlistName='La mia scaletta';
 ensureActiveLocalSetlist();
 localStorage.setItem(GUEST_FAVORITES_KEY,JSON.stringify([...favorites]));
 localStorage.setItem('personalSetlist',JSON.stringify(personalSetlist));
@@ -554,7 +559,7 @@ function showCreatedCloudSetlist(item){
   if(!item?.id)return;
   activeCloudSetlistId=item.id;
   if(currentUser)localStorage.setItem(`activeCloudSetlistId:${currentUser.uid}`,item.id);
-  personalSetlistName=(item.name||'Nuova setlist').slice(0,40);
+  personalSetlistName=(item.name||'Nuova scaletta').slice(0,40);
   personalSetlist=[];
   localStorage.setItem('personalSetlistName',personalSetlistName);
   localStorage.setItem('personalSetlist','[]');
@@ -562,11 +567,11 @@ function showCreatedCloudSetlist(item){
   openCloudSetlist({id:item.id,name:personalSetlistName,songs:[],local:false},{rerender:false});
 }
 function nextSetlistName(items){
-  const names=new Set(items.map(item=>String(item.name||'').toLowerCase()));
-  if(!names.has('nuova setlist'))return 'Nuova setlist';
+  const names=new Set(items.map(item=>setlistDisplayName(item.name,'').toLowerCase()));
+  if(!names.has('nuova scaletta'))return 'Nuova scaletta';
   let number=2;
-  while(names.has(`nuova setlist ${number}`))number+=1;
-  return `Nuova setlist ${number}`;
+  while(names.has(`nuova scaletta ${number}`))number+=1;
+  return `Nuova scaletta ${number}`;
 }
 async function createNewSetlist(){
   if(newSetlistBusy)return;
@@ -576,7 +581,7 @@ async function createNewSetlist(){
   newSetlistButton.textContent='Creazione…';
   try{
     if(!currentUser||!db){
-      alert('Accedi con Google per creare più setlist.');
+      alert('Accedi con Google per creare più scalette.');
       return;
     }
     const visibleItems=[...cloudSetlistsList.querySelectorAll('.setlist-library-card')]
@@ -594,7 +599,7 @@ async function createNewSetlist(){
     showCreatedCloudSetlist({id:ref.id,name,songs:[]});
   }catch(error){
     console.error('Creazione setlist non riuscita.',error);
-    alert('Creazione della setlist non riuscita. Riprova tra poco.');
+    alert('Creazione della scaletta non riuscita. Riprova tra poco.');
   }finally{
     newSetlistBusy=false;
     newSetlistButton.disabled=false;
@@ -886,7 +891,7 @@ function toggleSectionMenu(){
 }
 function updateSetlistSectionTitle(){
   const loggedName=currentUser?firstNameFromUser(currentUser):'';
-  const label=loggedName?`SETLIST DI ${loggedName.toUpperCase()}`:'SETLIST';
+  const label=loggedName?`Scalette di ${esc(loggedName)}`:'Scalette';
   sectionCurrent.innerHTML=`${label} <svg class="section-menu-setlist-icon setlist-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M4 6h10M4 12h7M4 18h8"></path>
     <path d="M18 8v6M15 11h6"></path>
@@ -897,9 +902,9 @@ function setListMode(mode){
   filterAll.classList.toggle('active',mode==='all');
   filterFavorites.classList.toggle('active',mode==='favorites');
   filterSetlist.classList.toggle('active',mode==='setlist');
-  if(mode==='favorites')sectionCurrent.innerHTML='PREFERITI ★';
+  if(mode==='favorites')sectionCurrent.innerHTML='Preferiti ★';
   else if(mode==='setlist')updateSetlistSectionTitle();
-  else sectionCurrent.innerHTML='TUTTI I CANTI';
+  else sectionCurrent.innerHTML='Tutti i canti';
   const isSetlistMode=mode==='setlist';
   if(!isSetlistMode)placeTileListInDefaultPosition();
   searchField.hidden=isSetlistMode;
@@ -961,11 +966,11 @@ function buildCloudSetlistShareUrl(id){
   return url.toString();
 }
 async function shareUrl(title,url){
-  const data={title,text:`Setlist: ${title}`,url};
+  const data={title,text:`Scaletta: ${title}`,url};
   if(navigator.share){
     try{await navigator.share(data);return;}catch(error){if(error?.name==='AbortError')return;}
   }
-  try{await navigator.clipboard.writeText(url);alert('Link della Setlist copiato.');}
+  try{await navigator.clipboard.writeText(url);alert('Link della scaletta copiato.');}
   catch{prompt('Copia questo link:',url);}
 }
 function updateSetlistLibraryVisibility(){
@@ -974,7 +979,7 @@ function updateSetlistLibraryVisibility(){
   setlistLibrary.hidden=!show;
   if(!show)placeTileListInDefaultPosition();
   newSetlistButton.hidden=!(currentUser&&db);
-  setlistLibraryTitle.textContent=currentUser?'Setlist personali online':'Setlist salvate su questo dispositivo';
+  setlistLibraryTitle.textContent=currentUser?'Scalette personali online':'Scalette salvate su questo dispositivo';
   if(show)loadCloudSetlists();
 }
 function setCloudStatus(message){cloudSetlistsStatus.textContent=message||'';}
@@ -1002,11 +1007,11 @@ async function loadCloudSetlists(){
       localStorage.setItem(`activeCloudSetlistId:${currentUser.uid}`,activeCloudSetlistId);
       openCloudSetlist(docs[0],{rerender:false});
     }
-    setCloudStatus(docs.length?'':'Non hai ancora setlist.');
+    setCloudStatus(docs.length?'':'Non hai ancora scalette.');
     docs.forEach(item=>renderCloudSetlistRow(item));
   }catch(error){
     console.error('Lettura setlist online non riuscita.',error);
-    setCloudStatus('Non è stato possibile caricare le setlist.');
+    setCloudStatus('Non è stato possibile caricare le scalette.');
   }
 }
 async function maybeMigrateLocalSetlists(){
@@ -1027,7 +1032,7 @@ async function maybeMigrateLocalSetlists(){
     return;
   }
   const count=importable.length;
-  const accepted=confirm(`Ho trovato ${count} ${count===1?'setlist salvata':'setlist salvate'} su questo dispositivo. Vuoi aggiunger${count===1?'la':'le'} alle Setlist di ${firstNameFromUser(currentUser)}?`);
+  const accepted=confirm(`Ho trovato ${count} ${count===1?'scaletta salvata':'scalette salvate'} su questo dispositivo. Vuoi aggiunger${count===1?'la':'le'} alle scalette di ${firstNameFromUser(currentUser)}?`);
   if(!accepted){
     localStorage.setItem(markerKey,signature);
     return;
@@ -1051,7 +1056,7 @@ async function maybeMigrateLocalSetlists(){
     localStorage.setItem(`activeCloudSetlistId:${currentUser.uid}`,activeCloudSetlistId);
   }catch(error){
     console.error('Importazione setlist locali non riuscita.',error);
-    alert('Non è stato possibile importare le setlist locali. Riprova più tardi.');
+    alert('Non è stato possibile importare le scalette locali. Riprova più tardi.');
   }
 }
 function renderCloudSetlistRow(item){
@@ -1062,12 +1067,12 @@ function renderCloudSetlistRow(item){
   if((item.local&&activeLocalSetlistId===item.id)||(!item.local&&activeCloudSetlistId===item.id))card.classList.add('active');
   card.tabIndex=0;
   card.setAttribute('role','button');
-  card.setAttribute('aria-label',`Apri ${item.name||'Setlist senza nome'}`);
+  card.setAttribute('aria-label',`Apri ${setlistDisplayName(item.name,'Scaletta senza nome')}`);
 
   const info=document.createElement('div');
   info.className='setlist-library-info';
   const title=document.createElement('strong');
-  title.textContent=item.name||'Setlist senza nome';
+  title.textContent=setlistDisplayName(item.name,'Scaletta senza nome');
   const count=document.createElement('span');
   const n=Array.isArray(item.songs)?item.songs.length:0;
   count.textContent=n===1?'1 canto':`${n} canti`;
@@ -1096,7 +1101,7 @@ function renderCloudSetlistRow(item){
     return button;
   };
   actions.append(
-    makeIconButton('Condividi','share',()=>item.local?shareLocalSetlist(item):shareUrl(item.name||'Setlist',buildCloudSetlistShareUrl(item.id))),
+    makeIconButton('Condividi','share',()=>item.local?shareLocalSetlist(item):shareUrl(setlistDisplayName(item.name),buildCloudSetlistShareUrl(item.id))),
     makeIconButton('Rinomina','rename',()=>item.local?renameLocalSetlist(item):renameCloudSetlist(item))
   );
   if(!item.local){
@@ -1141,7 +1146,7 @@ function updateActiveSetlistCard(){
 function openCloudSetlist(item,{rerender=true}={}){
   const ids=migrateStoredSongRefs(item.songs||[]);
   personalSetlist=ids;
-  personalSetlistName=(item.name||'Setlist').slice(0,40);
+  personalSetlistName=setlistDisplayName(item.name).slice(0,40);
   if(item.local){
     activeLocalSetlistId=item.id;
     localStorage.setItem('activeLocalSetlistId',activeLocalSetlistId);
@@ -1158,7 +1163,7 @@ function openCloudSetlist(item,{rerender=true}={}){
   if(rerender&&listMode!=='setlist')loadCloudSetlists();
 }
 function renameLocalSetlist(item){
-  const name=prompt('Nuovo nome:',item.name||'');
+  const name=prompt('Nuovo nome:',setlistDisplayName(item.name,''));
   if(name===null)return;
   const clean=name.trim().replace(/\s+/g,' ').slice(0,40);
   if(!clean)return;
@@ -1170,11 +1175,11 @@ function renameLocalSetlist(item){
 async function shareLocalSetlist(item){
   const url=new URL(window.location.href);url.search='';url.hash='';
   url.searchParams.set('scaletta',migrateStoredSongRefs(item.songs||[]).join(','));
-  url.searchParams.set('nome',item.name||'Setlist');
-  await shareUrl(item.name||'Setlist',url.toString());
+  url.searchParams.set('nome',setlistDisplayName(item.name));
+  await shareUrl(setlistDisplayName(item.name),url.toString());
 }
 async function renameCloudSetlist(item){
-  const name=prompt('Nuovo nome:',item.name||'');
+  const name=prompt('Nuovo nome:',setlistDisplayName(item.name,''));
   if(name===null)return;
   const clean=name.trim().replace(/\s+/g,' ').slice(0,40);
   if(!clean)return;
@@ -1190,7 +1195,7 @@ async function duplicateCloudSetlist(item){
     await db.collection('setlists').add({
       ownerUid:currentUser.uid,
       ownerName:firstNameFromUser(currentUser),
-      name:`Copia di ${item.name||'Setlist'}`.slice(0,40),
+      name:`Copia di ${setlistDisplayName(item.name)}`.slice(0,40),
       songs:migrateStoredSongRefs(item.songs||[]).slice(0,250),
       visibility:'link',
       createdAt:firebase.firestore.FieldValue.serverTimestamp(),
@@ -1200,7 +1205,7 @@ async function duplicateCloudSetlist(item){
   }catch(error){console.error(error);alert('Duplicazione non riuscita.');}
 }
 async function deleteCloudSetlist(item){
-  if(!confirm(`Eliminare “${item.name||'questa setlist'}”?`))return;
+  if(!confirm(`Eliminare “${setlistDisplayName(item.name,'questa scaletta')}”?`))return;
   const cards=[...cloudSetlistsList.querySelectorAll('.setlist-library-card')];
   const card=cards.find(entry=>entry.dataset.setlistId===item.id);
   const index=cards.indexOf(card);
@@ -1217,12 +1222,12 @@ async function deleteCloudSetlist(item){
     activeCloudSetlistId=null;
     if(currentUser)localStorage.removeItem(`activeCloudSetlistId:${currentUser.uid}`);
     personalSetlist=[];
-    personalSetlistName='La mia Setlist';
+    personalSetlistName='La mia scaletta';
     localStorage.setItem('personalSetlist','[]');
     localStorage.setItem('personalSetlistName',personalSetlistName);
     placeTileListInDefaultPosition();
     renderTiles();
-    setCloudStatus('Non hai ancora setlist.');
+    setCloudStatus('Non hai ancora scalette.');
   }catch(error){console.error(error);alert('Eliminazione non riuscita.');}
 }
 async function importCloudSetlistFromUrl(){
@@ -1231,13 +1236,13 @@ async function importCloudSetlistFromUrl(){
   if(!id||!db)return;
   try{
     const doc=await db.collection('setlists').doc(id).get();
-    if(!doc.exists){alert('La setlist condivisa non esiste più.');return;}
+    if(!doc.exists){alert('La scaletta condivisa non esiste più.');return;}
     const item={id:doc.id,...doc.data()};
     const ids=migrateStoredSongRefs(item.songs||[]);
     if(!ids.length)return;
-    if(confirm(`Aprire la Setlist “${item.name||'condivisa'}” con ${ids.length} canti?`)){
+    if(confirm(`Aprire la scaletta “${setlistDisplayName(item.name,'condivisa')}” con ${ids.length} canti?`)){
       personalSetlist=ids;
-      personalSetlistName=(item.name||'Setlist condivisa').slice(0,40);
+      personalSetlistName=setlistDisplayName(item.name,'Scaletta condivisa').slice(0,40);
       localStorage.setItem('personalSetlist',JSON.stringify(personalSetlist));
       localStorage.setItem('personalSetlistName',personalSetlistName);
       if(currentUser?.uid===item.ownerUid){
@@ -1260,7 +1265,7 @@ async function importCloudSetlistFromUrl(){
       }
       setListMode('setlist');
     }
-  }catch(error){console.error('Apertura setlist condivisa non riuscita.',error);alert('Non è stato possibile aprire la setlist condivisa.');}
+  }catch(error){console.error('Apertura setlist condivisa non riuscita.',error);alert('Non è stato possibile aprire la scaletta condivisa.');}
   finally{
     const clean=new URL(window.location.href);clean.searchParams.delete('setlist');
     history.replaceState({},'',clean.pathname+clean.search+clean.hash);
@@ -1276,11 +1281,11 @@ function importSetlistFromUrl(){
   const unique=[...new Set(imported)];
   if(!unique.length)return;
 
-  const importedName=(params.get('nome')||'Setlist condivisa').trim().slice(0,40);
-  const accept=confirm(`Importare la Setlist "${importedName}" con ${unique.length} canti?`);
+  const importedName=setlistDisplayName(params.get('nome'),'Scaletta condivisa').trim().slice(0,40);
+  const accept=confirm(`Importare la scaletta "${importedName}" con ${unique.length} canti?`);
   if(accept){
     personalSetlist=unique;
-    personalSetlistName=importedName||'Setlist condivisa';
+    personalSetlistName=importedName||'Scaletta condivisa';
     saveSetlist();
     localStorage.setItem('personalSetlistName',personalSetlistName);
     setListMode('setlist');
@@ -1292,6 +1297,8 @@ function importSetlistFromUrl(){
   cleanUrl.searchParams.delete('nome');
   history.replaceState({},'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
 }
+// redesign.js la legge per la riga «Precedente | Prossimo».
+window.personalSetlistIds=()=>personalSetlist.slice();
 function isInSetlist(index){
   return personalSetlist.includes(songId(index));
 }
@@ -1778,7 +1785,7 @@ function renderTiles(filter=search.value){
         <path d="M4 6h10M4 12h7M4 18h8"></path>
         <path d="m15 15 2 2 4-5"></path>
       </svg>`;
-      remove.title='Rimuovi dalla Setlist';
+      remove.title='Rimuovi dalla scaletta';
       remove.setAttribute('aria-label',remove.title);
       remove.addEventListener('click',event=>{
         event.stopPropagation();
@@ -1799,7 +1806,7 @@ function renderTiles(filter=search.value){
              <path d="M4 6h10M4 12h7M4 18h8"></path>
              <path d="M18 8v6M15 11h6"></path>
            </svg>`;
-      add.title=isInSetlist(i)?'Rimuovi dalla Setlist':'Aggiungi alla Setlist';
+      add.title=isInSetlist(i)?'Rimuovi dalla scaletta':'Aggiungi alla scaletta';
       add.setAttribute('aria-label',add.title);
       add.setAttribute('aria-pressed',String(isInSetlist(i)));
       add.addEventListener('click',event=>{
@@ -2102,7 +2109,7 @@ function fitSongToScreen(){
     return;
   }
   const steps=main.querySelector('.rd-ev-next');
-  const classic=!lecternMode&&!steps&&window.matchMedia('(orientation:landscape) and (min-width:1000px)').matches;
+  const classic=!lecternMode&&(!steps||steps.classList.contains('is-personal'))&&window.matchMedia('(orientation:landscape) and (min-width:1000px)').matches;
   document.documentElement.classList.toggle('tablet-full',tablet&&!classic);
   if(!document.body.classList.contains('song-open'))return;
 
@@ -2197,6 +2204,16 @@ function compactRepeatedSongSections(song){
   });
 }
 
+// In «Solo testo» una parte di soli accordi (intro, interludio) resterebbe un titolo vuoto.
+// Restano le indicazioni che servono a chi canta («Ripetere il ritornello», «Vocalizzo»).
+function markChordOnlySections(){
+  main.querySelectorAll('.song-section').forEach(section=>{
+    if(/ritornello|refrain|ripet|vocalizz/i.test(section.querySelector('.headline')?.textContent||''))return;
+    const hasLyrics=[...section.querySelectorAll('.lyrics-only-line,.lyricline')].some(line=>line.textContent.trim());
+    section.classList.toggle('chords-only',!hasLyrics&&Boolean(section.querySelector('.chordline,.music-row,.explicit-music-row')));
+  });
+}
+
 function renderSong(i){
   const song=songs[i];
   const initialShift=capoTransposeStart(song);
@@ -2246,7 +2263,7 @@ function renderSong(i){
     </div>
     <div class="song-title-actions" aria-label="Azioni sul canto">
       <button class="song-favorite${isFavorite(i)?' active':''}" id="songFavorite" type="button" aria-label="${isFavorite(i)?'Rimuovi dai preferiti':'Aggiungi ai preferiti'}" aria-pressed="${isFavorite(i)}">${isFavorite(i)?'★':'☆'}</button>
-      <button class="song-setlist${isInSetlist(i)?' active':''}" id="songSetlist" type="button" aria-label="${isInSetlist(i)?'Rimuovi dalla Setlist':'Aggiungi alla Setlist'}">
+      <button class="song-setlist${isInSetlist(i)?' active':''}" id="songSetlist" type="button" aria-label="${isInSetlist(i)?'Rimuovi dalla scaletta':'Aggiungi alla scaletta'}">
         ${isInSetlist(i)
           ? `<svg class="setlist-icon" viewBox="0 0 24 24" aria-hidden="true">
                <path d="M4 6h10M4 12h7M4 18h8"></path>
@@ -2259,11 +2276,6 @@ function renderSong(i){
       </button>
     </div>
   </div>
-  ${isInSetlist(i)?`<div class="setlist-nav">
-    <button id="setlistPrev" type="button" ${setlistPosition(i)<=0?'disabled':''}>← Precedente</button>
-    <span class="setlist-position">${setlistPosition(i)+1} di ${personalSetlist.length}</span>
-    <button id="setlistNext" type="button" ${setlistPosition(i)>=personalSetlist.length-1?'disabled':''}>Successivo →</button>
-  </div>`:''}
   <div class="sheet${lyricsOnly?' lyrics-only':''}${song.spaciousChords?' spacious-chords':''}" style="--song-font-size:${songFontSize}px">`;
 
   let songSectionOpen=false;
@@ -2323,6 +2335,7 @@ function renderSong(i){
   document.getElementById('backList').addEventListener('click',backToList);
   document.getElementById('songFavorite').addEventListener('click',()=>toggleFavorite(i));
   document.getElementById('songSetlist').addEventListener('click',()=>toggleSetlist(i));
+  markChordOnlySections();
   compactRepeatedSongSections(song);
   scheduleSongFit();
   document.getElementById('songFeedback').addEventListener('click',()=>openFeedback(i));
@@ -2349,10 +2362,6 @@ function renderSong(i){
       setLecternControlsVisible(!document.body.classList.contains('lectern-controls-visible'));
     }
   });
-  const prevBtn=document.getElementById('setlistPrev');
-  const nextBtn=document.getElementById('setlistNext');
-  if(prevBtn)prevBtn.addEventListener('click',()=>showSong(songIndexFromId(personalSetlist[setlistPosition(i)-1])));
-  if(nextBtn)nextBtn.addEventListener('click',()=>showSong(songIndexFromId(personalSetlist[setlistPosition(i)+1])));
   document.getElementById('tUp').addEventListener('click',()=>{shiftState[i]=shift+1;renderSong(i)});
   document.getElementById('tDown').addEventListener('click',()=>{shiftState[i]=shift-1;renderSong(i)});
 

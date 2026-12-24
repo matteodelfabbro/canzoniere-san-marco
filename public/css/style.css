@@ -97,10 +97,6 @@
   .sheet.lyrics-only .chordline,
   .sheet.lyrics-only .music-row{display:none}
   .sheet.lyrics-only .lyrics-only-line{display:block}
-  .setlist-nav{display:flex;align-items:center;gap:.4rem}
-  .setlist-nav button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;font-family:Manrope,sans-serif;font-size:.74rem;font-weight:600;padding:.38rem .5rem;cursor:pointer}
-  .setlist-nav button:disabled{opacity:.3;cursor:default}
-  .setlist-position{font-family:Manrope,sans-serif;font-size:.74rem;font-weight:600;color:rgba(28,27,23,.5)}
   .sheet{--song-font-size:16px;background:transparent;border:0;border-radius:0;padding:0 0 .35rem;box-shadow:none;overflow-x:auto}
   .block{margin-bottom:1rem}
   .block:last-child{margin-bottom:0}
@@ -180,7 +176,6 @@
     .feedback-card{padding:1rem;border-radius:8px}
     .song-title{font-size:clamp(1.35rem,6vw,1.8rem)}
     .song-head{gap:.75rem;padding-bottom:.85rem;margin-bottom:1rem}
-    .setlist-nav{justify-content:space-between;margin:.1rem 0 .85rem}
     .music-row{flex-wrap:wrap;width:100%;min-width:0;column-gap:0;row-gap:.22rem;margin-bottom:.35rem}
     .music-segment{max-width:100%}
     .chordline,.lyricline{width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -1192,7 +1187,6 @@ body.lectern-mode > header,
 body.lectern-mode > footer,
 body.lectern-mode .board,
 body.lectern-mode .song-title-actions,
-body.lectern-mode .setlist-nav,
 body.lectern-mode .song-feedback-footer{
   display:none!important;
 }

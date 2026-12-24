@@ -318,9 +318,6 @@ html.rd .refrain-section.repeat-open{
 /* La bolla esce di 14px a sinistra per lasciare il testo allineato alle strofe:
    il foglio (overflow-x:auto) le fa spazio senza spostare il contenuto */
 html.rd .sheet{padding-left:14px;margin-left:-14px}
-/* Nelle due colonne dell'iPad il margine delle sezioni è riscritto: la bolla resta comunque spostata a sinistra */
-html.rd body.song-open .sheet.tablet-two-columns .refrain-section:not(.repeat-section-collapsible),
-html.rd body.song-open .sheet.tablet-two-columns .refrain-section.repeat-open{margin:0 0 .7rem -14px}
 /* Ritornello ripetuto aperto con «Mostra»: stessa bolla, il pulsante fa da titolo */
 html.rd .refrain-section.repeat-open > .repeat-section-toggle{margin-top:0}
 html.rd .refrain-section:not(.repeat-section-collapsible) > .headline{color:var(--rd-gold-ink);margin-top:0}
@@ -724,3 +721,68 @@ html.rd .feedback-status:empty{display:none}
   html.rd .feedback-close{top:.4rem;right:.45rem;width:2.5rem;height:2.5rem}
   html.rd .install-banner-close{top:.1rem;right:.15rem;width:2.5rem;height:2.5rem}
 }
+
+/* ---------- iPad: un canto, una schermata ----------
+   app.js (fitSongToScreen) mette la classe tablet-song e sceglie carattere,
+   colonne e interlinea. Qui il canto prende tutto lo schermo, in verticale e
+   in orizzontale, e l'intestazione occupa il meno possibile. */
+html.rd.tablet-song body.song-open > header,
+html.rd.tablet-song body.song-open > footer,
+html.rd.tablet-song body.song-open .board{display:none}
+html.rd.tablet-song body.song-open .app{display:block;max-width:none}
+html.rd.tablet-song body.song-open main{
+  width:100%;max-width:none;margin:0;
+  padding:calc(.2rem + env(safe-area-inset-top)) clamp(1.35rem,3.4vw,2.5rem) calc(1.5rem + env(safe-area-inset-bottom));
+}
+html.rd.tablet-song body.song-open:not(.lectern-mode) .song-nav{
+  display:flex!important;flex-flow:row nowrap;align-items:center;justify-content:space-between;
+  gap:1rem;margin:0 0 .5rem;padding:.35rem 0;
+}
+html.rd.tablet-song body.song-open:not(.lectern-mode) .song-nav-main{width:auto;justify-content:flex-start;gap:.3rem}
+html.rd.tablet-song body.song-open:not(.lectern-mode) .toolbar-controls{
+  display:flex!important;flex:1;width:auto!important;align-items:center;justify-content:space-between;
+  gap:1.4rem;padding-left:1rem;border-left:1px solid var(--rd-line);
+}
+html.rd.tablet-song body.song-open .song-head{align-items:center;padding-bottom:.5rem;margin-bottom:.7rem}
+html.rd.tablet-song body.song-open .song-heading-text{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
+html.rd.tablet-song body.song-open .song-title{font-size:1.75rem}
+html.rd.tablet-song body.song-open .song-sub{margin:0;font-size:.92rem}
+html.rd.tablet-song body.song-open .song-capo,
+html.rd.tablet-song body.song-open .rd-tags{margin:0}
+html.rd.tablet-song body.song-open .song-capo,
+html.rd.tablet-song body.song-open .rd-tag{height:1.7rem}
+html.rd.tablet-song .text-size-value{cursor:pointer}
+html.rd.tablet-song .song-nav .text-size-value.is-manual{color:var(--rd-chord)!important;text-decoration:underline;text-underline-offset:3px}
+
+html.rd.tablet-song .sheet{--fit-chord:1.28;--fit-lyric:1.48;--fit-gap:.2em;overflow-x:visible;padding-bottom:0}
+html.rd.tablet-song .sheet.fit-dense{--fit-chord:1.14;--fit-lyric:1.3;--fit-gap:.1em}
+html.rd.tablet-song body.song-open .sheet .chordline,
+html.rd.tablet-song body.song-open .sheet .segment-chord{line-height:var(--fit-chord);min-height:0}
+html.rd.tablet-song body.song-open .sheet .music-row .segment-chord{min-height:calc(var(--fit-chord)*1em)}
+html.rd.tablet-song body.song-open .sheet .lyricline,
+html.rd.tablet-song body.song-open .sheet .lyrics-only-line,
+html.rd.tablet-song body.song-open .sheet .segment-lyric{line-height:var(--fit-lyric)}
+html.rd.tablet-song body.song-open .sheet .music-row{row-gap:.1em;margin-bottom:var(--fit-gap)}
+html.rd.tablet-song .sheet.fit-dense .explicit-music-row{line-height:1.2}
+html.rd.tablet-song .sheet.fit-dense .explicit-word{padding-top:1.2em}
+html.rd.tablet-song body.song-open .sheet .spacer{height:.35em}
+html.rd.tablet-song body.song-open .sheet .song-section > .spacer:last-child{display:none}
+html.rd.tablet-song body.song-open .sheet .headline,
+html.rd.tablet-song body.song-open .sheet .repeat-section-toggle{margin:0 0 .2em}
+html.rd.tablet-song body.song-open .sheet .song-section{margin:0 0 .85em;break-inside:avoid;-webkit-column-break-inside:avoid}
+html.rd.tablet-song body.song-open .sheet .refrain-section:not(.repeat-section-collapsible),
+html.rd.tablet-song body.song-open .sheet .refrain-section.repeat-open{margin:0 0 .85em -14px;padding:.5em 14px}
+html.rd.tablet-song body.song-open .sheet.fit-dense .song-section{margin-bottom:.6em}
+html.rd.tablet-song body.song-open .sheet.fit-dense .refrain-section:not(.repeat-section-collapsible){padding-block:.35em}
+html.rd.tablet-song body.song-open .sheet .song-section:last-child{margin-bottom:0}
+html.rd.tablet-song body.song-open .sheet.fit-columns{
+  column-count:var(--fit-columns);column-gap:42px;column-rule:1px solid var(--rd-line);column-fill:balance;
+}
+/* Strofa divisa fra due colonne: mai tra un accordo e il suo verso */
+html.rd.tablet-song body.song-open .sheet.fit-split .song-section:not(.refrain-section){break-inside:auto;-webkit-column-break-inside:auto}
+html.rd.tablet-song .sheet .music-row,
+html.rd.tablet-song .sheet .explicit-music-row,
+html.rd.tablet-song .sheet .lyricline{break-inside:avoid;-webkit-column-break-inside:avoid}
+html.rd.tablet-song .sheet .headline,
+html.rd.tablet-song .sheet .chordline{break-after:avoid;-webkit-column-break-after:avoid}
+html.rd.tablet-song .sheet .song-section{orphans:2;widows:2}

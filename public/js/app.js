@@ -1462,6 +1462,7 @@ function setLecternMode(enabled){
   }else{
     setLecternControlsVisible(false,{autoHide:false});
   }
+  scheduleSongFit();
   const button=document.getElementById('lecternToggle');
   if(button){
     button.classList.toggle('active',lecternMode);
@@ -2025,32 +2026,115 @@ function renderChordLyricPair(chordText,lyricText,shift,explicitAnchors=null,anc
 }
 
 
-function applyTabletSongColumns(){
+/* iPad: ogni canto cerca di stare in una sola schermata.
+   Si provano, dalla più leggibile alla più fitta, le combinazioni di carattere,
+   colonne, interlinea e strofe divise fra due colonne; vince la prima che sta
+   nell'altezza dello schermo. A− / A+ fissano la dimensione di quel canto. */
+const SONG_FIT_MIN_FONT=15;
+const SONG_FIT_DEFAULT_FONT=18;
+const SONG_FIT_BOTTOM=16;
+const SONG_FONT_MANUAL_KEY='songFontManual';
+let songFitFrame=0;
+
+function isTabletSongView(){
+  const touch=window.matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;
+  return ipadPortraitView.matches||(touch
+    && window.matchMedia('(min-width:700px) and (max-width:1400px) and (min-height:500px)').matches);
+}
+function manualSongFonts(){
+  try{return JSON.parse(localStorage.getItem(SONG_FONT_MANUAL_KEY))||{}}catch(error){return {}}
+}
+function setManualSongFont(id,size){
+  const sizes=manualSongFonts();
+  if(size)sizes[id]=size;else delete sizes[id];
+  localStorage.setItem(SONG_FONT_MANUAL_KEY,JSON.stringify(sizes));
+}
+function songFitCandidates(manualFont){
+  const max=manualFont||Math.max(SONG_FIT_DEFAULT_FONT,songFontSize);
+  // Chi ha scelto un carattere grande non se lo ritrova al minimo.
+  const min=manualFont||Math.max(SONG_FIT_MIN_FONT,max-3);
+  const list=[];
+  for(let font=max;font>=min;font--){
+    for(const dense of [false,true]){
+      for(const split of [false,true]){
+        list.push({font,dense,split,score:font-(dense?1:0)-(split?1.5:0)});
+      }
+    }
+  }
+  list.sort((a,b)=>b.score-a.score);
+  // Ultima spiaggia per i pochissimi canti che altrimenti sforano di poche righe.
+  if(!manualFont&&min===SONG_FIT_MIN_FONT)list.push({font:min-1,dense:true,split:false},{font:min-1,dense:true,split:true});
+  return list;
+}
+function applySongFit(sheet,{font,dense,split},columns){
+  sheet.style.setProperty('--song-font-size',font+'px');
+  sheet.style.setProperty('--fit-columns',columns);
+  sheet.classList.toggle('fit-columns',columns>1);
+  sheet.classList.toggle('fit-dense',dense);
+  sheet.classList.toggle('fit-split',split&&columns>1);
+}
+function songSheetBottom(sheet){
+  let bottom=0;
+  sheet.querySelectorAll('.song-section').forEach(section=>{
+    for(const rect of section.getClientRects())bottom=Math.max(bottom,rect.bottom);
+  });
+  return bottom+window.scrollY;
+}
+// Una riga più larga della colonna finirebbe sopra quella accanto.
+function songColumnsOverflow(sheet){
+  return [...sheet.querySelectorAll('.music-row,.explicit-music-row,.chordline,.lyricline')]
+    .some(row=>row.scrollWidth>row.clientWidth+2);
+}
+function fitSongToScreen(){
   const sheet=main.querySelector('.sheet');
   if(!sheet)return;
+  const tablet=isTabletSongView();
+  document.documentElement.classList.toggle('tablet-song',tablet);
+  const value=document.getElementById('fontValue');
+  if(!tablet){
+    sheet.classList.remove('fit-columns','fit-dense','fit-split');
+    sheet.style.setProperty('--song-font-size',songFontSize+'px');
+    if(value)value.textContent=songFontSize+'px';
+    return;
+  }
+  if(!document.body.classList.contains('song-open'))return;
 
-  sheet.classList.remove('tablet-two-columns');
-
-  const tabletPortrait=window.matchMedia(
-    '(orientation:portrait) and (min-width:760px) and (max-width:1100px)'
-  ).matches;
-
-  if(!tabletPortrait)return;
-
-  requestAnimationFrame(()=>{
-    sheet.classList.remove('tablet-two-columns');
-
-    const availableHeight=Math.max(
-      520,
-      window.innerHeight-sheet.getBoundingClientRect().top-28
-    );
-    const contentHeight=sheet.scrollHeight;
-    const sectionCount=sheet.querySelectorAll('.song-section').length;
-
-    if(sectionCount>=5 && contentHeight>availableHeight*1.08){
-      sheet.classList.add('tablet-two-columns');
+  const limit=document.documentElement.clientHeight-SONG_FIT_BOTTOM;
+  const width=sheet.clientWidth-14;
+  const search=manualFont=>{
+    let closest=null;
+    for(const option of songFitCandidates(manualFont)){
+      const maxColumns=Math.min(3,Math.max(1,Math.floor((width+28)/(option.font*19+28))));
+      for(let columns=option.split?2:1;columns<=maxColumns;columns++){
+        applySongFit(sheet,option,columns);
+        if(columns>1&&songColumnsOverflow(sheet))continue;
+        const bottom=songSheetBottom(sheet);
+        if(bottom<=limit)return {...option,columns,fits:true};
+        if(!closest||bottom<closest.bottom)closest={...option,columns,bottom};
+      }
     }
-  });
+    // Se bisogna comunque scorrere parecchio, meglio una colonna sola: con più
+    // colonne si dovrebbe scendere, risalire e scendere di nuovo.
+    if(closest.bottom>limit*1.08){
+      return {font:manualFont||Math.max(SONG_FIT_DEFAULT_FONT,songFontSize),dense:false,split:false,columns:1};
+    }
+    return closest;
+  };
+
+  const id=songId(activeIndex);
+  const manualFont=manualSongFonts()[id]||0;
+  const choice=search(manualFont);
+  applySongFit(sheet,choice,choice.columns);
+  sheet.dataset.fit=choice.fits?'page':'scroll';
+  if(value){
+    value.textContent=choice.font+'px';
+    value.classList.toggle('is-manual',Boolean(manualFont));
+    value.title=manualFont?'Tocca per tornare alla dimensione automatica':'Dimensione automatica';
+  }
+}
+function scheduleSongFit(){
+  cancelAnimationFrame(songFitFrame);
+  songFitFrame=requestAnimationFrame(fitSongToScreen);
 }
 
 function compactRepeatedSongSections(song){
@@ -2094,7 +2178,7 @@ function compactRepeatedSongSections(song){
       content.hidden=expanded;
       section.classList.toggle('repeat-open',!expanded);
       toggle.querySelector('.repeat-section-action').textContent=expanded?'— Mostra':'— Nascondi';
-      applyTabletSongColumns();
+      scheduleSongFit();
     });
 
     section.classList.add('repeat-section-collapsible');
@@ -2229,7 +2313,7 @@ function renderSong(i){
   document.getElementById('songFavorite').addEventListener('click',()=>toggleFavorite(i));
   document.getElementById('songSetlist').addEventListener('click',()=>toggleSetlist(i));
   compactRepeatedSongSections(song);
-  applyTabletSongColumns();
+  scheduleSongFit();
   document.getElementById('songFeedback').addEventListener('click',()=>openFeedback(i));
   document.getElementById('lyricsOnlyToggle').addEventListener('click',()=>{
     lyricsOnly=!lyricsOnly;
@@ -2262,18 +2346,31 @@ function renderSong(i){
   document.getElementById('tDown').addEventListener('click',()=>{shiftState[i]=shift-1;renderSong(i)});
 
   const changeFontSize=delta=>{
+    if(isTabletSongView()){
+      const id=songId(i);
+      const current=parseFloat(main.querySelector('.sheet').style.getPropertyValue('--song-font-size'))||songFontSize;
+      setManualSongFont(id,Math.min(30,Math.max(12,current+delta)));
+      scheduleSongFit();
+      return;
+    }
     songFontSize=Math.min(24,Math.max(12,songFontSize+delta));
     localStorage.setItem('songFontSize',songFontSize);
     const sheet=main.querySelector('.sheet');
     if(sheet)sheet.style.setProperty('--song-font-size',songFontSize+'px');
     const value=document.getElementById('fontValue');
     if(value)value.textContent=songFontSize+'px';
-    applyTabletSongColumns();
+    scheduleSongFit();
   };
   document.getElementById('fontDown').addEventListener('click',()=>changeFontSize(-1));
   document.getElementById('fontUp').addEventListener('click',()=>changeFontSize(1));
+  document.getElementById('fontValue').addEventListener('click',()=>{
+    if(!isTabletSongView())return;
+    setManualSongFont(songId(i),0);
+    scheduleSongFit();
+  });
 }
-window.addEventListener('resize',applyTabletSongColumns);
+window.addEventListener('resize',scheduleSongFit);
+document.fonts?.ready.then(scheduleSongFit);
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&document.body.classList.contains('song-open')){
     void requestScreenWakeLock();

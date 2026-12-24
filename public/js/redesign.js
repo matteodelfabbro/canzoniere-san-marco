@@ -40,7 +40,11 @@
   /* ---------- Tema: automatico / chiaro / scuro ---------- */
   const THEME_KEY='rdTheme';
   const THEMES=[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']];
-  const savedTheme=()=>{try{return localStorage.getItem(THEME_KEY)||'auto';}catch(error){return 'auto';}};
+  // Su iPad, finché non si sceglie dal menu, si parte in scuro: in chiesa la luce dà
+  // meno fastidio. Stessa regola nello script in testa a index.html.
+  const isIpad=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const DEFAULT_THEME=isIpad?'dark':'auto';
+  const savedTheme=()=>{try{return localStorage.getItem(THEME_KEY)||DEFAULT_THEME;}catch(error){return DEFAULT_THEME;}};
   function applyTheme(theme){
     if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
     else delete document.documentElement.dataset.theme;

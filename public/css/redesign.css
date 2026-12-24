@@ -724,16 +724,21 @@ html.rd .feedback-status:empty{display:none}
 }
 
 /* ---------- iPad: un canto, una schermata ----------
-   app.js (fitSongToScreen) mette la classe tablet-song e sceglie carattere,
-   colonne e interlinea. Qui il canto prende tutto lo schermo, in verticale e
-   in orizzontale, e l'intestazione occupa il meno possibile. */
-html.rd.tablet-song body.song-open > header,
-html.rd.tablet-song body.song-open > footer,
-html.rd.tablet-song body.song-open .board{display:none}
-html.rd.tablet-song body.song-open .app{display:block;max-width:none}
-html.rd.tablet-song body.song-open main{
+   app.js (fitSongToScreen) mette le classi e sceglie carattere, colonne e
+   interlinea. tablet-song: intestazione del canto compatta. tablet-full: canto a
+   tutto schermo (in verticale, col Leggio o seguendo una scaletta). */
+html.rd.tablet-full body.song-open > header,
+html.rd.tablet-full body.song-open > footer,
+html.rd.tablet-full body.song-open .board{display:none}
+html.rd.tablet-full body.song-open .app{display:block;max-width:none}
+html.rd.tablet-full body.song-open main{
   width:100%;max-width:none;margin:0;
   padding:calc(.2rem + env(safe-area-inset-top)) clamp(1.35rem,3.4vw,2.5rem) calc(1.5rem + env(safe-area-inset-bottom));
+}
+/* Pagina classica in orizzontale: elenco un po' più stretto, più posto al canto */
+@media (orientation:landscape) and (min-width:1000px){
+  html.rd.tablet-song body:not(.lectern-mode) .app{grid-template-columns:clamp(290px,25vw,340px) minmax(0,1fr)}
+  html.rd.tablet-song:not(.tablet-full) body.song-open main{max-width:none;padding:.2rem 1.5rem 1rem}
 }
 html.rd.tablet-song body.song-open:not(.lectern-mode) .song-nav{
   display:flex!important;flex-flow:row nowrap;align-items:center;justify-content:space-between;

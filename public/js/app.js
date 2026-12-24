@@ -2027,6 +2027,8 @@ function renderChordLyricPair(chordText,lyricText,shift,explicitAnchors=null,anc
 
 
 /* iPad: ogni canto cerca di stare in una sola schermata.
+   In orizzontale la pagina classica tiene l'elenco a fianco; il canto prende
+   tutto lo schermo con il Leggio, seguendo una scaletta e in verticale.
    Si provano, dalla più leggibile alla più fitta, le combinazioni di carattere,
    colonne, interlinea e strofe divise fra due colonne; vince la prima che sta
    nell'altezza dello schermo. A− / A+ fissano la dimensione di quel canto. */
@@ -2049,7 +2051,7 @@ function setManualSongFont(id,size){
   if(size)sizes[id]=size;else delete sizes[id];
   localStorage.setItem(SONG_FONT_MANUAL_KEY,JSON.stringify(sizes));
 }
-function songFitCandidates(manualFont){
+function songFitCandidates(manualFont,classic){
   const max=manualFont||Math.max(SONG_FIT_DEFAULT_FONT,songFontSize);
   // Chi ha scelto un carattere grande non se lo ritrova al minimo.
   const min=manualFont||Math.max(SONG_FIT_MIN_FONT,max-3);
@@ -2063,7 +2065,8 @@ function songFitCandidates(manualFont){
   }
   list.sort((a,b)=>b.score-a.score);
   // Ultima spiaggia per i pochissimi canti che altrimenti sforano di poche righe.
-  if(!manualFont&&min===SONG_FIT_MIN_FONT)list.push({font:min-1,dense:true,split:false},{font:min-1,dense:true,split:true});
+  // Nella pagina classica si preferisce scorrere un po' che rimpicciolire ancora.
+  if(!manualFont&&!classic&&min===SONG_FIT_MIN_FONT)list.push({font:min-1,dense:true,split:false},{font:min-1,dense:true,split:true});
   return list;
 }
 function applySongFit(sheet,{font,dense,split},columns){
@@ -2092,20 +2095,25 @@ function fitSongToScreen(){
   document.documentElement.classList.toggle('tablet-song',tablet);
   const value=document.getElementById('fontValue');
   if(!tablet){
+    document.documentElement.classList.remove('tablet-full');
     sheet.classList.remove('fit-columns','fit-dense','fit-split');
     sheet.style.setProperty('--song-font-size',songFontSize+'px');
     if(value)value.textContent=songFontSize+'px';
     return;
   }
+  const steps=main.querySelector('.rd-ev-next');
+  const classic=!lecternMode&&!steps&&window.matchMedia('(orientation:landscape) and (min-width:1000px)').matches;
+  document.documentElement.classList.toggle('tablet-full',tablet&&!classic);
   if(!document.body.classList.contains('song-open'))return;
 
   // La riga «Precedente | Prossimo» della scaletta deve restare nella stessa schermata.
-  const steps=main.querySelector('.rd-ev-next');
-  const limit=document.documentElement.clientHeight-SONG_FIT_BOTTOM-(steps?steps.offsetHeight:0);
+  // Nella pagina classica l'intestazione del sito scorre via: si conta dall'inizio del canto.
+  const start=main.getBoundingClientRect().top+window.scrollY;
+  const limit=start+document.documentElement.clientHeight-SONG_FIT_BOTTOM-(steps?steps.offsetHeight:0);
   const width=sheet.clientWidth-14;
   const search=manualFont=>{
     let closest=null;
-    for(const option of songFitCandidates(manualFont)){
+    for(const option of songFitCandidates(manualFont,classic)){
       const maxColumns=Math.min(3,Math.max(1,Math.floor((width+28)/(option.font*19+28))));
       for(let columns=option.split?2:1;columns<=maxColumns;columns++){
         applySongFit(sheet,option,columns);
@@ -2117,7 +2125,7 @@ function fitSongToScreen(){
     }
     // Se bisogna comunque scorrere parecchio, meglio una colonna sola: con più
     // colonne si dovrebbe scendere, risalire e scendere di nuovo.
-    if(closest.bottom>limit*1.08){
+    if(closest.bottom-limit>(limit-start)*(classic?.6:.08)){
       return {font:manualFont||Math.max(SONG_FIT_DEFAULT_FONT,songFontSize),dense:false,split:false,columns:1};
     }
     return closest;

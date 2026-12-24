@@ -153,7 +153,7 @@ function songSubtitleWithoutCapo(song){
 }
 
 
-const SONG_DATA_VERSION='20261224-ricerca-testi';
+const SONG_DATA_VERSION='20261224-quale-gioia';
 const songLoadPromises=new Map();
 const SONG_ID_ALIASES={
   'agnello-di-dio-versione-2-capo-3':'agnello-di-dio',
@@ -2099,7 +2099,9 @@ function fitSongToScreen(){
   }
   if(!document.body.classList.contains('song-open'))return;
 
-  const limit=document.documentElement.clientHeight-SONG_FIT_BOTTOM;
+  // La riga «Precedente | Prossimo» della scaletta deve restare nella stessa schermata.
+  const steps=main.querySelector('.rd-ev-next');
+  const limit=document.documentElement.clientHeight-SONG_FIT_BOTTOM-(steps?steps.offsetHeight:0);
   const width=sheet.clientWidth-14;
   const search=manualFont=>{
     let closest=null;

@@ -429,7 +429,7 @@ html.rd .rd-ev-row svg{flex:none;width:1rem;height:1rem;fill:none;stroke:current
 html.rd .rd-ev-row.is-missing b{color:var(--rd-card-ink-2)}
 html.rd .rd-ev-row.is-missing em{font-style:italic}
 
-/* Scaletta: in fondo al canto una riga discreta "Prossimo › titolo" */
+/* Scaletta: in fondo al canto una riga discreta "‹ Precedente | Prossimo ›" */
 html.rd .rd-arch-title{margin:.4rem 0 .7rem;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rd-ink-3)}
 html.rd .rd-arch-title:last-child{margin-top:1.6rem}
 html.rd .rd-arch-item{margin-bottom:.6rem;border:1px solid var(--rd-card-border);border-radius:16px;background:var(--rd-card);color:var(--rd-card-ink);overflow:hidden}
@@ -441,15 +441,16 @@ html.rd .rd-arch-text small{font-size:.8rem;color:var(--rd-card-ink-2)}
 html.rd .rd-arch-item summary svg{flex:none;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
 html.rd .rd-arch-item[open] summary svg{transform:rotate(90deg)}
 html.rd .rd-ev-next button{font-family:Manrope,sans-serif;cursor:pointer}
-html.rd .rd-ev-next{max-width:none;margin:2.4rem 0 1.5rem;border:0;border-radius:0;background:none;box-shadow:none;color:var(--rd-ink-3)}
-html.rd .rd-ev-next-go{display:flex;align-items:center;gap:.85rem;width:100%;background:none;text-align:left;min-height:0;padding:.9rem 0;border-left:0;border-right:0;border-bottom:0;border-top:1px solid var(--rd-line);color:var(--rd-ink-3)}
+html.rd .rd-ev-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.25rem;max-width:none;margin:2.4rem 0 1.5rem;border:0;border-top:1px solid var(--rd-line);border-radius:0;background:none;box-shadow:none;color:var(--rd-ink-3)}
+html.rd .rd-ev-next-go{display:flex;align-items:center;gap:.5rem;width:100%;background:none;text-align:left;min-height:2.75rem;padding:.45rem 0;border:0;color:var(--rd-ink-3)}
+html.rd .rd-ev-next .is-next,html.rd .rd-ev-next-end{grid-column:2;text-align:right}
 html.rd .rd-ev-next-go:hover,html.rd .rd-ev-next-go:focus-visible{background:none;color:var(--rd-ink)}
-html.rd .rd-ev-next-go svg{flex:none;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html.rd .rd-ev-next-go .rd-ev-text{flex-direction:row;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-html.rd .rd-ev-next-go .rd-ev-text small{color:var(--rd-ink-3)}
-html.rd .rd-ev-next-go b{font-size:1rem;color:var(--rd-ink-2)}
-html.rd .rd-ev-next-go em{display:none}
-html.rd .rd-ev-next-end{margin:0;font-size:.86rem;padding:.9rem 0;border-top:1px solid var(--rd-line);color:var(--rd-ink-3)}
+html.rd .rd-ev-next-go svg{flex:none;width:.85rem;height:.85rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.rd .rd-ev-next-go .rd-ev-text{gap:.05rem}
+html.rd .rd-ev-next-go .rd-ev-text small{font-size:.6rem;font-weight:700;color:var(--rd-ink-3)}
+html.rd .rd-ev-next-go .rd-ev-text b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem;color:var(--rd-ink-2)}
+@media (max-width:560px){html.rd .rd-ev-next-go .rd-ev-moment{display:none}}
+html.rd .rd-ev-next-end{align-self:center;margin:0;font-size:.78rem;padding:.45rem 0;color:var(--rd-ink-3)}
 
 html.rd .rd-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 1.5rem}
 html.rd .rd-step{display:flex;align-items:center;gap:.7rem;height:3rem;padding:0 .4rem;border:0;border-bottom:1px solid var(--rd-line);background:none;color:var(--rd-ink);text-align:left}
@@ -786,3 +787,4 @@ html.rd.tablet-song .sheet .lyricline{break-inside:avoid;-webkit-column-break-in
 html.rd.tablet-song .sheet .headline,
 html.rd.tablet-song .sheet .chordline{break-after:avoid;-webkit-column-break-after:avoid}
 html.rd.tablet-song .sheet .song-section{orphans:2;widows:2}
+html.rd.tablet-song body.song-open .rd-ev-next{margin:.5rem 0 0}

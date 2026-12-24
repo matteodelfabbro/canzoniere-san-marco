@@ -813,9 +813,6 @@ html.rd.tablet-song{--top-clear:calc(env(safe-area-inset-top) + min(env(safe-are
 html.rd.tablet-song header{padding-top:calc(.7rem + var(--top-clear))}
 html.rd.tablet-full body.song-open main{padding-top:calc(.2rem + var(--top-clear))}
 html.rd.tablet-song body.song-open:not(.lectern-mode) .song-nav{top:var(--top-clear)}
-html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav::before{
-  content:"";position:absolute;bottom:100%;left:calc(-1*var(--song-side));right:calc(-1*var(--song-side));height:var(--top-clear);background:var(--rd-bg);pointer-events:none;
-}
 html.rd.tablet-song body.lectern-mode .song-nav{top:calc(.55rem + var(--top-clear))}
 html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem + var(--top-clear))}
 
@@ -828,12 +825,11 @@ html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem +
 }
 
 /* iPad verticale, canto aperto: la testata del sito in versione bassa, con nome e
-   parrocchia sulla stessa riga, fissa in alto. Tiene sul blu la sfocatura della
-   barra di stato. Col Leggio non c'è. */
+   parrocchia sulla stessa riga. Scorre via con la pagina. Col Leggio non c'è. */
 @media (orientation:portrait){
   html.rd.tablet-full{--bar-h:calc(2.1rem + var(--top-clear))}
   html.rd.tablet-full body.song-open:not(.lectern-mode) > header{
-    display:flex;align-items:flex-end;position:sticky;top:0;z-index:21;box-sizing:border-box;
+    display:flex;align-items:flex-end;box-sizing:border-box;
     height:var(--bar-h);padding:0 clamp(1.35rem,3.4vw,2.5rem) .5rem;
   }
   html.rd.tablet-full body.song-open:not(.lectern-mode) > header h1{flex-direction:row;align-items:baseline;gap:.7rem}
@@ -844,7 +840,14 @@ html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem +
   html.rd.tablet-full body.song-open:not(.lectern-mode) > header .rd-natale-town-small{height:30px}
   html.rd.tablet-full body.song-open:not(.lectern-mode) > header .rd-natale-sky>svg:nth-of-type(-n+3){display:none}
   html.rd.tablet-full body.song-open:not(.lectern-mode) > header .rd-natale-star{margin-bottom:-.75rem}
+  html.rd.tablet-full body.song-open:not(.lectern-mode) .app,
+  html.rd.tablet-full body.song-open:not(.lectern-mode) main{min-height:calc(100vh - var(--bar-h))}
   html.rd.tablet-full body.song-open:not(.lectern-mode) main{padding-top:.2rem}
-  html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav{top:var(--bar-h)}
-  html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav::before{display:none}
 }
+
+/* A tutto schermo il canto sta già in una pagina: testata e comandi scorrono via
+   normalmente. Fissi, su iPad sparivano tirando la pagina oltre il fondo e restava
+   solo il riquadro sfocato dei comandi sopra i versi. Lo sfondo dei comandi è già
+   pieno, quindi la sfocatura non serve da nessuna parte. */
+html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav{position:static}
+html.rd .song-nav{backdrop-filter:none;-webkit-backdrop-filter:none}

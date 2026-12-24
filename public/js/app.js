@@ -1475,6 +1475,29 @@ function setLecternMode(enabled){
       :'M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4');
   }
 }
+// Conta solo le aperture vere, perché ordinano i risultati della ricerca:
+// - solo sul sito pubblicato (non in locale né nelle anteprime delle PR);
+// - non nei browser guidati da script (navigator.webdriver);
+// - solo se il canto resta aperto qualche secondo (niente raffiche o tocchi per sbaglio).
+const SONG_OPEN_COUNT_HOSTS=new Set([
+  'canzoniere.matteodelfabbro.it',
+  'canzoniere-san-marco-6130a.web.app',
+  'canzoniere-san-marco-6130a.firebaseapp.com'
+]);
+const SONG_OPEN_COUNT_DELAY=5000;
+let songOpenCountTimer=0;
+function cancelSongOpenCount(){
+  clearTimeout(songOpenCountTimer);
+  songOpenCountTimer=0;
+}
+function scheduleSongOpenCount(id){
+  cancelSongOpenCount();
+  if(navigator.webdriver||!SONG_OPEN_COUNT_HOSTS.has(location.hostname))return;
+  songOpenCountTimer=setTimeout(()=>{
+    songOpenCountTimer=0;
+    void trackSongOpen(id);
+  },SONG_OPEN_COUNT_DELAY);
+}
 async function trackSongOpen(id){
   if(!db||!id||!window.firebase?.firestore)return;
   const ref=db.collection('songStats').doc(id);
@@ -1520,7 +1543,7 @@ async function showSong(i,updateHistory=true){
   document.body.classList.add('song-open');
   void requestScreenWakeLock();
   if(!wasOpen||previousSongId!==openedSongId){
-    void trackSongOpen(openedSongId);
+    scheduleSongOpenCount(openedSongId);
     queueUserSongOpen(openedSongId);
   }
   if(updateHistory){
@@ -1530,6 +1553,7 @@ async function showSong(i,updateHistory=true){
   window.scrollTo({top:0,behavior:'auto'});
 }
 function showList(){
+  cancelSongOpenCount();
   setLecternMode(false);
   document.body.classList.remove('song-open');
   void releaseScreenWakeLock();

@@ -322,6 +322,7 @@
         ['Vangelo','jesus-christ-you-are-my-life'],
         ['Offertorio','tu-scendi-dalle-stelle'],
         ['Santo','santo-e-il-signore-la-tua-dimora'],
+        ['Agnello di Dio','agnello-di-dio'],
         ['Comunione','adesso-e-la-pienezza'],
         ['Finale','tu-sei-bambino-capo-2-3-4']
       ]

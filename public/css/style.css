@@ -1636,7 +1636,7 @@ header p.tag{
 
 
 /* =========================================================
-   iPad verticale — due colonne adattive per i canti lunghi
+   Carattere e sezioni del canto (le colonne su iPad sono in redesign.css)
    ========================================================= */
 .sheet{
   font-size:var(--song-font-size);
@@ -1735,41 +1735,6 @@ header p.tag{
 
 .repeat-section-content[hidden]{
   display:none;
-}
-
-@media (orientation:portrait) and (min-width:760px) and (max-width:1100px){
-  body.song-open .sheet.tablet-two-columns{
-    column-count:2;
-    column-gap:clamp(1.4rem,4vw,2.35rem);
-    column-rule:1px solid rgba(22,35,61,.12);
-    column-fill:balance;
-  }
-
-  body.song-open .sheet.tablet-two-columns .song-section{
-    break-inside:avoid-column;
-    -webkit-column-break-inside:avoid;
-    page-break-inside:avoid;
-    margin:0 0 .7rem;
-  }
-
-  body.song-open .sheet.tablet-two-columns .song-section:first-child .headline{
-    margin-top:0;
-  }
-
-  body.song-open .sheet.tablet-two-columns .music-row.word-anchored{
-    row-gap:.2rem;
-    margin-bottom:.22rem;
-  }
-
-  body.song-open .sheet.tablet-two-columns .lyricline,
-  body.song-open .sheet.tablet-two-columns .segment-lyric{
-    line-height:1.46;
-  }
-
-  body.song-open .sheet.tablet-two-columns .chordline,
-  body.song-open .sheet.tablet-two-columns .segment-chord{
-    line-height:1.3;
-  }
 }
 
 /* FIX allineamento stabile barra canto da tablet a desktop.

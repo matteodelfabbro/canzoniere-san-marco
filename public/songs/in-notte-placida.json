@@ -102,7 +102,7 @@
     },
     {
       "t": "c",
-      "v": "LA-  RE-  SOL7  (DO)",
+      "v": "LA-  RE-  SOL7",
       "flowSegments": [
         {
           "parts": [
@@ -143,10 +143,6 @@
               "lyric": "tor."
             }
           ]
-        },
-        {
-          "chord": "(DO)",
-          "lyric": ""
         }
       ]
     },
@@ -252,7 +248,7 @@
     },
     {
       "t": "c",
-      "v": "LA-  RE-  SOL7  (DO)",
+      "v": "LA-  RE-  SOL7  DO",
       "flowSegments": [
         {
           "chord": "",
@@ -271,7 +267,7 @@
           "lyric": "fior."
         },
         {
-          "chord": "(DO)",
+          "chord": "DO",
           "lyric": ""
         }
       ]
@@ -448,7 +444,7 @@
     },
     {
       "t": "c",
-      "v": "LA-  RE-  SOL7  (DO)",
+      "v": "LA-  RE-  SOL7",
       "flowSegments": [
         {
           "chord": "",
@@ -481,10 +477,6 @@
               "lyric": "dar."
             }
           ]
-        },
-        {
-          "chord": "(DO)",
-          "lyric": ""
         }
       ]
     },
@@ -582,7 +574,7 @@
     },
     {
       "t": "c",
-      "v": "LA-  RE-  SOL7  (DO)",
+      "v": "LA-  RE-  SOL7  DO",
       "flowSegments": [
         {
           "chord": "",
@@ -609,7 +601,7 @@
           ]
         },
         {
-          "chord": "(DO)",
+          "chord": "DO",
           "lyric": ""
         }
       ]

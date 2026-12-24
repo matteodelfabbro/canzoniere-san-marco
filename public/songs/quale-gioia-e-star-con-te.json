@@ -14,7 +14,17 @@
     },
     {
       "t": "c",
-      "v": "SOL                                LA-"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Ogni volta che ti cerco,"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "ogni volta che ti invoco,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -22,7 +32,25 @@
     },
     {
       "t": "c",
-      "v": "SOL               MI-       RE      MI-"
+      "v": "SOL  MI-  RE  MI-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Sempre mi"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "accogli"
+        },
+        {
+          "chord": "RE",
+          "lyric": "Signor."
+        },
+        {
+          "chord": "MI-",
+          "lyric": "Grandi sono i tuoi prodigi,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -30,7 +58,25 @@
     },
     {
       "t": "c",
-      "v": "DO                                   SOL       DO           RE"
+      "v": "DO  SOL  DO  RE",
+      "flowSegments": [
+        {
+          "chord": "DO",
+          "lyric": "Tu sei buono verso tutti,"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Santo Tu"
+        },
+        {
+          "chord": "DO",
+          "lyric": "regni tra"
+        },
+        {
+          "chord": "RE",
+          "lyric": "noi."
+        }
+      ]
     },
     {
       "t": "l",
@@ -45,7 +91,29 @@
     },
     {
       "t": "c",
-      "v": "                 SOL                 RE               LA-      MI-"
+      "v": "SOL  RE  LA-  MI-",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Quale"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "gioia è star con"
+        },
+        {
+          "chord": "RE",
+          "lyric": "Te Gesù"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "vivo e"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "vicino,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -53,7 +121,25 @@
     },
     {
       "t": "c",
-      "v": "         SOL              RE             DO            RE"
+      "v": "SOL  RE  DO  RE",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Bello è"
+        },
+        {
+          "chord": "RE",
+          "lyric": "dar lode a Te,"
+        },
+        {
+          "chord": "DO",
+          "lyric": "Tu sei il"
+        },
+        {
+          "chord": "RE",
+          "lyric": "Signor."
+        }
+      ]
     },
     {
       "t": "l",
@@ -61,7 +147,41 @@
     },
     {
       "t": "c",
-      "v": "                 SOL                 RE                LA-               MI-"
+      "v": "SOL  RE  LA-  MI-",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Quale"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "dono è aver"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cre"
+            },
+            {
+              "chord": "RE",
+              "lyric": "duto"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "in Te"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "che non mi"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "abbandoni,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -69,7 +189,29 @@
     },
     {
       "t": "c",
-      "v": "        SOL                   RE       DO        RE          SOL"
+      "v": "SOL  RE  DO  RE  SOL",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Io per sempre"
+        },
+        {
+          "chord": "RE",
+          "lyric": "abiterò"
+        },
+        {
+          "chord": "DO",
+          "lyric": "la Tua"
+        },
+        {
+          "chord": "RE",
+          "lyric": "casa, mio"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Re."
+        }
+      ]
     },
     {
       "t": "l",
@@ -84,7 +226,17 @@
     },
     {
       "t": "c",
-      "v": "SOL                                LA-"
+      "v": "SOL  LA-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Hai guarito il mio dolore,"
+        },
+        {
+          "chord": "LA-",
+          "lyric": "hai cambiato questo cuore,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -92,7 +244,25 @@
     },
     {
       "t": "c",
-      "v": "SOL               MI-       RE      MI-"
+      "v": "SOL  MI-  RE  MI-",
+      "flowSegments": [
+        {
+          "chord": "SOL",
+          "lyric": "Oggi"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "rinasco,"
+        },
+        {
+          "chord": "RE",
+          "lyric": "Signor."
+        },
+        {
+          "chord": "MI-",
+          "lyric": "Grandi sono i tuoi prodigi,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -100,7 +270,25 @@
     },
     {
       "t": "c",
-      "v": "DO                                   SOL       DO           RE"
+      "v": "DO  SOL  DO  RE",
+      "flowSegments": [
+        {
+          "chord": "DO",
+          "lyric": "Tu sei buono verso tutti,"
+        },
+        {
+          "chord": "SOL",
+          "lyric": "Santo Tu"
+        },
+        {
+          "chord": "DO",
+          "lyric": "regni tra"
+        },
+        {
+          "chord": "RE",
+          "lyric": "noi."
+        }
+      ]
     },
     {
       "t": "l",
@@ -115,7 +303,17 @@
     },
     {
       "t": "c",
-      "v": "LA                                 SI-"
+      "v": "LA  SI-",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": "Hai salvato la mia vita,"
+        },
+        {
+          "chord": "SI-",
+          "lyric": "hai aperto la mia bocca,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -123,7 +321,25 @@
     },
     {
       "t": "c",
-      "v": "LA           FA#-           MI      FA#-"
+      "v": "LA  FA#-  MI  FA#-",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": "Canto per"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "Te, mio"
+        },
+        {
+          "chord": "MI",
+          "lyric": "Signor."
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "Grandi sono i tuoi prodigi,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -131,7 +347,25 @@
     },
     {
       "t": "c",
-      "v": "RE                                  LA         RE           MI"
+      "v": "RE  LA  RE  MI",
+      "flowSegments": [
+        {
+          "chord": "RE",
+          "lyric": "Tu sei buono verso tutti,"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Santo Tu"
+        },
+        {
+          "chord": "RE",
+          "lyric": "regni tra"
+        },
+        {
+          "chord": "MI",
+          "lyric": "noi."
+        }
+      ]
     },
     {
       "t": "l",
@@ -146,7 +380,29 @@
     },
     {
       "t": "c",
-      "v": "                 LA                  MI                  SI-       FA#-"
+      "v": "LA  MI  SI-  FA#-",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Quale"
+        },
+        {
+          "chord": "LA",
+          "lyric": "gioia è star con"
+        },
+        {
+          "chord": "MI",
+          "lyric": "Te Gesù"
+        },
+        {
+          "chord": "SI-",
+          "lyric": "vivo e"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "vicino,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -154,7 +410,25 @@
     },
     {
       "t": "c",
-      "v": "        LA            MI                   RE            MI"
+      "v": "LA  MI  RE  MI",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": "Bello è"
+        },
+        {
+          "chord": "MI",
+          "lyric": "dar lode a Te,"
+        },
+        {
+          "chord": "RE",
+          "lyric": "Tu sei il"
+        },
+        {
+          "chord": "MI",
+          "lyric": "Signor."
+        }
+      ]
     },
     {
       "t": "l",
@@ -162,7 +436,41 @@
     },
     {
       "t": "c",
-      "v": "                 LA                   MI                   SI-               FA#-"
+      "v": "LA  MI  SI-  FA#-",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Quale"
+        },
+        {
+          "chord": "LA",
+          "lyric": "dono è aver"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cre"
+            },
+            {
+              "chord": "MI",
+              "lyric": "duto"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "in Te"
+        },
+        {
+          "chord": "SI-",
+          "lyric": "che non mi"
+        },
+        {
+          "chord": "FA#-",
+          "lyric": "abbandoni,"
+        }
+      ]
     },
     {
       "t": "l",
@@ -170,7 +478,29 @@
     },
     {
       "t": "c",
-      "v": "         LA                    MI      RE       MI            LA"
+      "v": "LA  MI  RE  MI  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": "Io per sempre"
+        },
+        {
+          "chord": "MI",
+          "lyric": "abiterò"
+        },
+        {
+          "chord": "RE",
+          "lyric": "la Tua"
+        },
+        {
+          "chord": "MI",
+          "lyric": "casa, mio"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Re."
+        }
+      ]
     },
     {
       "t": "l",
@@ -182,7 +512,29 @@
     },
     {
       "t": "c",
-      "v": "         LA                    MI      RE       MI            LA"
+      "v": "LA  MI  RE  MI  LA",
+      "flowSegments": [
+        {
+          "chord": "LA",
+          "lyric": "Io per sempre"
+        },
+        {
+          "chord": "MI",
+          "lyric": "abiterò"
+        },
+        {
+          "chord": "RE",
+          "lyric": "la Tua"
+        },
+        {
+          "chord": "MI",
+          "lyric": "casa, mio"
+        },
+        {
+          "chord": "LA",
+          "lyric": "Re."
+        }
+      ]
     },
     {
       "t": "l",

@@ -2115,8 +2115,9 @@ function fitSongToScreen(){
 
   // La riga «Precedente | Prossimo» della scaletta deve restare nella stessa schermata.
   // Nella pagina classica l'intestazione del sito scorre via: si conta dall'inizio del canto.
+  // A tutto schermo la barra bassa resta fissa e occupa spazio: si conta dall'alto.
   const start=main.getBoundingClientRect().top+window.scrollY;
-  const limit=start+document.documentElement.clientHeight-SONG_FIT_BOTTOM-(steps?steps.offsetHeight:0);
+  const limit=(classic?start:0)+document.documentElement.clientHeight-SONG_FIT_BOTTOM-(steps?steps.offsetHeight:0);
   const width=sheet.clientWidth-14;
   const search=manualFont=>{
     let closest=null;

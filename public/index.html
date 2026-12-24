@@ -8,14 +8,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Canzoniere">
-<script>try{var rdTheme=localStorage.getItem('rdTheme');if(rdTheme==='light'||rdTheme==='dark')document.documentElement.dataset.theme=rdTheme}catch(e){}</script>
+<script>try{var rdTheme=localStorage.getItem('rdTheme');if(!rdTheme&&(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))rdTheme='dark';if(rdTheme==='light'||rdTheme==='dark')document.documentElement.dataset.theme=rdTheme}catch(e){}</script>
 <link rel="manifest" href="/manifest.webmanifest?v=20261010-logo-notte-1">
 <link rel="apple-touch-icon" href="icon-192.png?v=20261010-logo-notte-1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=20261010-logo-notte-1" sizes="192x192">
 <title>Canzoniere San Marco</title>
-<link rel="stylesheet" href="/css/style.css?v=20261224-coerenza-1">
-<link rel="stylesheet" href="/css/redesign.css?v=20261224-coerenza-1">
+<link rel="stylesheet" href="/css/style.css?v=20261224-coerenza-2">
+<link rel="stylesheet" href="/css/redesign.css?v=20261224-coerenza-2">
 </head>
 <body>
 <header><h1>Canzoniere San Marco</h1><p class="tag">canti e accordi per la messa</p></header>
@@ -131,7 +131,7 @@
 <script src="/__/firebase/8.10.1/firebase-auth.js"></script>
 <script src="/__/firebase/8.10.1/firebase-firestore.js"></script>
 <script src="/js/firebase-config.js?v=20260820-ipad-login-1"></script>
-<script src="/js/app.js?v=20261224-coerenza-1" defer></script>
-<script src="/js/redesign.js?v=20261224-coerenza-1" defer></script>
+<script src="/js/app.js?v=20261224-coerenza-2" defer></script>
+<script src="/js/redesign.js?v=20261224-coerenza-2" defer></script>
 </body>
 </html>

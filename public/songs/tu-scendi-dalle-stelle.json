@@ -1,9 +1,9 @@
 {
   "title": "Tu scendi dalle stelle",
   "sub": "Sant'Alfonso M. de' Liguori",
-  "capo": null,
+  "capo": 3,
   "key": {
-    "note": "FA",
+    "note": "RE",
     "mode": "maggiore"
   },
   "search": "Tu scendi dalle stelle Sant'Alfonso M. de' Liguori Strofa 1 Tu scendi dalle stelle, o Re del cielo, e vieni in una grotta al freddo e al gelo. (x2) O Bambino mio divino, io ti vedo qui a tremar; o Dio beato! Ah, quanto ti costò l'avermi amato! (x2) Strofa 2 A te, che sei del mondo il Creatore, mancano panni e foco, o mio Signore. (x2) Caro eletto pargoletto, quanto questa povertà più m'innamora, giacché ti fece amor povero ancora. (x2)",
@@ -14,14 +14,14 @@
     },
     {
       "t": "c",
-      "v": "FA  DO",
+      "v": "RE  LA",
       "flowSegments": [
         {
           "chord": "",
           "lyric": "Tu"
         },
         {
-          "chord": "FA",
+          "chord": "RE",
           "lyric": "scendi dalle stelle, o Re del"
         },
         {
@@ -31,7 +31,7 @@
               "lyric": "cie"
             },
             {
-              "chord": "DO",
+              "chord": "LA",
               "lyric": "lo,"
             }
           ]
@@ -44,14 +44,14 @@
     },
     {
       "t": "c",
-      "v": "DO7  FA",
+      "v": "LA7  RE",
       "flowSegments": [
         {
           "chord": "",
           "lyric": "e"
         },
         {
-          "chord": "DO7",
+          "chord": "LA7",
           "lyric": "vieni in una grotta al freddo e al"
         },
         {
@@ -61,7 +61,7 @@
               "lyric": "ge"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "lo."
             }
           ]
@@ -78,7 +78,7 @@
     },
     {
       "t": "c",
-      "v": "SOL-  DO7  FA",
+      "v": "MI-  LA7  RE",
       "flowSegments": [
         {
           "chord": "",
@@ -91,13 +91,13 @@
               "lyric": "Bam"
             },
             {
-              "chord": "SOL-",
+              "chord": "MI-",
               "lyric": "bino"
             }
           ]
         },
         {
-          "chord": "DO7",
+          "chord": "LA7",
           "lyric": "mio"
         },
         {
@@ -107,7 +107,7 @@
               "lyric": "di"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "vino,"
             }
           ]
@@ -120,18 +120,18 @@
     },
     {
       "t": "c",
-      "v": "SOL-  DO7  FA",
+      "v": "MI-  LA7  RE",
       "flowSegments": [
         {
           "chord": "",
           "lyric": "io ti"
         },
         {
-          "chord": "SOL-",
+          "chord": "MI-",
           "lyric": "vedo"
         },
         {
-          "chord": "DO7",
+          "chord": "LA7",
           "lyric": "qui a"
         },
         {
@@ -141,7 +141,7 @@
               "lyric": "tre"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "mar;"
             }
           ]
@@ -154,7 +154,7 @@
     },
     {
       "t": "c",
-      "v": "DO",
+      "v": "LA",
       "flowSegments": [
         {
           "chord": "",
@@ -167,7 +167,7 @@
               "lyric": "bea"
             },
             {
-              "chord": "DO",
+              "chord": "LA",
               "lyric": "to!"
             }
           ]
@@ -180,14 +180,14 @@
     },
     {
       "t": "c",
-      "v": "DO7  FA",
+      "v": "LA7  RE",
       "flowSegments": [
         {
           "chord": "",
           "lyric": "Ah,"
         },
         {
-          "chord": "DO7",
+          "chord": "LA7",
           "lyric": "quanto ti costò l'avermi"
         },
         {
@@ -197,7 +197,7 @@
               "lyric": "ama"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "to!"
             }
           ]
@@ -221,14 +221,14 @@
     },
     {
       "t": "c",
-      "v": "FA  DO",
+      "v": "RE  LA",
       "flowSegments": [
         {
           "chord": "",
           "lyric": "A"
         },
         {
-          "chord": "FA",
+          "chord": "RE",
           "lyric": "te, che sei del mondo il"
         },
         {
@@ -238,7 +238,7 @@
               "lyric": "Creato"
             },
             {
-              "chord": "DO",
+              "chord": "LA",
               "lyric": "re,"
             }
           ]
@@ -251,7 +251,7 @@
     },
     {
       "t": "c",
-      "v": "DO7  FA",
+      "v": "LA7  RE",
       "flowSegments": [
         {
           "parts": [
@@ -260,7 +260,7 @@
               "lyric": "man"
             },
             {
-              "chord": "DO7",
+              "chord": "LA7",
               "lyric": "cano"
             }
           ]
@@ -276,7 +276,7 @@
               "lyric": "Signo"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "re."
             }
           ]
@@ -293,7 +293,7 @@
     },
     {
       "t": "c",
-      "v": "SOL-  DO7  FA",
+      "v": "MI-  LA7  RE",
       "flowSegments": [
         {
           "chord": "",
@@ -306,7 +306,7 @@
               "lyric": "e"
             },
             {
-              "chord": "SOL-",
+              "chord": "MI-",
               "lyric": "letto"
             }
           ]
@@ -314,11 +314,11 @@
         {
           "parts": [
             {
-              "chord": "DO7",
+              "chord": "LA7",
               "lyric": "pargo"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "letto,"
             }
           ]
@@ -331,24 +331,24 @@
     },
     {
       "t": "c",
-      "v": "SOL-  DO7  FA",
+      "v": "MI-  LA7  RE",
       "flowSegments": [
         {
           "chord": "",
           "lyric": "quanto"
         },
         {
-          "chord": "SOL-",
+          "chord": "MI-",
           "lyric": "questa"
         },
         {
           "parts": [
             {
-              "chord": "DO7",
+              "chord": "LA7",
               "lyric": "pover"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "tà"
             }
           ]
@@ -361,7 +361,7 @@
     },
     {
       "t": "c",
-      "v": "DO",
+      "v": "LA",
       "flowSegments": [
         {
           "chord": "",
@@ -374,7 +374,7 @@
               "lyric": "m'innamo"
             },
             {
-              "chord": "DO",
+              "chord": "LA",
               "lyric": "ra,"
             }
           ]
@@ -387,7 +387,7 @@
     },
     {
       "t": "c",
-      "v": "DO7  FA",
+      "v": "LA7  RE",
       "flowSegments": [
         {
           "parts": [
@@ -396,7 +396,7 @@
               "lyric": "giac"
             },
             {
-              "chord": "DO7",
+              "chord": "LA7",
               "lyric": "ché"
             }
           ]
@@ -412,7 +412,7 @@
               "lyric": "anco"
             },
             {
-              "chord": "FA",
+              "chord": "RE",
               "lyric": "ra."
             }
           ]

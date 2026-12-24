@@ -793,3 +793,16 @@ html.rd.tablet-song .sheet .headline,
 html.rd.tablet-song .sheet .chordline{break-after:avoid;-webkit-column-break-after:avoid}
 html.rd.tablet-song .sheet .song-section{orphans:2;widows:2}
 html.rd.tablet-song body.song-open .rd-ev-next{margin:.5rem 0 0}
+
+/* App installata su iPad: iPadOS sfuma ciò che passa sotto la barra di stato,
+   e un po' oltre. Comandi e titolo partono più in basso e sopra resta una tinta
+   unita, su cui la sfocatura non si vede. Nel browser il margine è zero. */
+html.rd.tablet-song{--top-clear:calc(env(safe-area-inset-top) + min(env(safe-area-inset-top),24px))}
+html.rd.tablet-song header{padding-top:calc(.7rem + var(--top-clear))}
+html.rd.tablet-full body.song-open main{padding-top:calc(.2rem + var(--top-clear))}
+html.rd.tablet-song body.song-open:not(.lectern-mode) .song-nav{top:var(--top-clear)}
+html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav::before{
+  content:"";position:absolute;bottom:100%;left:-2.5rem;right:-2.5rem;height:var(--top-clear);background:var(--rd-bg);pointer-events:none;
+}
+html.rd.tablet-song body.lectern-mode .song-nav{top:calc(.55rem + var(--top-clear))}
+html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem + var(--top-clear))}

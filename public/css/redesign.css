@@ -634,10 +634,38 @@ html.rd .rd-update{
 /* ---------- Natale: cielo nell'intestazione e auguri (date in redesign.js) ---------- */
 html.rd header:has(.rd-natale-sky){position:relative}
 html.rd header:has(.rd-natale-sky) h1{position:relative;z-index:1}
-html.rd .rd-natale-sky{position:absolute;right:0;bottom:0;width:min(48vw,390px);height:60px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
-html.rd .rd-natale-sky svg{display:block;width:100%;height:100%}
-html.rd .rd-natale-hill{fill:#24365b}
-html.rd .rd-natale-sky g path{fill:#f3e3b8;animation:rd-natale-twinkle 4.5s ease-in-out infinite}
+html.rd .rd-natale-sky{position:absolute;inset:auto 0 0;height:60px;overflow:hidden;pointer-events:none}
+html.rd .rd-natale-sky>svg:not(.rd-natale-town-small),html.rd .rd-natale-banner-sky>svg:not([class]){position:absolute;fill:#f3e3b8;animation:rd-natale-twinkle 4.5s ease-in-out infinite}
+html.rd .rd-natale-ground{position:absolute;left:-10%;right:-10%;bottom:-26px;height:40px;border-radius:50%;background:#2b4070}
+html.rd .rd-natale-town-small{position:absolute;right:4.2rem;bottom:0;height:46px;fill:#2b4070}
+html.rd .rd-natale-town-small rect,html.rd .rd-natale-banner-town rect{fill:#f0cd80}
+html.rd .rd-natale-town-small{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media (max-width:600px){
+  html.rd .rd-natale-town-small{right:2.9rem;height:25px}
+  html.rd .rd-natale-sky>svg:nth-of-type(-n+5){display:none}
+}
+
+/* Riquadro degli auguri in cima alla home */
+html.rd .rd-natale-banner{position:relative;display:flex;align-items:center;width:100%;height:clamp(9rem,24vw,13rem);margin:0 0 1.6rem;padding:0;border:0;border-radius:20px;overflow:hidden;text-align:left;color:#fff;background:linear-gradient(#0d1730,#1b2b50 58%,#33497c);box-shadow:var(--rd-shadow);cursor:pointer}
+html.rd .rd-natale-banner:focus-visible{outline:2px solid var(--rd-gold);outline-offset:3px}
+html.rd .rd-natale-banner-sky{position:absolute;inset:0}
+html.rd .rd-natale-banner canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.22) 48%,#000 66%);mask-image:linear-gradient(90deg,rgba(0,0,0,.22) 48%,#000 66%)}
+html.rd .rd-natale-banner-ground{position:absolute;left:-12%;right:-12%;bottom:-24%;height:48%;border-radius:50%;background:#0e182f}
+html.rd .rd-natale-banner-town{position:absolute;right:4%;bottom:0;width:min(46%,25rem);fill:#0e182f}
+html.rd .rd-natale-banner-comet{position:absolute;right:19%;top:9%;width:clamp(76px,13vw,128px)}
+html.rd .rd-natale-banner-text{position:relative;display:block;max-width:52%;padding:0 0 1.4rem clamp(1.1rem,3vw,2rem)}
+html.rd .rd-natale-banner b{display:block;font-family:var(--rd-serif);font-weight:600;font-size:clamp(1.65rem,5vw,2.7rem);line-height:1.05;letter-spacing:-.02em}
+html.rd .rd-natale-banner small{display:block;margin-top:.6rem;font:500 .92rem/1.45 Manrope,sans-serif;color:#dfe4ef}
+@media (max-width:600px){
+  html.rd .rd-natale-banner small{display:none}
+  html.rd .rd-natale-banner-ground{bottom:-34%}
+  html.rd .rd-natale-banner-town{width:56%}
+  html.rd .rd-natale-banner-text{padding-bottom:2.2rem}
+}
+
+/* Scalette nei giorni di Natale: stella e filo d'oro */
+html.rd.rd-natale-on .rd-home-scalette .rd-arch-item{border-color:var(--rd-gold-line)}
+html.rd.rd-natale-on .rd-home-scalette summary::before{content:"";flex:none;width:1.35rem;height:1.35rem;background:var(--rd-gold);clip-path:polygon(50% 0,60.5% 39.5%,100% 50%,60.5% 60.5%,50% 100%,39.5% 60.5%,0 50%,39.5% 39.5%)}
 html.rd .rd-natale-star{position:relative;z-index:1;flex:none;width:2.75rem;height:2.75rem;margin:-.4rem 0 -.4rem auto;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(224,188,106,.32),rgba(224,188,106,0) 68%);cursor:pointer}
 html.rd .rd-natale-star svg{display:block;width:1.6rem;height:1.6rem;margin:auto;fill:#f0cd80;animation:rd-natale-glow 3.6s ease-in-out infinite}
 html.rd .rd-natale-star:focus-visible{outline:2px solid #e0bc6a;outline-offset:-2px}
@@ -664,7 +692,7 @@ html.rd .rd-natale-actions button:focus-visible{outline:2px solid #fff;outline-o
 @keyframes rd-natale-in{from{opacity:0}}
 @keyframes rd-natale-comet{from{opacity:0;transform:translate(45vw,22vh)}}
 @media (prefers-reduced-motion:reduce){
-  html.rd .rd-natale-sky g path,html.rd .rd-natale-star svg,html.rd .rd-natale[open],html.rd .rd-natale-comet{animation:none}
+  html.rd .rd-natale-sky>svg,html.rd .rd-natale-banner-sky>svg,html.rd .rd-natale-star svg,html.rd .rd-natale[open],html.rd .rd-natale-comet{animation:none}
 }
 @media (max-height:520px){
   html.rd .rd-natale-comet{left:12%;top:1.5rem;width:130px}

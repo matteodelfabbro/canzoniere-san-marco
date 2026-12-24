@@ -490,6 +490,7 @@
     fakeSearch.addEventListener('click',()=>{showListView('filterAll');search.focus();});
 
     box.append(fakeSearch);
+    if(isNatale())box.append(nataleBanner());
     box.append(...renderHomeScalette());
 
     // I tuoi canti: aperti di frequente (uno per momento) e top ten, in schede.
@@ -631,8 +632,8 @@
   };
   const calmMotion=()=>window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  // Neve su canvas: gira solo finché gli auguri sono aperti.
-  function startSnow(canvas){
+  // Neve su canvas: gira solo finché il riquadro è in vista.
+  function startSnow(canvas,count=Math.min(130,Math.round(canvas.clientWidth/6)+40)){
     const context=canvas.getContext('2d');
     if(!context)return ()=>{};
     let width=0,height=0,frame=0,last=0;
@@ -645,7 +646,7 @@
       context.setTransform(ratio,0,0,ratio,0,0);
     };
     resize();
-    const flakes=Array.from({length:Math.min(130,Math.round(width/6)+40)},()=>({
+    const flakes=Array.from({length:count},()=>({
       x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*2.1,phase:Math.random()*6.28
     }));
     const draw=time=>{
@@ -669,9 +670,37 @@
     return ()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',resize);};
   }
 
+  const augurioDiOggi=()=>AUGURI.filter(([from])=>Date.now()>=Date.parse(from)).pop()||AUGURI[0];
+  const twinkle=(stars,size)=>stars.map(([x,y,scale],index)=>
+    `<svg viewBox="-10 -10 20 20" style="left:${x}%;top:${y}%;width:${size*scale}px;animation-delay:${-index*.9}s"><path d="${STAR}"/></svg>`).join('');
+  const WINDOWS=[[84,36],[98,28],[98,35],[112,35],[125,33],[143,33],[158,34],[166,34],[189,31],[199,33],[199,25],[221,35],[237,33],[251,34],[266,34]];
+
+  // Riquadro in cima alla home. È sempre lo stesso nodo, così la neve non
+  // riparte ogni volta che la home si ridisegna.
+  let banner=null;
+  function nataleBanner(){
+    const [,title,verse]=augurioDiOggi();
+    if(!banner){
+      banner=el('button','rd-natale-banner');
+      banner.type='button';
+      banner.innerHTML=`<span class="rd-natale-banner-sky" aria-hidden="true">${twinkle([[5,11,.8],[20,14,.5],[33,8,.6],[45,15,.9],[53,30,.5],[59,46,.6],[64,12,.8],[91,20,.7],[95,48,.5]],15)}<svg class="rd-natale-banner-comet" viewBox="-12 -12 124 74"><defs><linearGradient id="rdBannerTail" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#e0bc6a" stop-opacity=".75"/><stop offset="1" stop-color="#e0bc6a" stop-opacity="0"/></linearGradient></defs><path d="M-1 5 110 58 5-1z" fill="url(#rdBannerTail)"/><path d="${STAR}" fill="#f6dc9c"/></svg><i class="rd-natale-banner-ground"></i><svg class="rd-natale-banner-town" viewBox="74 8 204 52"><path d="${BETHLEHEM}"/>${WINDOWS.map(([x,y])=>`<rect x="${x}" y="${y}" width="2" height="3" rx=".6"/>`).join('')}</svg><canvas></canvas></span><span class="rd-natale-banner-text"><b></b><small></small></span>`;
+      banner.addEventListener('click',openAuguri);
+      let stopSnow=null;
+      if(!calmMotion()&&'IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+        if(entry.isIntersecting&&!stopSnow){
+          const canvas=banner.querySelector('canvas');
+          stopSnow=startSnow(canvas,Math.round(canvas.clientWidth/16)+14);
+        }else if(!entry.isIntersecting&&stopSnow){stopSnow();stopSnow=null;}
+      }).observe(banner);
+    }
+    banner.querySelector('b').textContent=title;
+    banner.querySelector('small').textContent=verse;
+    return banner;
+  }
+
   function openAuguri(){
     if(document.querySelector('.rd-natale'))return;
-    const [,title,verse,source]=AUGURI.filter(([from])=>Date.now()>=Date.parse(from)).pop()||AUGURI[0];
+    const [,title,verse,source]=augurioDiOggi();
     const dialog=el('dialog','rd-natale');
     dialog.setAttribute('aria-labelledby','rdNataleTitle');
     dialog.innerHTML=`<canvas aria-hidden="true"></canvas>
@@ -709,16 +738,17 @@
   function syncNatale(){
     if(!header)return;
     const sky=header.querySelector('.rd-natale-sky');
+    document.documentElement.classList.toggle('rd-natale-on',isNatale());
     if(!isNatale()){
+      banner?.remove();
       sky?.remove();
       header.querySelector('.rd-natale-star')?.remove();
       return;
     }
     if(sky||typeof HTMLDialogElement==='undefined')return;
-    const stars=[[30,20,.16],[84,11,.1],[128,14,.13],[176,17,.1],[214,9,.14],[262,18,.12],[300,10,.16]];
     const scene=el('div','rd-natale-sky');
     scene.setAttribute('aria-hidden','true');
-    scene.innerHTML=`<svg viewBox="0 0 390 60" preserveAspectRatio="xMaxYMax meet"><path class="rd-natale-hill" d="${BETHLEHEM}"/>${stars.map(([x,y,size],index)=>`<g transform="translate(${x} ${y}) scale(${size*2})"><path d="${STAR}" style="animation-delay:${-index*.9}s"/></g>`).join('')}</svg>`;
+    scene.innerHTML=`<i class="rd-natale-ground"></i>${twinkle([[22,24,.7],[30,52,.5],[38,18,.8],[45,42,.6],[52,14,.6],[59,34,.9],[66,12,.6],[73,26,.7],[80,8,.6],[88,16,.8]],9)}<svg class="rd-natale-town-small" viewBox="74 8 204 52"><path d="${BETHLEHEM}"/>${WINDOWS.map(([x,y])=>`<rect x="${x}" y="${y}" width="2" height="3" rx=".6"/>`).join('')}</svg>`;
     const star=el('button','rd-natale-star');
     star.type='button';
     star.setAttribute('aria-label','Auguri di Natale');

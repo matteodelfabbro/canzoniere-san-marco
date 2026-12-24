@@ -815,3 +815,18 @@ html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem +
   html.rd .sheet{display:flow-root;overflow:visible}
   html.rd .sheet .music-row.word-anchored:not(.collision-safe) .segment-chord{white-space:normal}
 }
+
+/* iPad verticale, canto aperto: barra bassa col solo nome, fissa in alto. Tiene
+   sul blu la sfocatura della barra di stato. Col Leggio non c'è. */
+@media (orientation:portrait){
+  html.rd.tablet-full{--bar-h:calc(1.8rem + var(--top-clear))}
+  html.rd.tablet-full body.song-open:not(.lectern-mode) > header{
+    display:flex;align-items:flex-end;position:sticky;top:0;z-index:21;box-sizing:border-box;
+    height:var(--bar-h);padding:0 clamp(1.35rem,3.4vw,2.5rem) .4rem;
+  }
+  html.rd.tablet-full body.song-open:not(.lectern-mode) > header :is(.rd-brand-place,.rd-natale-sky,.rd-natale-star){display:none}
+  html.rd.tablet-full body.song-open:not(.lectern-mode) > header .rd-brand-name{font-size:1.05rem;line-height:1}
+  html.rd.tablet-full body.song-open:not(.lectern-mode) main{padding-top:.2rem}
+  html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav{top:var(--bar-h)}
+  html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav::before{display:none}
+}

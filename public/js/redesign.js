@@ -469,7 +469,9 @@
       const go=el('button','rd-ev-next-go '+className);
       go.type='button';
       const text=el('span','rd-ev-text');
-      text.append(el('small','',label+' · '+step[0]),el('b','',songById(step[1]).title));
+      const kicker=el('small','',label);
+      kicker.append(el('span','rd-ev-moment',' · '+step[0]));
+      text.append(kicker,el('b','',songById(step[1]).title));
       go.append(text);
       go.insertAdjacentHTML(iconPlace,icon);
       go.addEventListener('click',()=>{openSong(step[1]);window.scrollTo({top:0,behavior:'auto'});});

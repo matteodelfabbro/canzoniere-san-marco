@@ -284,6 +284,7 @@
   const svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
   const ICON_LIST=svg('<path d="M4 6h10M4 12h7M4 18h8M18 8v6M15 11h6"></path>');
   const ICON_NEXT=svg('<path d="m9 18 6-6-6-6"></path>');
+  const ICON_PREV=svg('<path d="m15 18-6-6 6-6"></path>');
   const ICON_PLAY=svg('<path d="M7 4v16l13-8z"></path>');
   const ICON_SEARCH=svg('<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>');
 
@@ -350,7 +351,7 @@
     const now=Date.now();
     return item.home&&now>=Date.parse(item.home.from)&&now<=Date.parse(item.home.until);
   }).reverse();
-  // Si ricorda quale scaletta si sta seguendo, per il "Prossimo" in fondo ai canti.
+  // Si ricorda quale scaletta si sta seguendo, per "Precedente" e "Prossimo" in fondo ai canti.
   function followScaletta(item,songId){
     try{sessionStorage.setItem(ACTIVE_KEY,item.id);}catch(error){/* niente "Prossimo" */}
     openSong(songId);
@@ -453,7 +454,7 @@
     });
   }
 
-  // In fondo a un canto della scaletta: il canto successivo, senza tornare alla home.
+  // In fondo a un canto della scaletta: il canto precedente e il successivo, senza tornare alla home.
   function renderEventNext(){
     let active=null;
     try{active=scalettaById(sessionStorage.getItem(ACTIVE_KEY));}catch(error){/* nessuna */}
@@ -464,19 +465,24 @@
     if(index<0)return null;
     const box=el('nav','rd-ev-next');
     box.setAttribute('aria-label','Scaletta');
-    const following=steps[index+1];
-    if(following){
-      const go=el('button','rd-ev-next-go');
+    const link=(step,label,className,icon,iconPlace)=>{
+      const go=el('button','rd-ev-next-go '+className);
       go.type='button';
       const text=el('span','rd-ev-text');
-      text.append(el('small','','Prossimo · '+following[0]),el('b','',songById(following[1]).title));
+      const kicker=el('small','',label);
+      kicker.append(el('span','rd-ev-moment',' · '+step[0]));
+      text.append(kicker,el('b','',songById(step[1]).title));
       go.append(text);
-      go.insertAdjacentHTML('beforeend',ICON_NEXT);
-      go.addEventListener('click',()=>{openSong(following[1]);window.scrollTo({top:0,behavior:'auto'});});
-      box.append(go);
-    }else{
-      box.append(el('p','rd-ev-next-end','Ultimo canto della scaletta'));
-    }
+      go.insertAdjacentHTML(iconPlace,icon);
+      go.addEventListener('click',()=>{openSong(step[1]);window.scrollTo({top:0,behavior:'auto'});});
+      return go;
+    };
+    const previous=steps[index-1];
+    const following=steps[index+1];
+    if(previous)box.append(link(previous,'Precedente','is-prev',ICON_PREV,'afterbegin'));
+    box.append(following
+      ?link(following,'Prossimo','is-next',ICON_NEXT,'beforeend')
+      :el('p','rd-ev-next-end','Ultimo canto della scaletta'));
     return box;
   }
 

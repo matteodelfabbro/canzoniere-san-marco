@@ -733,7 +733,8 @@ html.rd.tablet-full body.song-open .board{display:none}
 html.rd.tablet-full body.song-open .app{display:block;max-width:none}
 html.rd.tablet-full body.song-open main{
   width:100%;max-width:none;margin:0;
-  padding:calc(.2rem + env(safe-area-inset-top)) clamp(1.35rem,3.4vw,2.5rem) calc(1.5rem + env(safe-area-inset-bottom));
+  --song-side:clamp(1.35rem,3.4vw,2.5rem);
+  padding:calc(.2rem + env(safe-area-inset-top)) var(--song-side) calc(1.5rem + env(safe-area-inset-bottom));
 }
 /* Pagina classica in orizzontale: elenco un po' più stretto, più posto al canto */
 @media (orientation:landscape) and (min-width:1000px){
@@ -802,7 +803,7 @@ html.rd.tablet-song header{padding-top:calc(.7rem + var(--top-clear))}
 html.rd.tablet-full body.song-open main{padding-top:calc(.2rem + var(--top-clear))}
 html.rd.tablet-song body.song-open:not(.lectern-mode) .song-nav{top:var(--top-clear)}
 html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav::before{
-  content:"";position:absolute;bottom:100%;left:-2.5rem;right:-2.5rem;height:var(--top-clear);background:var(--rd-bg);pointer-events:none;
+  content:"";position:absolute;bottom:100%;left:calc(-1*var(--song-side));right:calc(-1*var(--song-side));height:var(--top-clear);background:var(--rd-bg);pointer-events:none;
 }
 html.rd.tablet-song body.lectern-mode .song-nav{top:calc(.55rem + var(--top-clear))}
 html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem + var(--top-clear))}

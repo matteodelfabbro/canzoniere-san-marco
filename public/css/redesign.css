@@ -806,3 +806,11 @@ html.rd.tablet-full body.song-open:not(.lectern-mode) .song-nav::before{
 }
 html.rd.tablet-song body.lectern-mode .song-nav{top:calc(.55rem + var(--top-clear))}
 html.rd.tablet-song body.lectern-mode .lectern-controls-handle{top:calc(.35rem + var(--top-clear))}
+
+/* Telefono e tablet: il foglio del canto non è un riquadro che scorre per conto
+   suo. Con overflow-x:auto bastavano pochi px in più in basso perché il dito
+   muovesse solo il testo, col titolo fermo. Ora scorre sempre tutta la pagina. */
+@media (max-width:820px), (pointer:coarse){
+  html.rd .sheet{display:flow-root;overflow:visible}
+  html.rd .sheet .music-row.word-anchored:not(.collision-safe) .segment-chord{white-space:normal}
+}

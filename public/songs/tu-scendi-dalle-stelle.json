@@ -1,8 +1,11 @@
 {
   "title": "Tu scendi dalle stelle",
   "sub": "Sant'Alfonso M. de' Liguori",
-  "capo": null,
-  "key": null,
+  "capo": 3,
+  "key": {
+    "note": "RE",
+    "mode": "maggiore"
+  },
   "search": "Tu scendi dalle stelle Sant'Alfonso M. de' Liguori Strofa 1 Tu scendi dalle stelle, o Re del cielo, e vieni in una grotta al freddo e al gelo. (x2) O Bambino mio divino, io ti vedo qui a tremar; o Dio beato! Ah, quanto ti costò l'avermi amato! (x2) Strofa 2 A te, che sei del mondo il Creatore, mancano panni e foco, o mio Signore. (x2) Caro eletto pargoletto, quanto questa povertà più m'innamora, giacché ti fece amor povero ancora. (x2)",
   "lines": [
     {
@@ -10,24 +13,200 @@
       "v": "Strofa 1"
     },
     {
+      "t": "c",
+      "v": "RE  LA",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Tu"
+        },
+        {
+          "chord": "RE",
+          "lyric": "scendi dalle stelle, o Re del"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "cie"
+            },
+            {
+              "chord": "LA",
+              "lyric": "lo,"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "Tu scendi dalle stelle, o Re del cielo,"
+    },
+    {
+      "t": "c",
+      "v": "LA7  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "e"
+        },
+        {
+          "chord": "LA7",
+          "lyric": "vieni in una grotta al freddo e al"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ge"
+            },
+            {
+              "chord": "RE",
+              "lyric": "lo."
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "(x2)"
+        }
+      ]
     },
     {
       "t": "l",
       "v": "e vieni in una grotta al freddo e al gelo. (x2)"
     },
     {
+      "t": "c",
+      "v": "MI-  LA7  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "O"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Bam"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "bino"
+            }
+          ]
+        },
+        {
+          "chord": "LA7",
+          "lyric": "mio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "di"
+            },
+            {
+              "chord": "RE",
+              "lyric": "vino,"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "O Bambino mio divino,"
+    },
+    {
+      "t": "c",
+      "v": "MI-  LA7  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "io ti"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "vedo"
+        },
+        {
+          "chord": "LA7",
+          "lyric": "qui a"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "tre"
+            },
+            {
+              "chord": "RE",
+              "lyric": "mar;"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
       "v": "io ti vedo qui a tremar;"
     },
     {
+      "t": "c",
+      "v": "LA",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "o Dio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "bea"
+            },
+            {
+              "chord": "LA",
+              "lyric": "to!"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "o Dio beato!"
+    },
+    {
+      "t": "c",
+      "v": "LA7  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Ah,"
+        },
+        {
+          "chord": "LA7",
+          "lyric": "quanto ti costò l'avermi"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "ama"
+            },
+            {
+              "chord": "RE",
+              "lyric": "to!"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "(x2)"
+        }
+      ]
     },
     {
       "t": "l",
@@ -41,24 +220,208 @@
       "v": "Strofa 2"
     },
     {
+      "t": "c",
+      "v": "RE  LA",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "A"
+        },
+        {
+          "chord": "RE",
+          "lyric": "te, che sei del mondo il"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Creato"
+            },
+            {
+              "chord": "LA",
+              "lyric": "re,"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "A te, che sei del mondo il Creatore,"
+    },
+    {
+      "t": "c",
+      "v": "LA7  RE",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "man"
+            },
+            {
+              "chord": "LA7",
+              "lyric": "cano"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "panni e foco, o mio"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "Signo"
+            },
+            {
+              "chord": "RE",
+              "lyric": "re."
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "(x2)"
+        }
+      ]
     },
     {
       "t": "l",
       "v": "mancano panni e foco, o mio Signore. (x2)"
     },
     {
+      "t": "c",
+      "v": "MI-  LA7  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "Caro"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "e"
+            },
+            {
+              "chord": "MI-",
+              "lyric": "letto"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "chord": "LA7",
+              "lyric": "pargo"
+            },
+            {
+              "chord": "RE",
+              "lyric": "letto,"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "Caro eletto pargoletto,"
+    },
+    {
+      "t": "c",
+      "v": "MI-  LA7  RE",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "quanto"
+        },
+        {
+          "chord": "MI-",
+          "lyric": "questa"
+        },
+        {
+          "parts": [
+            {
+              "chord": "LA7",
+              "lyric": "pover"
+            },
+            {
+              "chord": "RE",
+              "lyric": "tà"
+            }
+          ]
+        }
+      ]
     },
     {
       "t": "l",
       "v": "quanto questa povertà"
     },
     {
+      "t": "c",
+      "v": "LA",
+      "flowSegments": [
+        {
+          "chord": "",
+          "lyric": "più"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "m'innamo"
+            },
+            {
+              "chord": "LA",
+              "lyric": "ra,"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "t": "l",
       "v": "più m'innamora,"
+    },
+    {
+      "t": "c",
+      "v": "LA7  RE",
+      "flowSegments": [
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "giac"
+            },
+            {
+              "chord": "LA7",
+              "lyric": "ché"
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "ti fece amor povero"
+        },
+        {
+          "parts": [
+            {
+              "chord": "",
+              "lyric": "anco"
+            },
+            {
+              "chord": "RE",
+              "lyric": "ra."
+            }
+          ]
+        },
+        {
+          "chord": "",
+          "lyric": "(x2)"
+        }
+      ]
     },
     {
       "t": "l",

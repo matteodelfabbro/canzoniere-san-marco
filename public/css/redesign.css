@@ -840,12 +840,19 @@ html.rd .song-nav{backdrop-filter:none;-webkit-backdrop-filter:none}
    Vale per la home, per le scalette e per l'archivio. Le etichette sono scritte
    normali, non in maiuscoletto spaziato: si leggono prima dal leggio. */
 
-/* Tema scuro: il blu notte del logo al posto del quasi nero, così testata,
-   pagina e scaletta sono la stessa notte. */
-html.rd[data-theme="dark"]{--rd-bg:#101a2f;--rd-surface:#17233c;--rd-surface-2:#1f2d4a;--rd-line:#2a3957;--rd-line-2:#42537a;--rd-ink-3:#9ba6c0;--rd-card:#1c2b4b;--rd-gold-soft:rgba(240,176,60,.17)}
+/* Tema scuro: un blu notte profondo, lo stesso tono per pagina, testata,
+   riquadri e cielo di Natale, ognuno appena più chiaro di ciò che ha sotto. */
+html.rd[data-theme="dark"]{--rd-bg:#0a101d;--rd-surface:#101828;--rd-surface-2:#182236;--rd-line:#212c43;--rd-line-2:#374463;--rd-ink-3:#929db6;--rd-card:#121d35;--rd-gold-soft:rgba(240,176,60,.14)}
 @media (prefers-color-scheme:dark){
-  html.rd:not([data-theme="light"]){--rd-bg:#101a2f;--rd-surface:#17233c;--rd-surface-2:#1f2d4a;--rd-line:#2a3957;--rd-line-2:#42537a;--rd-ink-3:#9ba6c0;--rd-card:#1c2b4b;--rd-gold-soft:rgba(240,176,60,.17)}
+  html.rd:not([data-theme="light"]){--rd-bg:#0a101d;--rd-surface:#101828;--rd-surface-2:#182236;--rd-line:#212c43;--rd-line-2:#374463;--rd-ink-3:#929db6;--rd-card:#121d35;--rd-gold-soft:rgba(240,176,60,.14)}
 }
+
+html.rd.rd-dark header,html.rd.rd-dark.iphone-standalone-app body::before{background:#0f1a30}
+html.rd.rd-dark .rd-natale-ground{background:#1c2c51}
+html.rd.rd-dark .rd-natale-town-small{fill:#1c2c51}
+html.rd.rd-dark .rd-natale-banner{background:linear-gradient(#080e1d,#111d39 58%,#22345d)}
+html.rd.rd-dark .rd-natale-banner-ground{background:#080e1b}
+html.rd.rd-dark .rd-natale-banner-town{fill:#080e1b}
 
 /* Etichette */
 html.rd .rd-brand-place{font-size:.76rem;font-weight:600;letter-spacing:0;text-transform:none}

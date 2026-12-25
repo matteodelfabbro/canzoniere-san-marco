@@ -50,7 +50,7 @@
     else delete document.documentElement.dataset.theme;
     const dark=theme==='dark'||(theme!=='light'&&window.matchMedia('(prefers-color-scheme:dark)').matches);
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content='#16233d';
+    if(meta)meta.content=dark?'#0f1a30':'#16233d';
     document.documentElement.classList.toggle('rd-dark',dark);
   }
   applyTheme(savedTheme());

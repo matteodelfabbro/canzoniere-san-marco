@@ -867,6 +867,8 @@ html.rd .rd-ev-next-go .rd-ev-text small{font-size:.72rem;line-height:1.15;font-
 html.rd .rd-order-tabs{display:flex;gap:1.5rem;margin:1.9rem 0 .3rem}
 html.rd .rd-order-tabs button{min-height:2.75rem;padding:0;border:0;background:none;font:600 1.5rem/1.2 var(--rd-serif);letter-spacing:-.01em;color:var(--rd-ink-3)}
 html.rd .rd-order-tabs button[aria-pressed="true"]{color:var(--rd-ink);box-shadow:inset 0 -2px var(--rd-gold)}
+html.rd .rd-order-note{margin:.6rem 0 .9rem;font-size:.92rem;line-height:1.45;color:var(--rd-ink-3)}
+html.rd .rd-order-all svg{width:.85rem;height:.85rem;margin-left:.35rem;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html.rd .rd-order{list-style:none;margin:0;padding:0;border-top:1px solid var(--rd-line)}
 html.rd .rd-order-row{display:flex;align-items:stretch;border-bottom:1px solid var(--rd-line)}
 html.rd .rd-order-row button{border:0;background:none;color:var(--rd-ink);text-align:left}
@@ -896,6 +898,8 @@ html.rd .song-head .rd-tag:hover{color:var(--rd-ink)}
 @media (max-width:600px){
   html.rd .rd-order-song:not(.is-ranked *),
   html.rd .rd-ev-row .rd-ev-text{grid-template-columns:minmax(0,1fr)}
+  html.rd .rd-order-tabs{gap:1.2rem}
+  html.rd .rd-order-tabs button{font-size:1.3rem;white-space:nowrap}
   html.rd .rd-order-song{padding:.6rem 0}
   html.rd .rd-order-song small,html.rd .rd-ev-row .rd-ev-text small{grid-row:auto;font-size:.82rem}
   html.rd .rd-ev-row .rd-ev-text :is(b,em){grid-column:1}

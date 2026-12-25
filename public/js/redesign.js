@@ -550,6 +550,7 @@
       const all=el('button','rd-order-all',counts[tag]===1?'1 canto':`${counts[tag]} canti`);
       all.type='button';
       all.setAttribute('aria-label',`${tag}: ${all.textContent}`);
+      all.insertAdjacentHTML('beforeend',ICON_NEXT);
       all.addEventListener('click',()=>showMoment(tag));
       row.append(orderButton(tag,song?song.title:'Scegli un canto',song?song.sub:'',()=>song?openSong(song.id):showMoment(tag),!song),all);
       return row;
@@ -560,16 +561,22 @@
       row.append(orderButton(String(index+1),song.title,song.sub,()=>openSong(id)));
       return row;
     });
-    const shelves=[['tuoi','La Messa',massRows()],['tutti','Top ten',topRows()]].filter(([,,rows])=>rows.length);
+    const shelves=[
+      ['tuoi','Momenti della Messa',massRows(),'Per ogni momento, il canto aperto più spesso. A destra, tutti gli altri.'],
+      ['tutti','Top ten',topRows(),'I dieci canti più aperti da tutti.']
+    ].filter(([,,rows])=>rows.length);
     if(shelves.length){
       let current=null;
       try{current=localStorage.getItem(SHELF_KEY);}catch(error){/* niente */}
       if(!shelves.some(([key])=>key===current))current=shelves[0][0];
       const tabs=el('div','rd-order-tabs');
+      const note=el('p','rd-order-note');
       const list=el('ol','rd-order');
       const show=key=>{
         tabs.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.key===key)));
-        list.replaceChildren(...shelves.find(([name])=>name===key)[2]);
+        const shelf=shelves.find(([name])=>name===key);
+        note.textContent=shelf[3];
+        list.replaceChildren(...shelf[2]);
       };
       shelves.forEach(([key,label])=>{
         const tab=el('button','',label);
@@ -582,7 +589,7 @@
         tabs.append(tab);
       });
       show(current);
-      box.append(tabs,list);
+      box.append(tabs,note,list);
     }
 
     home.replaceChildren(box);

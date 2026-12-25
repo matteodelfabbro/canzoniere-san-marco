@@ -363,7 +363,7 @@
   function renderScaletta(item){
     const card=el('section','rd-ev');
     const head=el('div','rd-ev-head');
-    head.append(el('div','rd-ev-kicker','Scaletta della Messa'),el('h3','',item.title),el('p','',item.when));
+    head.append(el('h3','',item.title),el('p','',item.when));
     const firstId=item.songs.map(entry=>entry[1]).find(id=>id&&songById(id));
     if(firstId){
       const go=el('button','rd-sl-go');
@@ -507,6 +507,18 @@
     return box;
   }
 
+  // Una riga della home: momento (o posizione) a sinistra, canto a destra.
+  function orderButton(label,title,sub,onClick,isEmpty){
+    const button=el('button','rd-order-song'+(isEmpty?' is-empty':''));
+    button.type='button';
+    const text=el('span');
+    text.append(el('b','',title));
+    if(sub)text.append(el('em','',sub));
+    button.append(el('small','',label),text);
+    button.addEventListener('click',onClick);
+    return button;
+  }
+
   function renderHome(){
     if(!allSongs().length)return;
     const box=el('div','rd-home');
@@ -520,42 +532,49 @@
     if(isNatale())box.append(nataleBanner());
     box.append(...renderHomeScalette());
 
-    // I tuoi canti: aperti di frequente (uno per momento) e top ten, in schede.
+    // La Messa in ordine: per ogni momento il canto aperto più spesso e, a destra,
+    // tutti i canti di quel momento. Accanto, la top ten.
     loadGlobalTop();
-    const shelves=[
-      ['tuoi','Aperti di frequente',bySection()],
-      ['tutti','Top ten',(globalTop||[]).slice(0,TOP_SIZE).map(id=>[id,''])]
-    ].map(([key,label,items])=>[key,label,items.filter(([id])=>songById(id))])
-     .filter(([,,items])=>items.length);
+    const counts={};
+    Object.values(allTags()).forEach(entry=>(entry.tags||[]).forEach(tag=>{counts[tag]=(counts[tag]||0)+1;}));
+    const showMoment=tag=>{
+      document.body.classList.remove('rd-at-home');
+      searchFor(tag);
+      updateTabbar();
+      window.scrollTo({top:0,behavior:'auto'});
+    };
+    const usual=new Map(bySection().map(([id,tag])=>[tag,id]));
+    const massRows=()=>MASS_MOMENTS.filter(tag=>counts[tag]).map(tag=>{
+      const row=el('li','rd-order-row');
+      const song=songById(usual.get(tag));
+      const all=el('button','rd-order-all',counts[tag]===1?'1 canto':`${counts[tag]} canti`);
+      all.type='button';
+      all.setAttribute('aria-label',`${tag}: ${all.textContent}`);
+      all.addEventListener('click',()=>showMoment(tag));
+      row.append(orderButton(tag,song?song.title:'Scegli un canto',song?song.sub:'',()=>song?openSong(song.id):showMoment(tag),!song),all);
+      return row;
+    });
+    const topRows=()=>(globalTop||[]).filter(id=>songById(id)).slice(0,TOP_SIZE).map((id,index)=>{
+      const row=el('li','rd-order-row is-ranked');
+      const song=songById(id);
+      row.append(orderButton(String(index+1),song.title,song.sub,()=>openSong(id)));
+      return row;
+    });
+    const shelves=[['tuoi','La Messa',massRows()],['tutti','Top ten',topRows()]].filter(([,,rows])=>rows.length);
     if(shelves.length){
       let current=null;
       try{current=localStorage.getItem(SHELF_KEY);}catch(error){/* niente */}
       if(!shelves.some(([key])=>key===current))current=shelves[0][0];
-      const tabs=el('div','rd-chips rd-shelf-tabs');
-      tabs.setAttribute('role','tablist');
-      const grid=el('div','rd-recent');
+      const tabs=el('div','rd-order-tabs');
+      const list=el('ol','rd-order');
       const show=key=>{
-        tabs.querySelectorAll('button').forEach(button=>{
-          const on=button.dataset.key===key;
-          button.classList.toggle('active',on);
-          button.setAttribute('aria-selected',String(on));
-        });
-        const items=shelves.find(([name])=>name===key)[2];
-        grid.replaceChildren(...items.map(([id,moment],index)=>{
-          const song=songById(id);
-          const button=el('button');
-          button.type='button';
-          if(!moment)button.append(el('i','',String(index+1)));
-          button.append(el('b','',song.title),el('small','',(moment?[moment,song.sub]:[song.sub,mainTag(song.id)]).filter(Boolean).join(' · ')||' '));
-          button.addEventListener('click',()=>openSong(song.id));
-          return button;
-        }));
+        tabs.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.key===key)));
+        list.replaceChildren(...shelves.find(([name])=>name===key)[2]);
       };
       shelves.forEach(([key,label])=>{
-        const tab=el('button','rd-chip',label);
+        const tab=el('button','',label);
         tab.type='button';
         tab.dataset.key=key;
-        tab.setAttribute('role','tab');
         tab.addEventListener('click',()=>{
           try{localStorage.setItem(SHELF_KEY,key);}catch(error){/* niente */}
           show(key);
@@ -563,25 +582,8 @@
         tabs.append(tab);
       });
       show(current);
-      box.append(el('h3','','I tuoi canti'),tabs,grid);
+      box.append(tabs,list);
     }
-
-    const counts={};
-    Object.values(allTags()).forEach(entry=>(entry.tags||[]).forEach(tag=>{counts[tag]=(counts[tag]||0)+1;}));
-    const steps=el('div','rd-steps');
-    MASS_MOMENTS.filter(tag=>counts[tag]).forEach((tag,index)=>{
-      const step=el('button','rd-step');
-      step.type='button';
-      step.append(el('i','',String(index+1)),el('b','',tag),el('small','',String(counts[tag])));
-      step.addEventListener('click',()=>{
-        document.body.classList.remove('rd-at-home');
-        searchFor(tag);
-        updateTabbar();
-        window.scrollTo({top:0,behavior:'auto'});
-      });
-      steps.append(step);
-    });
-    box.append(el('h3','','Momenti della Messa'),steps);
 
     home.replaceChildren(box);
   }
@@ -625,7 +627,7 @@
   const brand=header&&header.querySelector('h1');
   if(brand){
     brand.setAttribute('aria-label','Canzoniere San Marco, Udine: torna a Oggi');
-    brand.innerHTML='<span class="rd-brand-name">Canzoniere</span><span class="rd-brand-place">Parrocchia San Marco · Udine</span>';
+    brand.innerHTML='<span class="rd-brand-name">Canzoniere</span><span class="rd-brand-place">Parrocchia San Marco, Udine</span>';
   }
   if(header)header.addEventListener('click',()=>{
     document.body.classList.add('rd-at-home');
